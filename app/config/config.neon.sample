@@ -85,18 +85,19 @@ development < common:
         domain: localhost
         baseUrl: localhost
         database:
-            host: 127.0.0.1
-            username: dev
-            password: pwd
-            database: ob
+            host: db
+            username: obweb
+            password: change-me
+            database: obweb
             profiler: true
 
 production < common:
     parameters:
-        domain: oobtrebic.cz
+        domain: localhost
+        baseUrl: localhost
         database:
-            host: 127.0.0.1
-            username: user
-            password: pwd
-            database: ob
+            host: db
+            username: obweb
+            password: change-me
+            database: obweb
             profiler: false
