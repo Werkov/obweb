@@ -1,6 +1,7 @@
 -- Adminer 3.6.1 MySQL dump
 
 SET NAMES utf8;
+SET foreign_key_checks=0;
 
 DROP TABLE IF EXISTS `app_account`;
 CREATE TABLE `app_account` (
