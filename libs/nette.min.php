@@ -1786,9 +1786,9 @@ Nette\Caching\Cache($storage,'Nette.Database.'.md5($this->dsn)):NULL;return$this
 function
 getCache(){return$this->cache;}public
 function
-query($statement){$args=func_get_args();return$this->queryArgs(array_shift($args),$args);}public
+query($statement,$fetchMode=NULL,...$fetchModeArgs):\PDOStatement{$args=func_get_args();return$this->queryArgs(array_shift($args),$args);}public
 function
-exec($statement){$args=func_get_args();return$this->queryArgs(array_shift($args),$args)->rowCount();}public
+exec($statement):int{$args=func_get_args();return$this->queryArgs(array_shift($args),$args)->rowCount();}public
 function
 queryArgs($statement,$params){foreach($params as$value){if(is_array($value)||is_object($value)){$need=TRUE;break;}}if(isset($need)&&$this->preprocessor!==NULL){list($statement,$params)=$this->preprocessor->process($statement,$params);}return$this->prepare($statement)->execute($params);}public
 function
@@ -2151,7 +2151,7 @@ Statement extends \PDOStatement{private$connection;public$time;private$types;pro
 function
 __construct(Connection$connection){$this->connection=$connection;$this->setFetchMode(PDO::FETCH_CLASS,'Nette\Database\Row',array($this));}public
 function
-getConnection(){return$this->connection;}public
+getConnection(){return$this->connection;}#[\ReturnTypeWillChange]public
 function
 execute($params=array()){static$types=array('boolean'=>PDO::PARAM_BOOL,'integer'=>PDO::PARAM_INT,'resource'=>PDO::PARAM_LOB,'NULL'=>PDO::PARAM_NULL);foreach($params as$key=>$value){$type=gettype($value);$this->bindValue(is_int($key)?$key+1:$key,$value,isset($types[$type])?$types[$type]:PDO::PARAM_STR);}$time=microtime(TRUE);try{parent::execute();}catch(\PDOException$e){$e->queryString=$this->queryString;throw$e;}$this->time=microtime(TRUE)-$time;$this->connection->__call('onQuery',array($this,$params));return$this;}public
 function

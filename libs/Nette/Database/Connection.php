@@ -136,7 +136,7 @@ class Connection extends PDO
 	 * @param  mixed   [parameters, ...]
 	 * @return Statement
 	 */
-	public function query($statement)
+	public function query($statement, $fetchMode = NULL, ...$fetchModeArgs): \PDOStatement
 	{
 		$args = func_get_args();
 		return $this->queryArgs(array_shift($args), $args);
@@ -150,7 +150,7 @@ class Connection extends PDO
 	 * @param  mixed   [parameters, ...]
 	 * @return int     number of affected rows
 	 */
-	public function exec($statement)
+	public function exec($statement): int
 	{
 		$args = func_get_args();
 		return $this->queryArgs(array_shift($args), $args)->rowCount();
