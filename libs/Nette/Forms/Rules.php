@@ -265,8 +265,8 @@ final class Rules extends Nette\LegacyObject implements \IteratorAggregate
 			$message = $translator->translate($message, is_int($rule->arg) ? $rule->arg : NULL);
 		}
 		$message = vsprintf(preg_replace('#%(name|label|value)#', '%$0', $message), (array) $rule->arg);
-		$message = str_replace('%name', $rule->control->getName(), $message);
-		$message = str_replace('%label', $rule->control->translate($rule->control->caption), $message);
+		$message = str_replace('%name', (string) $rule->control->getName(), $message);
+		$message = str_replace('%label', (string) $rule->control->translate($rule->control->caption), $message);
 		if ($withValue && strpos($message, '%value') !== FALSE) {
 			$message = str_replace('%value', (string) $rule->control->getValue(), $message);
 		}

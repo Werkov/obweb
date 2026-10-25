@@ -3661,7 +3661,7 @@ callback(get_class($rule->control),self::VALIDATE_PREFIX.ltrim($op,':'));}else{r
 callback($op);}}public static
 function
 formatMessage($rule,$withValue){$message=$rule->message;if($message instanceof
-Nette\Utils\Html){return$message;}if(!isset($message)){$message=static::$defaultMessages[$rule->operation];}if($translator=$rule->control->getForm()->getTranslator()){$message=$translator->translate($message,is_int($rule->arg)?$rule->arg:NULL);}$message=vsprintf(preg_replace('#%(name|label|value)#','%$0',$message),(array)$rule->arg);$message=str_replace('%name',$rule->control->getName(),$message);$message=str_replace('%label',$rule->control->translate($rule->control->caption),$message);if($withValue&&strpos($message,'%value')!==FALSE){$message=str_replace('%value',(string)$rule->control->getValue(),$message);}return$message;}}}namespace Nette{use Nette; final
+Nette\Utils\Html){return$message;}if(!isset($message)){$message=static::$defaultMessages[$rule->operation];}if($translator=$rule->control->getForm()->getTranslator()){$message=$translator->translate($message,is_int($rule->arg)?$rule->arg:NULL);}$message=vsprintf(preg_replace('#%(name|label|value)#','%$0',$message),(array)$rule->arg);$message=str_replace('%name',(string)$rule->control->getName(),$message);$message=str_replace('%label',(string)$rule->control->translate($rule->control->caption),$message);if($withValue&&strpos($message,'%value')!==FALSE){$message=str_replace('%value',(string)$rule->control->getValue(),$message);}return$message;}}}namespace Nette{use Nette; final
 class
 Framework{const
 NAME='Nette Framework',VERSION='2.0-beta',REVISION='c4a9fbb released on 2011-12-23';public static$iAmUsingBadHost=FALSE;final public
