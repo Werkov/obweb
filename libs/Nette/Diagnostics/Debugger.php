@@ -440,7 +440,7 @@ final class Debugger
 	 * @throws Nette\FatalErrorException
 	 * @internal
 	 */
-	public static function _errorHandler($severity, $message, $file, $line, $context)
+	public static function _errorHandler($severity, $message, $file, $line, $context = NULL)
 	{
 		if (self::$scream) {
 			error_reporting(E_ALL | E_STRICT);
