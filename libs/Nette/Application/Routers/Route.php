@@ -702,7 +702,7 @@ class Route extends Nette\LegacyObject implements Application\IRouter
 	{
 		$s = preg_replace('#(.)(?=[A-Z])#', '$1-', $s);
 		$s = strtolower($s);
-		$s = rawurlencode($s);
+		$s = rawurlencode((string) $s);
 		return $s;
 	}
 
@@ -735,7 +735,7 @@ class Route extends Nette\LegacyObject implements Application\IRouter
 		$s = strtr($s, ':', '.');
 		$s = preg_replace('#([^.])(?=[A-Z])#', '$1-', $s);
 		$s = strtolower($s);
-		$s = rawurlencode($s);
+		$s = rawurlencode((string) $s);
 		return $s;
 	}
 

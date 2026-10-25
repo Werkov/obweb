@@ -287,7 +287,8 @@ class Method extends \ReflectionMethod
 				? $param->getDefaultValue()
 				: NULL;
 
-			if ($param->isArray()) {
+			$type = $param->getType();
+			if ($type instanceof \ReflectionNamedType && $type->getName() === 'array') {
 				settype($res[$param->getName()], 'array');
 			}
 		}

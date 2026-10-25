@@ -387,7 +387,7 @@ class Strings
 				$rand2 = microtime(TRUE);
 			}
 			$rand *= $chLen;
-			$s .= $charlist[($rand + $rand2) % $chLen];
+			$s .= $charlist[(int) ($rand + $rand2) % $chLen];
 			$rand -= (int) $rand;
 		}
 		return $s;
@@ -445,6 +445,7 @@ class Strings
 	 */
 	public static function matchAll($subject, $pattern, $flags = 0, $offset = 0)
 	{
+		$subject = (string) $subject;
 		if ($offset > strlen($subject)) {
 			return array();
 		}

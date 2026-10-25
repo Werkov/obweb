@@ -258,7 +258,7 @@ class ContainerBuilder extends Nette\LegacyObject
 			}
 			try {
 				$reflection = $factory->toReflection();
-				$def->class = preg_replace('#[|\s].*#', '', $reflection->getAnnotation('return'));
+				$def->class = preg_replace('#[|\s].*#', '', (string) $reflection->getAnnotation('return'));
 				if ($def->class && !class_exists($def->class) && $def->class[0] !== '\\' && $reflection instanceof \ReflectionMethod) {
 					$def->class = $reflection->getDeclaringClass()->getNamespaceName() . '\\' . $def->class;
 				}

@@ -51,7 +51,17 @@ class Parameter extends \ReflectionParameter
 	#[\ReturnTypeWillChange]
 	public function getClass()
 	{
-		return ($ref = parent::getClass()) ? new ClassType($ref->getName()) : NULL;
+		$type = parent::getType();
+		if ($type instanceof \ReflectionNamedType && !$type->isBuiltin()) {
+			return new ClassType($type->getName());
+		} elseif ($type instanceof \ReflectionUnionType) {
+			foreach ($type->getTypes() as $item) {
+				if (!$item->isBuiltin()) {
+					return new ClassType($item->getName());
+				}
+			}
+		}
+		return NULL;
 	}
 
 

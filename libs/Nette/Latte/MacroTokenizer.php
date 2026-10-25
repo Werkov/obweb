@@ -48,7 +48,7 @@ class MacroTokenizer extends Nette\Utils\Tokenizer
 			self::T_CHAR => '::|=>|[^"\']', // =>, any char except quotes
 		), 'u');
 		$this->ignored = array(self::T_COMMENT, self::T_WHITESPACE);
-		$this->tokenize($input);
+		$this->tokenize((string) $input);
 	}
 
 

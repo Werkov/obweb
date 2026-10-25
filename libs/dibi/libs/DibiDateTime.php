@@ -28,6 +28,7 @@ class DibiDateTime extends DateTime
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __wakeup()
 	{
 		$this->__construct($this->fix[0], new DateTimeZone($this->fix[1]));
@@ -36,6 +37,7 @@ class DibiDateTime extends DateTime
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getTimestamp()
 	{
 		return (int) $this->format('U');
@@ -43,6 +45,7 @@ class DibiDateTime extends DateTime
 
 
 
+	#[\ReturnTypeWillChange]
 	public function setTimestamp($timestamp)
 	{
 		return $this->__construct(date('Y-m-d H:i:s', $timestamp), new DateTimeZone($this->getTimezone()->getName())); // getTimeZone() crashes in PHP 5.2.6
