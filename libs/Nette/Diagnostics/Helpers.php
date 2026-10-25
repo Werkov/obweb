@@ -37,7 +37,7 @@ final class Helpers
 				$dir = '...' . substr($dir, strlen($base));
 			}
 			return Nette\Utils\Html::el('a')
-				->href(strtr(Debugger::$editor, array('%file' => rawurlencode($file), '%line' => $line)))
+				->href(strtr(Debugger::$editor, array('%file' => rawurlencode((string) $file), '%line' => $line)))
 				->title("$file:$line")
 				->setHtml(htmlSpecialChars(rtrim($dir, DIRECTORY_SEPARATOR)) . DIRECTORY_SEPARATOR . '<b>' . htmlSpecialChars(basename($file)) . '</b>');
 		} else {
