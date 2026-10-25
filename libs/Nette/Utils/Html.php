@@ -60,7 +60,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	public static function el($name = NULL, $attrs = NULL)
 	{
 		$el = new static;
-		$parts = explode(' ', $name, 2);
+		$parts = explode(' ', (string) $name, 2);
 		$el->setName($parts[0]);
 
 		if (is_array($attrs)) {
