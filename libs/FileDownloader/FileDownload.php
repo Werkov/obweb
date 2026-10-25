@@ -316,7 +316,7 @@ class FileDownload extends LegacyObject
      * @return FileDownload
      */
     private function addCallback($fceName,$callback){
-        $varName = "on".eregi_replace("^(.*)::add(.*)Callback$", "\\2", $fceName);
+        $varName = 'on' . preg_replace('/^(.*)::add(.*)Callback$/i', '\\2', $fceName);
         $var = &$this->$varName;
         $var[] = $callback;
         return $this;
