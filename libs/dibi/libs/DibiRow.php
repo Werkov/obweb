@@ -113,7 +113,7 @@ class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 	#[\ReturnTypeWillChange]
 	final public function getIterator()
 	{
-		return new ArrayIterator($this);
+		return new ArrayIterator((array) $this);
 	}
 
 
