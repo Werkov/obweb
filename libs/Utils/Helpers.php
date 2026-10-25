@@ -126,7 +126,7 @@ class Helpers {
         return '<span class="ui-icon ui-icon-race-status-' . $status . '" title="' . $show . '"></span>';
     }
 
-    public static function iconAppliactionStatus($status, \DateTime $deadline = null, $sex = 'M') {
+    public static function iconAppliactionStatus($status, ?\DateTime $deadline = null, $sex = 'M') {
         switch ($status) {
             case 0:
                 $show = "Nepřihlášen";

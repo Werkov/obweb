@@ -162,7 +162,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  ControlGroup
 	 * @return Container  provides a fluent interface
 	 */
-	public function setCurrentGroup(ControlGroup $group = NULL)
+	public function setCurrentGroup(?ControlGroup $group = NULL)
 	{
 		$this->currentGroup = $group;
 		return $this;
@@ -321,7 +321,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  array   options from which to choose
 	 * @return Controls\RadioList
 	 */
-	public function addRadioList($name, $label = NULL, array $items = NULL)
+	public function addRadioList($name, $label = NULL, ?array $items = NULL)
 	{
 		return $this[$name] = new Controls\RadioList($label, $items);
 	}
@@ -336,7 +336,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  int     number of rows that should be visible
 	 * @return Controls\SelectBox
 	 */
-	public function addSelect($name, $label = NULL, array $items = NULL, $size = NULL)
+	public function addSelect($name, $label = NULL, ?array $items = NULL, $size = NULL)
 	{
 		return $this[$name] = new Controls\SelectBox($label, $items, $size);
 	}
@@ -351,7 +351,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  int     number of rows that should be visible
 	 * @return Controls\MultiSelectBox
 	 */
-	public function addMultiSelect($name, $label = NULL, array $items = NULL, $size = NULL)
+	public function addMultiSelect($name, $label = NULL, ?array $items = NULL, $size = NULL)
 	{
 		return $this[$name] = new Controls\MultiSelectBox($label, $items, $size);
 	}

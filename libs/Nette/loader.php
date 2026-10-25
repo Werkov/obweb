@@ -14,7 +14,7 @@
 /**
  * Check and reset PHP configuration.
  */
-error_reporting(E_ALL | E_STRICT);
+error_reporting(E_ALL);
 @iconv_set_encoding('internal_encoding', 'UTF-8'); // @ - deprecated since PHP 5.6.0
 extension_loaded('mbstring') && mb_internal_encoding('UTF-8');
 @header('X-Powered-By: Nette Framework'); // @ - headers may be sent

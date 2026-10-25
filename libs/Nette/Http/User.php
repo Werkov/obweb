@@ -277,7 +277,7 @@ class User extends Nette\LegacyObject implements IUser {
      * @param  IIdentity
      * @return User  provides a fluent interface
      */
-    protected function setIdentity(IIdentity $identity = NULL) {
+    protected function setIdentity(?IIdentity $identity = NULL) {
         $this->getSessionSection(TRUE)->identity = $identity;
         return $this;
     }

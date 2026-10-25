@@ -42,6 +42,6 @@ interface IComponent
 	 * @param  string
 	 * @return void
 	 */
-	function setParent(IContainer $parent = NULL, $name = NULL);
+	function setParent(?IContainer $parent = NULL, $name = NULL);
 
 }

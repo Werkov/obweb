@@ -84,7 +84,7 @@ class Method extends Nette\LegacyObject
 
 
 	/** @return Method */
-	public function setBody($statement, array $args = NULL)
+	public function setBody($statement, ?array $args = NULL)
 	{
 		$this->body = func_num_args() > 1 ? Helpers::formatArgs($statement, $args) : $statement;
 		return $this;
@@ -93,7 +93,7 @@ class Method extends Nette\LegacyObject
 
 
 	/** @return Method */
-	public function addBody($statement, array $args = NULL)
+	public function addBody($statement, ?array $args = NULL)
 	{
 		$this->body .= (func_num_args() > 1 ? Helpers::formatArgs($statement, $args) : $statement) . "\n";
 		return $this;

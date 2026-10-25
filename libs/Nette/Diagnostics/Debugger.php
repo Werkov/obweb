@@ -197,7 +197,7 @@ final class Debugger
 	 */
 	public static function enable($mode = NULL, $logDirectory = NULL, $email = NULL)
 	{
-		error_reporting(E_ALL | E_STRICT);
+		error_reporting(E_ALL);
 
 		// production/development mode detection
 		if (is_bool($mode)) {
@@ -443,7 +443,7 @@ final class Debugger
 	public static function _errorHandler($severity, $message, $file, $line, $context = NULL)
 	{
 		if (self::$scream) {
-			error_reporting(E_ALL | E_STRICT);
+			error_reporting(E_ALL);
 		}
 
 		if (self::$lastError !== FALSE && ($severity & error_reporting()) === $severity) { // tryError mode
@@ -467,7 +467,6 @@ final class Debugger
 			E_USER_WARNING => 'Warning',
 			E_NOTICE => 'Notice',
 			E_USER_NOTICE => 'Notice',
-			E_STRICT => 'Strict standards',
 			E_DEPRECATED => 'Deprecated',
 			E_USER_DEPRECATED => 'Deprecated',
 		);

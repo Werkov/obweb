@@ -494,7 +494,7 @@ class FileDownload extends LegacyObject
      * Download the file!
      * @param IDownloader $downloader 
      */
-    function download(IDownloader $downloader = null){
+    function download(?IDownloader $downloader = null){
         $req = Environment::getHttpRequest();
         $res = Environment::getHttpResponse();
 

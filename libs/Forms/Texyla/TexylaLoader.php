@@ -14,7 +14,7 @@ class TexylaLoader extends WebLoader\JavaScriptLoader
 	 * @param IComponentContainer parent
 	 * @param string name
 	 */
-	public function __construct(IComponentContainer $parent = null, $name = null) {
+	public function __construct(?IComponentContainer $parent = null, $name = null) {
 		parent::__construct($parent, $name);
 
 		$this->tempUri = Environment::getVariable("baseUrl") . "/webcache";
@@ -62,7 +62,7 @@ class TexylaLoader extends WebLoader\JavaScriptLoader
 	 * @param array $files
 	 * @return string
 	 */
-	public function getGeneratedFilename(array $files = null)
+	public function getGeneratedFilename(?array $files = null)
 	{
 		if (count($files) > 0) {
 			return "texyla.js";

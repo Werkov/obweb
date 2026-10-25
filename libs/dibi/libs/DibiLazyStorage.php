@@ -50,6 +50,7 @@ abstract class DibiLazyStorageBase
 
 
 
+#[AllowDynamicProperties]
 final class DibiLazyStorage extends DibiLazyStorageBase
 {
 

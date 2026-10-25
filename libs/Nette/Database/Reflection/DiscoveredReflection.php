@@ -45,7 +45,7 @@ class DiscoveredReflection extends Nette\LegacyObject implements Nette\Database\
 	 * Create autodiscovery structure.
 	 * @param  Nette\Caching\IStorage
 	 */
-	public function __construct(Nette\Caching\IStorage $storage = NULL)
+	public function __construct(?Nette\Caching\IStorage $storage = NULL)
 	{
 		$this->cacheStorage = $storage;
 	}

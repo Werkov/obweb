@@ -72,7 +72,7 @@ class Container extends Nette\FreezableObject implements IContainer
 	 * @param  array   service meta information
 	 * @return Container  provides a fluent interface
 	 */
-	public function addService($name, $service, array $meta = NULL)
+	public function addService($name, $service, ?array $meta = NULL)
 	{
 		$this->updating();
 		if (!is_string($name) || $name === '') {

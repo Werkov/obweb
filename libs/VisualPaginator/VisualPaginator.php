@@ -36,7 +36,7 @@ class VisualPaginator extends Control {
     * @var string|null
     */
    protected $ajaxClass = "ajax";
-   public function __construct(Nette\ComponentModel\IContainer $parent = NULL, $name = NULL) {
+   public function __construct(?Nette\ComponentModel\IContainer $parent = NULL, $name = NULL) {
       parent::__construct($parent, $name);
       //$this->page = 1;
    }

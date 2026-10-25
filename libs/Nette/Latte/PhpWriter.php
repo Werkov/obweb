@@ -218,7 +218,7 @@ class PhpWriter extends Nette\LegacyObject
 	 * Preprocessor for tokens.
 	 * @return MacroTokenizer
 	 */
-	public function preprocess(MacroTokenizer $tokenizer = NULL)
+	public function preprocess(?MacroTokenizer $tokenizer = NULL)
 	{
 		$tokenizer = $tokenizer === NULL ? $this->argsTokenizer : $tokenizer;
 		$inTernary = $prev = NULL;
@@ -297,7 +297,7 @@ class PhpWriter extends Nette\LegacyObject
 			}
 		case Parser::CONTEXT_COMMENT:
 			return "Nette\\Templating\\DefaultHelpers::escapeHtmlComment($s)";
-		case Parser::CONTEXT_CDATA;
+		case Parser::CONTEXT_CDATA:
 			return 'Nette\Templating\DefaultHelpers::escape' . ucfirst($this->context[1]) . "($s)"; // Js, Css
 		case Parser::CONTEXT_NONE:
 			switch (isset($this->context[1]) ? $this->context[1] : NULL) {

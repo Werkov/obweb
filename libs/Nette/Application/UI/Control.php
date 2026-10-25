@@ -150,7 +150,7 @@ abstract class Control extends PresenterComponent implements IRenderable
 	 */
 	public function invalidateControl($snippet = NULL)
 	{
-		$this->invalidSnippets[$snippet] = TRUE;
+		$this->invalidSnippets[(string) $snippet] = TRUE;
 	}
 
 
@@ -203,7 +203,7 @@ abstract class Control extends PresenterComponent implements IRenderable
 			}
 
 		} else {
-			return isset($this->invalidSnippets[NULL]) || isset($this->invalidSnippets[$snippet]);
+			return isset($this->invalidSnippets['']) || isset($this->invalidSnippets[$snippet]);
 		}
 	}
 

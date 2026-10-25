@@ -219,7 +219,7 @@ class MimePart extends Nette\LegacyObject
 	 * @param  MimePart
 	 * @return MimePart
 	 */
-	public function addPart(MimePart $part = NULL)
+	public function addPart(?MimePart $part = NULL)
 	{
 		return $this->parts[] = $part === NULL ? new self : $part;
 	}

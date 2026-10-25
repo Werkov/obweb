@@ -363,7 +363,7 @@ abstract class WebLoader extends \Nette\Application\UI\Control {
 	 * @param array files
 	 * @return int
 	 */
-	public function getLastModified(array $files = null) {
+	public function getLastModified(?array $files = null) {
 		if ($files === null) {
 			$files = $this->files;
 		}
@@ -383,7 +383,7 @@ abstract class WebLoader extends \Nette\Application\UI\Control {
 	 * @param array files
 	 * @return string
 	 */
-	public function getGeneratedFilename(array $files = null) {
+	public function getGeneratedFilename(?array $files = null) {
 		if ($files === null) {
 			$files = $this->files;
 		}
@@ -403,7 +403,7 @@ abstract class WebLoader extends \Nette\Application\UI\Control {
 	 * @param array files
 	 * @return string
 	 */
-	public function getContent(array $files = null) {
+	public function getContent(?array $files = null) {
 		if ($files === null) {
 			$files = $this->files;
 		}

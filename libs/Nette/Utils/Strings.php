@@ -383,7 +383,7 @@ class Strings
 		$s = '';
 		for ($i = 0; $i < $length; $i++) {
 			if ($i % 5 === 0) {
-				$rand = lcg_value();
+				$rand = mt_rand() / (mt_getrandmax() + 1);
 				$rand2 = microtime(TRUE);
 			}
 			$rand *= $chLen;

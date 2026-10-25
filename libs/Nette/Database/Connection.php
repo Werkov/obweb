@@ -48,7 +48,7 @@ class Connection extends PDO
 
 
 
-	public function __construct($dsn, $username = NULL, $password  = NULL, array $options = NULL)
+	public function __construct($dsn, $username = NULL, $password  = NULL, ?array $options = NULL)
 	{
 		parent::__construct($this->dsn = $dsn, $username, $password, $options);
 		$this->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -115,7 +115,7 @@ class Connection extends PDO
 	 * @param Nette\Caching\IStorage $storage
 	 * @return Connection   provides a fluent interface
 	 */
-	public function setCacheStorage(Nette\Caching\IStorage $storage = NULL)
+	public function setCacheStorage(?Nette\Caching\IStorage $storage = NULL)
 	{
 		$this->cache = $storage ? new Nette\Caching\Cache($storage, 'Nette.Database.' . md5($this->dsn)) : NULL;
 		return $this;

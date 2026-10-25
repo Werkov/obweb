@@ -47,7 +47,7 @@ class OutputHelper extends Nette\LegacyObject
 	 * @param  array  dependencies
 	 * @return void
 	 */
-	public function end(array $dp = NULL)
+	public function end(?array $dp = NULL)
 	{
 		if ($this->cache === NULL) {
 			throw new Nette\InvalidStateException('Output cache has already been saved.');

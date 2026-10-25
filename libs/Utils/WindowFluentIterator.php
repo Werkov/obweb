@@ -11,6 +11,8 @@ class WindowFluentIterator implements \Iterator {
 
     private $fluent;
     private $windowSize;
+    private $windowIndex;
+    private $windowIterator;
 
     public function __construct(\DibiFluent $data, $windowSize = 100) {
         $this->fluent = $data;

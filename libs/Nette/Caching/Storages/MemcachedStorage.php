@@ -50,7 +50,7 @@ class MemcachedStorage extends Nette\LegacyObject implements Nette\Caching\IStor
 
 
 
-	public function __construct($host = 'localhost', $port = 11211, $prefix = '', IJournal $journal = NULL, $timeout = 1)
+	public function __construct($host = 'localhost', $port = 11211, $prefix = '', ?IJournal $journal = NULL, $timeout = 1)
 	{
 		if (!static::isAvailable()) {
 			throw new Nette\NotSupportedException("PHP extension 'memcache' is not loaded.");

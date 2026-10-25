@@ -86,7 +86,7 @@ class Parser extends Nette\LegacyObject
 	public function addMacro($name, IMacro $macro)
 	{
 		$this->macros[$name][] = $macro;
-		$this->macroHandlers->attach($macro);
+		$this->macroHandlers->offsetSet($macro);
 		return $this;
 	}
 

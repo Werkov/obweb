@@ -56,7 +56,7 @@ class ConnectionPanel extends Nette\LegacyObject implements Nette\Diagnostics\IB
 
 
 
-	public function logQuery(Nette\Database\Statement $result, array $params = NULL)
+	public function logQuery(Nette\Database\Statement $result, ?array $params = NULL)
 	{
 		if ($this->disabled) {
 			return;

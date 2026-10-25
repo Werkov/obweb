@@ -140,7 +140,7 @@ class Collection extends BaseCollection implements \IDataSource
 	 * @return DibiResult
 	 * @throws \ModelException
 	 */
-	private function runQuery(DibiFluent $fluent, array $detectTypes = null)
+	private function runQuery(DibiFluent $fluent, ?array $detectTypes = null)
 	{
 		try {
 			$res = $fluent->execute();

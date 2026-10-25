@@ -18,7 +18,7 @@ class JavaScriptLoader extends WebLoader {
      * @param IComponentContainer parent
      * @param string name
      */
-    public function __construct(IContainer $parent = null, $name = null) {
+    public function __construct(?IContainer $parent = null, $name = null) {
         parent::__construct($parent, $name);
         $this->setGeneratedFileNamePrefix("jsloader-");
         $this->setGeneratedFileNameSuffix(".js");

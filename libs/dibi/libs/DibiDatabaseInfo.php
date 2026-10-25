@@ -471,7 +471,7 @@ class DibiColumnInfo extends DibiObject
 
 
 
-	public function __construct(IDibiReflector $reflector = NULL, array $info)
+	public function __construct(?IDibiReflector $reflector, array $info)
 	{
 		$this->reflector = $reflector;
 		$this->info = $info;

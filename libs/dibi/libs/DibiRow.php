@@ -17,6 +17,7 @@
  *
  * @author     David Grudl
  */
+#[AllowDynamicProperties]
 class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 {
 

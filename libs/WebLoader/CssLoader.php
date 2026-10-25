@@ -22,7 +22,7 @@ class CssLoader extends WebLoader {
 	 * @param IComponentContainer parent
 	 * @param string name
 	 */
-	public function __construct(IContainer $parent = null, $name = null) {
+	public function __construct(?IContainer $parent = null, $name = null) {
 		parent::__construct($parent, $name);
 		$this->setGeneratedFileNamePrefix("cssloader-");
 		$this->setGeneratedFileNameSuffix(".css");

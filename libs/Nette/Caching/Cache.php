@@ -131,7 +131,7 @@ class Cache extends Nette\LegacyObject implements \ArrayAccess
 	 * @return mixed  value itself
 	 * @throws Nette\InvalidArgumentException
 	 */
-	public function save($key, $data, array $dp = NULL)
+	public function save($key, $data, ?array $dp = NULL)
 	{
 		$this->release();
 		$key = $this->namespace . md5(is_scalar($key) ? $key : serialize($key));
@@ -218,7 +218,7 @@ class Cache extends Nette\LegacyObject implements \ArrayAccess
 	 * @param  array
 	 * @return void
 	 */
-	public function clean(array $conds = NULL)
+	public function clean(?array $conds = NULL)
 	{
 		$this->release();
 		$this->storage->clean((array) $conds);
