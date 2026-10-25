@@ -4695,7 +4695,7 @@ scanScript($file){$T_NAMESPACE=PHP_VERSION_ID<50300?-1:T_NAMESPACE;$T_NS_SEPARAT
 T_COMMENT:case
 T_DOC_COMMENT:case
 T_WHITESPACE:continue 2;case$T_NS_SEPARATOR:case
-T_STRING:if($expected){$name.=$token[1];}continue 2;case$T_NAMESPACE:case
+T_STRING:case T_NAME_QUALIFIED:if($expected){$name.=$token[1];}continue 2;case$T_NAMESPACE:case
 T_CLASS:case
 T_INTERFACE:$expected=$token[0];$name='';continue 2;case
 T_CURLY_OPEN:case
