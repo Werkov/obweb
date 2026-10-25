@@ -304,7 +304,7 @@ class Storage extends \Nette\FreezableObject implements \ArrayAccess, \IteratorA
 		if (isset($this->getters[$name])) {
 			$ret = call_user_func($this->getters[$name], $this, $name);
 		} else {
-			if (array_key_exists($name, $this->values)) {
+			if ($this->values->offsetExists($name)) {
 				$ret = $this->values[$name];
 			} else {
 				throw new \Nette\MemberAccessException("Value '$name' was not set.");
@@ -383,7 +383,7 @@ class Storage extends \Nette\FreezableObject implements \ArrayAccess, \IteratorA
 	 */
 	public function hasValue($name)
 	{
-		return array_key_exists($this->fixName($name), $this->values);
+		return $this->values->offsetExists($this->fixName($name));
 	}
 
 	// </editor-fold>
