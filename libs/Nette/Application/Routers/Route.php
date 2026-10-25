@@ -315,7 +315,7 @@ class Route extends Nette\LegacyObject implements Application\IRouter
 				return NULL;
 
 			} elseif (isset($meta[self::FILTER_OUT])) {
-				$params[$name] = call_user_func($meta[self::FILTER_OUT], $params[$name]);
+				$params[$name] = call_user_func($meta[self::FILTER_OUT], (string) $params[$name]);
 			}
 
 			if (isset($meta[self::PATTERN]) && !preg_match($meta[self::PATTERN], rawurldecode($params[$name]))) {
@@ -550,7 +550,7 @@ class Route extends Nette\LegacyObject implements Application\IRouter
 					$meta['defOut'] = $meta['filterTable2'][$meta[self::VALUE]];
 
 				} elseif (isset($meta[self::FILTER_OUT])) {
-					$meta['defOut'] = call_user_func($meta[self::FILTER_OUT], $meta[self::VALUE]);
+					$meta['defOut'] = call_user_func($meta[self::FILTER_OUT], (string) $meta[self::VALUE]);
 
 				} else {
 					$meta['defOut'] = $meta[self::VALUE];
