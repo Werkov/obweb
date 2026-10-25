@@ -295,7 +295,7 @@ class Route extends Nette\LegacyObject implements Application\IRouter
 			}
 
 			if (isset($meta['fixity'])) {
-				if (is_scalar($params[$name]) ? strcasecmp($params[$name], $meta[self::VALUE]) === 0
+				if (is_scalar($params[$name]) ? strcasecmp((string) $params[$name], (string) $meta[self::VALUE]) === 0
 					: $params[$name] === $meta[self::VALUE]
 				) { // remove default values; NULL values are retain
 					unset($params[$name]);
