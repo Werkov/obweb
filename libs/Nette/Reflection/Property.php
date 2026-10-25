@@ -51,6 +51,7 @@ class Property extends \ReflectionProperty
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDeclaringClass()
 	{
 		return new ClassType(parent::getDeclaringClass()->getName());
@@ -67,6 +68,7 @@ class Property extends \ReflectionProperty
 	 * @param  string
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function hasAnnotation($name)
 	{
 		$res = AnnotationsParser::getAll($this);
@@ -80,6 +82,7 @@ class Property extends \ReflectionProperty
 	 * @param  string
 	 * @return IAnnotation
 	 */
+	#[\ReturnTypeWillChange]
 	public function getAnnotation($name)
 	{
 		$res = AnnotationsParser::getAll($this);
@@ -92,6 +95,7 @@ class Property extends \ReflectionProperty
 	 * Returns all annotations.
 	 * @return array
 	 */
+	#[\ReturnTypeWillChange]
 	public function getAnnotations()
 	{
 		return AnnotationsParser::getAll($this);
@@ -103,6 +107,7 @@ class Property extends \ReflectionProperty
 	 * Returns value of annotation 'description'.
 	 * @return string
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDescription()
 	{
 		return $this->getAnnotation('description');
@@ -117,6 +122,7 @@ class Property extends \ReflectionProperty
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public static function getReflection()
 	{
 		return new ClassType(get_called_class());
@@ -124,6 +130,7 @@ class Property extends \ReflectionProperty
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __call($name, $args)
 	{
 		return ObjectMixin::call($this, $name, $args);
@@ -131,6 +138,7 @@ class Property extends \ReflectionProperty
 
 
 
+	#[\ReturnTypeWillChange]
 	public function &__get($name)
 	{
 		return ObjectMixin::get($this, $name);
@@ -138,6 +146,7 @@ class Property extends \ReflectionProperty
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __set($name, $value)
 	{
 		return ObjectMixin::set($this, $name, $value);
@@ -145,6 +154,7 @@ class Property extends \ReflectionProperty
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __isset($name)
 	{
 		return ObjectMixin::has($this, $name);
@@ -152,6 +162,7 @@ class Property extends \ReflectionProperty
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __unset($name)
 	{
 		ObjectMixin::remove($this, $name);

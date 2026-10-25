@@ -61,6 +61,7 @@ class Method extends \ReflectionMethod
 	 * @param  string
 	 * @return Method
 	 */
+	#[\ReturnTypeWillChange]
 	public static function from($class, $method)
 	{
 		return new static(is_object($class) ? get_class($class) : $class, $method);
@@ -71,6 +72,7 @@ class Method extends \ReflectionMethod
 	/**
 	 * @return array
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDefaultParameters()
 	{
 		return self::buildDefaultParameters(parent::getParameters());
@@ -84,6 +86,7 @@ class Method extends \ReflectionMethod
 	 * @param  array
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	public function invokeNamedArgs($object, $args)
 	{
 		return $this->invokeArgs($object, self::combineArgs($this->getDefaultParameters(), $args));
@@ -94,6 +97,7 @@ class Method extends \ReflectionMethod
 	/**
 	 * @return Nette\Callback
 	 */
+	#[\ReturnTypeWillChange]
 	public function toCallback()
 	{
 		return new Nette\Callback(parent::getDeclaringClass()->getName(), $this->getName());
@@ -115,6 +119,7 @@ class Method extends \ReflectionMethod
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDeclaringClass()
 	{
 		return new ClassType(parent::getDeclaringClass()->getName());
@@ -125,6 +130,7 @@ class Method extends \ReflectionMethod
 	/**
 	 * @return Method
 	 */
+	#[\ReturnTypeWillChange]
 	public function getPrototype()
 	{
 		$prototype = parent::getPrototype();
@@ -136,6 +142,7 @@ class Method extends \ReflectionMethod
 	/**
 	 * @return Extension
 	 */
+	#[\ReturnTypeWillChange]
 	public function getExtension()
 	{
 		return ($name = $this->getExtensionName()) ? new Extension($name) : NULL;
@@ -143,6 +150,7 @@ class Method extends \ReflectionMethod
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getParameters()
 	{
 		$me = array(parent::getDeclaringClass()->getName(), $this->getName());
@@ -163,6 +171,7 @@ class Method extends \ReflectionMethod
 	 * @param  string
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function hasAnnotation($name)
 	{
 		$res = AnnotationsParser::getAll($this);
@@ -176,6 +185,7 @@ class Method extends \ReflectionMethod
 	 * @param  string
 	 * @return IAnnotation
 	 */
+	#[\ReturnTypeWillChange]
 	public function getAnnotation($name)
 	{
 		$res = AnnotationsParser::getAll($this);
@@ -188,6 +198,7 @@ class Method extends \ReflectionMethod
 	 * Returns all annotations.
 	 * @return array
 	 */
+	#[\ReturnTypeWillChange]
 	public function getAnnotations()
 	{
 		return AnnotationsParser::getAll($this);
@@ -199,6 +210,7 @@ class Method extends \ReflectionMethod
 	 * Returns value of annotation 'description'.
 	 * @return string
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDescription()
 	{
 		return $this->getAnnotation('description');
@@ -213,6 +225,7 @@ class Method extends \ReflectionMethod
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public static function getReflection()
 	{
 		return new ClassType(get_called_class());
@@ -220,6 +233,7 @@ class Method extends \ReflectionMethod
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __call($name, $args)
 	{
 		return ObjectMixin::call($this, $name, $args);
@@ -227,6 +241,7 @@ class Method extends \ReflectionMethod
 
 
 
+	#[\ReturnTypeWillChange]
 	public function &__get($name)
 	{
 		return ObjectMixin::get($this, $name);
@@ -234,6 +249,7 @@ class Method extends \ReflectionMethod
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __set($name, $value)
 	{
 		return ObjectMixin::set($this, $name, $value);
@@ -241,6 +257,7 @@ class Method extends \ReflectionMethod
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __isset($name)
 	{
 		return ObjectMixin::has($this, $name);
@@ -248,6 +265,7 @@ class Method extends \ReflectionMethod
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __unset($name)
 	{
 		ObjectMixin::remove($this, $name);
@@ -260,6 +278,7 @@ class Method extends \ReflectionMethod
 
 
 	/** @internal */
+	#[\ReturnTypeWillChange]
 	public static function buildDefaultParameters($params)
 	{
 		$res = array();
@@ -278,6 +297,7 @@ class Method extends \ReflectionMethod
 
 
 	/** @internal */
+	#[\ReturnTypeWillChange]
 	public static function combineArgs($params, $args)
 	{
 		$res = array();

@@ -56,6 +56,7 @@ class GlobalFunction extends \ReflectionFunction
 	/**
 	 * @return array
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDefaultParameters()
 	{
 		return Method::buildDefaultParameters(parent::getParameters());
@@ -68,6 +69,7 @@ class GlobalFunction extends \ReflectionFunction
 	 * @param  array
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	public function invokeNamedArgs($args)
 	{
 		return $this->invokeArgs(Method::combineArgs($this->getDefaultParameters(), $args));
@@ -78,6 +80,7 @@ class GlobalFunction extends \ReflectionFunction
 	/**
 	 * @return Nette\Callback
 	 */
+	#[\ReturnTypeWillChange]
 	public function toCallback()
 	{
 		return new Nette\Callback($this->value);
@@ -92,6 +95,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getClosure()
 	{
 		return $this->isClosure() ? $this->value : NULL;
@@ -106,6 +110,7 @@ class GlobalFunction extends \ReflectionFunction
 	/**
 	 * @return Extension
 	 */
+	#[\ReturnTypeWillChange]
 	public function getExtension()
 	{
 		return ($name = $this->getExtensionName()) ? new Extension($name) : NULL;
@@ -113,6 +118,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getParameters()
 	{
 		foreach ($res = parent::getParameters() as $key => $val) {
@@ -130,6 +136,7 @@ class GlobalFunction extends \ReflectionFunction
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public static function getReflection()
 	{
 		return new ClassType(get_called_class());
@@ -137,6 +144,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __call($name, $args)
 	{
 		return ObjectMixin::call($this, $name, $args);
@@ -144,6 +152,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
+	#[\ReturnTypeWillChange]
 	public function &__get($name)
 	{
 		return ObjectMixin::get($this, $name);
@@ -151,6 +160,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __set($name, $value)
 	{
 		return ObjectMixin::set($this, $name, $value);
@@ -158,6 +168,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __isset($name)
 	{
 		return ObjectMixin::has($this, $name);
@@ -165,6 +176,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __unset($name)
 	{
 		ObjectMixin::remove($this, $name);

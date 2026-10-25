@@ -61,6 +61,7 @@ class ClassType extends \ReflectionClass
 	 * @param  string|object
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public static function from($class)
 	{
 		return new static($class);
@@ -78,6 +79,7 @@ class ClassType extends \ReflectionClass
 	/**
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function hasEventProperty($name)
 	{
 		if (preg_match('#^on[A-Z]#', $name) && $this->hasProperty($name)) {
@@ -95,6 +97,7 @@ class ClassType extends \ReflectionClass
 	 * @param  mixed   callback or closure
 	 * @return ClassType  provides a fluent interface
 	 */
+	#[\ReturnTypeWillChange]
 	public function setExtensionMethod($name, $callback)
 	{
 		$l = & self::$extMethods[strtolower($name)];
@@ -110,6 +113,7 @@ class ClassType extends \ReflectionClass
 	 * @param  string  method name
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	public function getExtensionMethod($name)
 	{
 		$class = strtolower($this->getName());
@@ -144,6 +148,7 @@ class ClassType extends \ReflectionClass
 	 * @param  string
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function is($type)
 	{
 		return $this->isSubclassOf($type) || strcasecmp($this->getName(), ltrim($type, '\\')) === 0;
@@ -158,6 +163,7 @@ class ClassType extends \ReflectionClass
 	/**
 	 * @return Method
 	 */
+	#[\ReturnTypeWillChange]
 	public function getConstructor()
 	{
 		return ($ref = parent::getConstructor()) ? Method::from($this->getName(), $ref->getName()) : NULL;
@@ -168,6 +174,7 @@ class ClassType extends \ReflectionClass
 	/**
 	 * @return Extension
 	 */
+	#[\ReturnTypeWillChange]
 	public function getExtension()
 	{
 		return ($name = $this->getExtensionName()) ? new Extension($name) : NULL;
@@ -175,6 +182,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getInterfaces()
 	{
 		$res = array();
@@ -189,6 +197,7 @@ class ClassType extends \ReflectionClass
 	/**
 	 * @return Method
 	 */
+	#[\ReturnTypeWillChange]
 	public function getMethod($name)
 	{
 		return new Method($this->getName(), $name);
@@ -196,6 +205,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getMethods($filter = -1)
 	{
 		foreach ($res = parent::getMethods($filter) as $key => $val) {
@@ -209,6 +219,7 @@ class ClassType extends \ReflectionClass
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public function getParentClass()
 	{
 		return ($ref = parent::getParentClass()) ? new static($ref->getName()) : NULL;
@@ -216,6 +227,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getProperties($filter = -1)
 	{
 		foreach ($res = parent::getProperties($filter) as $key => $val) {
@@ -229,6 +241,7 @@ class ClassType extends \ReflectionClass
 	/**
 	 * @return Property
 	 */
+	#[\ReturnTypeWillChange]
 	public function getProperty($name)
 	{
 		return new Property($this->getName(), $name);
@@ -245,6 +258,7 @@ class ClassType extends \ReflectionClass
 	 * @param  string
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function hasAnnotation($name)
 	{
 		$res = AnnotationsParser::getAll($this);
@@ -258,6 +272,7 @@ class ClassType extends \ReflectionClass
 	 * @param  string
 	 * @return IAnnotation
 	 */
+	#[\ReturnTypeWillChange]
 	public function getAnnotation($name)
 	{
 		$res = AnnotationsParser::getAll($this);
@@ -270,6 +285,7 @@ class ClassType extends \ReflectionClass
 	 * Returns all annotations.
 	 * @return array
 	 */
+	#[\ReturnTypeWillChange]
 	public function getAnnotations()
 	{
 		return AnnotationsParser::getAll($this);
@@ -281,6 +297,7 @@ class ClassType extends \ReflectionClass
 	 * Returns value of annotation 'description'.
 	 * @return string
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDescription()
 	{
 		return $this->getAnnotation('description');
@@ -295,6 +312,7 @@ class ClassType extends \ReflectionClass
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public static function getReflection()
 	{
 		return new ClassType(get_called_class());
@@ -302,6 +320,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __call($name, $args)
 	{
 		return ObjectMixin::call($this, $name, $args);
@@ -309,6 +328,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function &__get($name)
 	{
 		return ObjectMixin::get($this, $name);
@@ -316,6 +336,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __set($name, $value)
 	{
 		return ObjectMixin::set($this, $name, $value);
@@ -323,6 +344,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __isset($name)
 	{
 		return ObjectMixin::has($this, $name);
@@ -330,6 +352,7 @@ class ClassType extends \ReflectionClass
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __unset($name)
 	{
 		ObjectMixin::remove($this, $name);

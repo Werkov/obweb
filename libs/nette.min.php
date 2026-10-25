@@ -1091,65 +1091,87 @@ getSession($namespace=NULL){$handler=$this->context->getByClass('Nette\Http\Sess
 function
 getUser(){return$this->context->getByClass('Nette\Http\IUser');}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-ClassType extends \ReflectionClass{private static$extMethods;public static
+ClassType extends \ReflectionClass{private static$extMethods;#[\ReturnTypeWillChange]
+public static
 function
 from($class){return new static($class);}public
 function
-__toString(){return'Class '.$this->getName();}public
+__toString(){return'Class '.$this->getName();}#[\ReturnTypeWillChange]
+public
 function
 hasEventProperty($name){if(preg_match('#^on[A-Z]#',$name)&&$this->hasProperty($name)){$rp=$this->getProperty($name);return$rp->isPublic()&&!$rp->isStatic();}return
-FALSE;}public
+FALSE;}#[\ReturnTypeWillChange]
+public
 function
-setExtensionMethod($name,$callback){$l=&self::$extMethods[strtolower($name)];$l[strtolower($this->getName())]=callback($callback);$l['']=NULL;return$this;}public
+setExtensionMethod($name,$callback){$l=&self::$extMethods[strtolower($name)];$l[strtolower($this->getName())]=callback($callback);$l['']=NULL;return$this;}#[\ReturnTypeWillChange]
+public
 function
 getExtensionMethod($name){$class=strtolower($this->getName());$l=&self::$extMethods[strtolower($name)];if(empty($l)){return
-FALSE;}elseif(isset($l[''][$class])){return$l[''][$class];}$cl=$class;do{if(isset($l[$cl])){return$l[''][$class]=$l[$cl];}}while(($cl=strtolower(get_parent_class($cl)))!=='');foreach(class_implements($class)as$cl){$cl=strtolower($cl);if(isset($l[$cl])){return$l[''][$class]=$l[$cl];}}return$l[''][$class]=FALSE;}public
+FALSE;}elseif(isset($l[''][$class])){return$l[''][$class];}$cl=$class;do{if(isset($l[$cl])){return$l[''][$class]=$l[$cl];}}while(($cl=strtolower(get_parent_class($cl)))!=='');foreach(class_implements($class)as$cl){$cl=strtolower($cl);if(isset($l[$cl])){return$l[''][$class]=$l[$cl];}}return$l[''][$class]=FALSE;}#[\ReturnTypeWillChange]
+public
 function
-is($type){return$this->isSubclassOf($type)||strcasecmp($this->getName(),ltrim($type,'\\'))===0;}public
+is($type){return$this->isSubclassOf($type)||strcasecmp($this->getName(),ltrim($type,'\\'))===0;}#[\ReturnTypeWillChange]
+public
 function
-getConstructor(){return($ref=parent::getConstructor())?Method::from($this->getName(),$ref->getName()):NULL;}public
+getConstructor(){return($ref=parent::getConstructor())?Method::from($this->getName(),$ref->getName()):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getExtension(){return($name=$this->getExtensionName())?new
-Extension($name):NULL;}public
+Extension($name):NULL;}#[\ReturnTypeWillChange]
+public
 function
-getInterfaces(){$res=array();foreach(parent::getInterfaceNames()as$val){$res[$val]=new static($val);}return$res;}public
+getInterfaces(){$res=array();foreach(parent::getInterfaceNames()as$val){$res[$val]=new static($val);}return$res;}#[\ReturnTypeWillChange]
+public
 function
 getMethod($name){return new
-Method($this->getName(),$name);}public
+Method($this->getName(),$name);}#[\ReturnTypeWillChange]
+public
 function
 getMethods($filter=-1){foreach($res=parent::getMethods($filter)as$key=>$val){$res[$key]=new
-Method($this->getName(),$val->getName());}return$res;}public
+Method($this->getName(),$val->getName());}return$res;}#[\ReturnTypeWillChange]
+public
 function
-getParentClass(){return($ref=parent::getParentClass())?new static($ref->getName()):NULL;}public
+getParentClass(){return($ref=parent::getParentClass())?new static($ref->getName()):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getProperties($filter=-1){foreach($res=parent::getProperties($filter)as$key=>$val){$res[$key]=new
-Property($this->getName(),$val->getName());}return$res;}public
+Property($this->getName(),$val->getName());}return$res;}#[\ReturnTypeWillChange]
+public
 function
 getProperty($name){return new
-Property($this->getName(),$name);}public
+Property($this->getName(),$name);}#[\ReturnTypeWillChange]
+public
 function
-hasAnnotation($name){$res=AnnotationsParser::getAll($this);return!empty($res[$name]);}public
+hasAnnotation($name){$res=AnnotationsParser::getAll($this);return!empty($res[$name]);}#[\ReturnTypeWillChange]
+public
 function
-getAnnotation($name){$res=AnnotationsParser::getAll($this);return isset($res[$name])?end($res[$name]):NULL;}public
+getAnnotation($name){$res=AnnotationsParser::getAll($this);return isset($res[$name])?end($res[$name]):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getAnnotations(){return
-AnnotationsParser::getAll($this);}public
+AnnotationsParser::getAll($this);}#[\ReturnTypeWillChange]
+public
 function
-getDescription(){return$this->getAnnotation('description');}public static
+getDescription(){return$this->getAnnotation('description');}#[\ReturnTypeWillChange]
+public static
 function
 getReflection(){return new
-ClassType(get_called_class());}public
+ClassType(get_called_class());}#[\ReturnTypeWillChange]
+public
 function
 __call($name,$args){return
 ObjectMixin::call($this,$name,$args);}public
 function&__get($name){return
-ObjectMixin::get($this,$name);}public
+ObjectMixin::get($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __set($name,$value){return
-ObjectMixin::set($this,$name,$value);}public
+ObjectMixin::set($this,$name,$value);}#[\ReturnTypeWillChange]
+public
 function
 __isset($name){return
-ObjectMixin::has($this,$name);}public
+ObjectMixin::has($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Application\UI{use Nette;
 class
@@ -4883,20 +4905,23 @@ RE_STRING='\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"';const
 RE_IDENTIFIER='[_a-zA-Z\x7F-\xFF][_a-zA-Z0-9\x7F-\xFF-]*';public static$useReflection;public static$inherited=array('description','param','return');private static$cache;private static$timestamps;private static$cacheStorage;final public
 function
 __construct(){throw new
-Nette\StaticClassException;}public static
+Nette\StaticClassException;}#[\ReturnTypeWillChange]
+public static
 function
 getAll(\Reflector$r){if($r instanceof \ReflectionClass){$type=$r->getName();$member='';}elseif($r instanceof \ReflectionMethod){$type=$r->getDeclaringClass()->getName();$member=$r->getName();}else{$type=$r->getDeclaringClass()->getName();$member='$'.$r->getName();}if(!self::$useReflection){$file=$r instanceof \ReflectionClass?$r->getFileName():$r->getDeclaringClass()->getFileName();if($file&&isset(self::$timestamps[$file])&&self::$timestamps[$file]!==filemtime($file)){unset(self::$cache[$type]);}unset(self::$timestamps[$file]);}if(isset(self::$cache[$type][$member])){return
 self::$cache[$type][$member];}if(self::$useReflection===NULL){self::$useReflection=(bool)ClassType::from(__CLASS__)->getDocComment();}if(self::$useReflection){$annotations=self::parseComment($r->getDocComment());}else{if(!self::$cacheStorage){self::$cacheStorage=new
 Nette\Caching\Storages\DevNullStorage;}$outerCache=new
 Nette\Caching\Cache(self::$cacheStorage,'Nette.Reflection.Annotations');if(self::$cache===NULL){self::$cache=(array)$outerCache->offsetGet('list');self::$timestamps=isset(self::$cache['*'])?self::$cache['*']:array();}if(!isset(self::$cache[$type])&&$file){self::$cache['*'][$file]=filemtime($file);self::parseScript($file);$outerCache->save('list',self::$cache);}if(isset(self::$cache[$type][$member])){$annotations=self::$cache[$type][$member];}else{$annotations=array();}}if($r instanceof \ReflectionMethod&&!$r->isPrivate()&&(!$r->isConstructor()||!empty($annotations['inheritdoc'][0]))){try{$inherited=self::getAll(new \ReflectionMethod(get_parent_class($type),$member));}catch(\ReflectionException$e){try{$inherited=self::getAll($r->getPrototype());}catch(\ReflectionException$e){$inherited=array();}}$annotations+=array_intersect_key($inherited,array_flip(self::$inherited));}return
-self::$cache[$type][$member]=$annotations;}private static
+self::$cache[$type][$member]=$annotations;}#[\ReturnTypeWillChange]
+private static
 function
 parseComment($comment){static$tokens=array('true'=>TRUE,'false'=>FALSE,'null'=>NULL,''=>TRUE);$res=array();$comment=preg_replace('#^\s*\*\s?#ms','',trim($comment,'/*'));$parts=preg_split('#^\s*(?=@'.self::RE_IDENTIFIER.')#m',$comment,2);$description=trim($parts[0]);if($description!==''){$res['description']=array($description);}$matches=Strings::matchAll(isset($parts[1])?$parts[1]:'','~
 				(?<=\s|^)@('.self::RE_IDENTIFIER.')[ \t]*      ##  annotation
 				(
 					\((?>'.self::RE_STRING.'|[^\'")@]+)+\)|  ##  (value)
 					[^(@\r\n][^@\r\n]*|)                     ##  value
-			~xi');foreach($matches as$match){list(,$name,$value)=$match;if(substr($value,0,1)==='('){$items=array();$key='';$val=TRUE;$value[0]=',';while($m=Strings::match($value,'#\s*,\s*(?>('.self::RE_IDENTIFIER.')\s*=\s*)?('.self::RE_STRING.'|[^\'"),\s][^\'"),]*)#A')){$value=substr($value,strlen($m[0]));list(,$key,$val)=$m;if($val[0]==="'"||$val[0]==='"'){$val=substr($val,1,-1);}elseif(is_numeric($val)){$val=1*$val;}else{$lval=strtolower($val);$val=array_key_exists($lval,$tokens)?$tokens[$lval]:$val;}if($key===''){$items[]=$val;}else{$items[$key]=$val;}}$value=count($items)<2&&$key===''?$val:$items;}else{$value=trim($value);if(is_numeric($value)){$value=1*$value;}else{$lval=strtolower($value);$value=array_key_exists($lval,$tokens)?$tokens[$lval]:$value;}}$class=$name.'Annotation';if(class_exists($class)){$res[$name][]=new$class(is_array($value)?$value:array('value'=>$value));}else{$res[$name][]=is_array($value)?new \ArrayObject($value,\ArrayObject::ARRAY_AS_PROPS):$value;}}return$res;}private static
+			~xi');foreach($matches as$match){list(,$name,$value)=$match;if(substr($value,0,1)==='('){$items=array();$key='';$val=TRUE;$value[0]=',';while($m=Strings::match($value,'#\s*,\s*(?>('.self::RE_IDENTIFIER.')\s*=\s*)?('.self::RE_STRING.'|[^\'"),\s][^\'"),]*)#A')){$value=substr($value,strlen($m[0]));list(,$key,$val)=$m;if($val[0]==="'"||$val[0]==='"'){$val=substr($val,1,-1);}elseif(is_numeric($val)){$val=1*$val;}else{$lval=strtolower($val);$val=array_key_exists($lval,$tokens)?$tokens[$lval]:$val;}if($key===''){$items[]=$val;}else{$items[$key]=$val;}}$value=count($items)<2&&$key===''?$val:$items;}else{$value=trim($value);if(is_numeric($value)){$value=1*$value;}else{$lval=strtolower($value);$value=array_key_exists($lval,$tokens)?$tokens[$lval]:$value;}}$class=$name.'Annotation';if(class_exists($class)){$res[$name][]=new$class(is_array($value)?$value:array('value'=>$value));}else{$res[$name][]=is_array($value)?new \ArrayObject($value,\ArrayObject::ARRAY_AS_PROPS):$value;}}return$res;}#[\ReturnTypeWillChange]
+private static
 function
 parseScript($file){$T_NAMESPACE=PHP_VERSION_ID<50300?-1:T_NAMESPACE;$T_NS_SEPARATOR=PHP_VERSION_ID<50300?-1:T_NS_SEPARATOR;$s=file_get_contents($file);if(Strings::match($s,'#//nette'.'loader=(\S*)#')){return;}$expected=$namespace=$class=$docComment=NULL;$level=$classLevel=0;foreach(token_get_all($s)as$token){if(is_array($token)){switch($token[0]){case
 T_DOC_COMMENT:$docComment=$token[1];case
@@ -4920,196 +4945,254 @@ T_INTERFACE:$class=$namespace.$name;$classLevel=$level;$name='';case
 T_FUNCTION:if($token==='&'){continue 2;}case
 T_VAR:case
 T_PUBLIC:case
-T_PROTECTED:if($class&&$name!==NULL&&$docComment){self::$cache[$class][$name]=self::parseComment($docComment);}break;case$T_NAMESPACE:$namespace=$name.'\\';}$expected=$docComment=NULL;}if($token===';'){$docComment=NULL;}elseif($token==='{'){$docComment=NULL;$level++;}elseif($token==='}'){$level--;if($level===$classLevel){$class=NULL;}}}}public static
+T_PROTECTED:if($class&&$name!==NULL&&$docComment){self::$cache[$class][$name]=self::parseComment($docComment);}break;case$T_NAMESPACE:$namespace=$name.'\\';}$expected=$docComment=NULL;}if($token===';'){$docComment=NULL;}elseif($token==='{'){$docComment=NULL;$level++;}elseif($token==='}'){$level--;if($level===$classLevel){$class=NULL;}}}}#[\ReturnTypeWillChange]
+public static
 function
-setCacheStorage(Nette\Caching\IStorage$storage){self::$cacheStorage=$storage;}public static
+setCacheStorage(Nette\Caching\IStorage$storage){self::$cacheStorage=$storage;}#[\ReturnTypeWillChange]
+public static
 function
 getCacheStorage(){return
 self::$cacheStorage;}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
 Extension extends \ReflectionExtension{public
 function
-__toString(){return'Extension '.$this->getName();}public
+__toString(){return'Extension '.$this->getName();}#[\ReturnTypeWillChange]
+public
 function
 getClasses(){$res=array();foreach(parent::getClassNames()as$val){$res[$val]=new
-ClassType($val);}return$res;}public
+ClassType($val);}return$res;}#[\ReturnTypeWillChange]
+public
 function
 getFunctions(){foreach($res=parent::getFunctions()as$key=>$val){$res[$key]=new
-GlobalFunction($key);}return$res;}public static
+GlobalFunction($key);}return$res;}#[\ReturnTypeWillChange]
+public static
 function
 getReflection(){return new
-ClassType(get_called_class());}public
+ClassType(get_called_class());}#[\ReturnTypeWillChange]
+public
 function
 __call($name,$args){return
 ObjectMixin::call($this,$name,$args);}public
 function&__get($name){return
-ObjectMixin::get($this,$name);}public
+ObjectMixin::get($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __set($name,$value){return
-ObjectMixin::set($this,$name,$value);}public
+ObjectMixin::set($this,$name,$value);}#[\ReturnTypeWillChange]
+public
 function
 __isset($name){return
-ObjectMixin::has($this,$name);}public
+ObjectMixin::has($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
 GlobalFunction extends \ReflectionFunction{private$value;public
 function
-__construct($name){parent::__construct($this->value=$name);}public
+__construct($name){parent::__construct($this->value=$name);}#[\ReturnTypeWillChange]
+public
 function
 getDefaultParameters(){return
-Method::buildDefaultParameters(parent::getParameters());}public
+Method::buildDefaultParameters(parent::getParameters());}#[\ReturnTypeWillChange]
+public
 function
-invokeNamedArgs($args){return$this->invokeArgs(Method::combineArgs($this->getDefaultParameters(),$args));}public
+invokeNamedArgs($args){return$this->invokeArgs(Method::combineArgs($this->getDefaultParameters(),$args));}#[\ReturnTypeWillChange]
+public
 function
 toCallback(){return new
 Nette\Callback($this->value);}public
 function
-__toString(){return'Function '.$this->getName().'()';}public
+__toString(){return'Function '.$this->getName().'()';}#[\ReturnTypeWillChange]
+public
 function
-getClosure(){return$this->isClosure()?$this->value:NULL;}public
+getClosure(){return$this->isClosure()?$this->value:NULL;}#[\ReturnTypeWillChange]
+public
 function
 getExtension(){return($name=$this->getExtensionName())?new
-Extension($name):NULL;}public
+Extension($name):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getParameters(){foreach($res=parent::getParameters()as$key=>$val){$res[$key]=new
-Parameter($this->value,$val->getName());}return$res;}public static
+Parameter($this->value,$val->getName());}return$res;}#[\ReturnTypeWillChange]
+public static
 function
 getReflection(){return new
-ClassType(get_called_class());}public
+ClassType(get_called_class());}#[\ReturnTypeWillChange]
+public
 function
 __call($name,$args){return
 ObjectMixin::call($this,$name,$args);}public
 function&__get($name){return
-ObjectMixin::get($this,$name);}public
+ObjectMixin::get($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __set($name,$value){return
-ObjectMixin::set($this,$name,$value);}public
+ObjectMixin::set($this,$name,$value);}#[\ReturnTypeWillChange]
+public
 function
 __isset($name){return
-ObjectMixin::has($this,$name);}public
+ObjectMixin::has($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-Method extends \ReflectionMethod{public static
+Method extends \ReflectionMethod{#[\ReturnTypeWillChange]
+public static
 function
-from($class,$method){return new static(is_object($class)?get_class($class):$class,$method);}public
+from($class,$method){return new static(is_object($class)?get_class($class):$class,$method);}#[\ReturnTypeWillChange]
+public
 function
 getDefaultParameters(){return
-self::buildDefaultParameters(parent::getParameters());}public
+self::buildDefaultParameters(parent::getParameters());}#[\ReturnTypeWillChange]
+public
 function
-invokeNamedArgs($object,$args){return$this->invokeArgs($object,self::combineArgs($this->getDefaultParameters(),$args));}public
+invokeNamedArgs($object,$args){return$this->invokeArgs($object,self::combineArgs($this->getDefaultParameters(),$args));}#[\ReturnTypeWillChange]
+public
 function
 toCallback(){return new
 Nette\Callback(parent::getDeclaringClass()->getName(),$this->getName());}public
 function
-__toString(){return'Method '.parent::getDeclaringClass()->getName().'::'.$this->getName().'()';}public
+__toString(){return'Method '.parent::getDeclaringClass()->getName().'::'.$this->getName().'()';}#[\ReturnTypeWillChange]
+public
 function
 getDeclaringClass(){return new
-ClassType(parent::getDeclaringClass()->getName());}public
+ClassType(parent::getDeclaringClass()->getName());}#[\ReturnTypeWillChange]
+public
 function
 getPrototype(){$prototype=parent::getPrototype();return new
-Method($prototype->getDeclaringClass()->getName(),$prototype->getName());}public
+Method($prototype->getDeclaringClass()->getName(),$prototype->getName());}#[\ReturnTypeWillChange]
+public
 function
 getExtension(){return($name=$this->getExtensionName())?new
-Extension($name):NULL;}public
+Extension($name):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getParameters(){$me=array(parent::getDeclaringClass()->getName(),$this->getName());foreach($res=parent::getParameters()as$key=>$val){$res[$key]=new
-Parameter($me,$val->getName());}return$res;}public
+Parameter($me,$val->getName());}return$res;}#[\ReturnTypeWillChange]
+public
 function
-hasAnnotation($name){$res=AnnotationsParser::getAll($this);return!empty($res[$name]);}public
+hasAnnotation($name){$res=AnnotationsParser::getAll($this);return!empty($res[$name]);}#[\ReturnTypeWillChange]
+public
 function
-getAnnotation($name){$res=AnnotationsParser::getAll($this);return isset($res[$name])?end($res[$name]):NULL;}public
+getAnnotation($name){$res=AnnotationsParser::getAll($this);return isset($res[$name])?end($res[$name]):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getAnnotations(){return
-AnnotationsParser::getAll($this);}public
+AnnotationsParser::getAll($this);}#[\ReturnTypeWillChange]
+public
 function
-getDescription(){return$this->getAnnotation('description');}public static
+getDescription(){return$this->getAnnotation('description');}#[\ReturnTypeWillChange]
+public static
 function
 getReflection(){return new
-ClassType(get_called_class());}public
+ClassType(get_called_class());}#[\ReturnTypeWillChange]
+public
 function
 __call($name,$args){return
 ObjectMixin::call($this,$name,$args);}public
 function&__get($name){return
-ObjectMixin::get($this,$name);}public
+ObjectMixin::get($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __set($name,$value){return
-ObjectMixin::set($this,$name,$value);}public
+ObjectMixin::set($this,$name,$value);}#[\ReturnTypeWillChange]
+public
 function
 __isset($name){return
-ObjectMixin::has($this,$name);}public
+ObjectMixin::has($this,$name);}#[\ReturnTypeWillChange]
+public
 function
-__unset($name){ObjectMixin::remove($this,$name);}public static
+__unset($name){ObjectMixin::remove($this,$name);}#[\ReturnTypeWillChange]
+public static
 function
-buildDefaultParameters($params){$res=array();foreach($params as$param){$res[$param->getName()]=$param->isDefaultValueAvailable()?$param->getDefaultValue():NULL;if($param->isArray()){settype($res[$param->getName()],'array');}}return$res;}public static
+buildDefaultParameters($params){$res=array();foreach($params as$param){$res[$param->getName()]=$param->isDefaultValueAvailable()?$param->getDefaultValue():NULL;if($param->isArray()){settype($res[$param->getName()],'array');}}return$res;}#[\ReturnTypeWillChange]
+public static
 function
 combineArgs($params,$args){$res=array();$i=0;foreach($params as$name=>$def){if(isset($args[$name])){$val=$args[$name];if($def!==NULL){settype($val,gettype($def));}$res[$i++]=$val;}else{$res[$i++]=$def;}}return$res;}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
 Parameter extends \ReflectionParameter{private$function;public
 function
-__construct($function,$parameter){parent::__construct($this->function=$function,$parameter);}public
+__construct($function,$parameter){parent::__construct($this->function=$function,$parameter);}#[\ReturnTypeWillChange]
+public
 function
 getClass(){return($ref=parent::getClass())?new
-ClassType($ref->getName()):NULL;}public
+ClassType($ref->getName()):NULL;}#[\ReturnTypeWillChange]
+public
 function
-getClassName(){return($tmp=Nette\Utils\Strings::match($this,'#>\s+([a-z0-9_\\\\]+)#i'))?$tmp[1]:NULL;}public
+getClassName(){return($tmp=Nette\Utils\Strings::match($this,'#>\s+([a-z0-9_\\\\]+)#i'))?$tmp[1]:NULL;}#[\ReturnTypeWillChange]
+public
 function
 getDeclaringClass(){return($ref=parent::getDeclaringClass())?new
-ClassType($ref->getName()):NULL;}public
+ClassType($ref->getName()):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getDeclaringFunction(){return
 is_array($this->function)?new
 Method($this->function[0],$this->function[1]):new
 GlobalFunction($this->function);}public
 function
-__toString(){return'Parameter $'.parent::getName().' in '.$this->getDeclaringFunction();}public static
+__toString(){return'Parameter $'.parent::getName().' in '.$this->getDeclaringFunction();}#[\ReturnTypeWillChange]
+public static
 function
 getReflection(){return new
-ClassType(get_called_class());}public
+ClassType(get_called_class());}#[\ReturnTypeWillChange]
+public
 function
 __call($name,$args){return
 ObjectMixin::call($this,$name,$args);}public
 function&__get($name){return
-ObjectMixin::get($this,$name);}public
+ObjectMixin::get($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __set($name,$value){return
-ObjectMixin::set($this,$name,$value);}public
+ObjectMixin::set($this,$name,$value);}#[\ReturnTypeWillChange]
+public
 function
 __isset($name){return
-ObjectMixin::has($this,$name);}public
+ObjectMixin::has($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
 Property extends \ReflectionProperty{public
 function
-__toString(){return'Property '.parent::getDeclaringClass()->getName().'::$'.$this->getName();}public
+__toString(){return'Property '.parent::getDeclaringClass()->getName().'::$'.$this->getName();}#[\ReturnTypeWillChange]
+public
 function
 getDeclaringClass(){return new
-ClassType(parent::getDeclaringClass()->getName());}public
+ClassType(parent::getDeclaringClass()->getName());}#[\ReturnTypeWillChange]
+public
 function
-hasAnnotation($name){$res=AnnotationsParser::getAll($this);return!empty($res[$name]);}public
+hasAnnotation($name){$res=AnnotationsParser::getAll($this);return!empty($res[$name]);}#[\ReturnTypeWillChange]
+public
 function
-getAnnotation($name){$res=AnnotationsParser::getAll($this);return isset($res[$name])?end($res[$name]):NULL;}public
+getAnnotation($name){$res=AnnotationsParser::getAll($this);return isset($res[$name])?end($res[$name]):NULL;}#[\ReturnTypeWillChange]
+public
 function
 getAnnotations(){return
-AnnotationsParser::getAll($this);}public
+AnnotationsParser::getAll($this);}#[\ReturnTypeWillChange]
+public
 function
-getDescription(){return$this->getAnnotation('description');}public static
+getDescription(){return$this->getAnnotation('description');}#[\ReturnTypeWillChange]
+public static
 function
 getReflection(){return new
-ClassType(get_called_class());}public
+ClassType(get_called_class());}#[\ReturnTypeWillChange]
+public
 function
 __call($name,$args){return
 ObjectMixin::call($this,$name,$args);}public
 function&__get($name){return
-ObjectMixin::get($this,$name);}public
+ObjectMixin::get($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __set($name,$value){return
-ObjectMixin::set($this,$name,$value);}public
+ObjectMixin::set($this,$name,$value);}#[\ReturnTypeWillChange]
+public
 function
 __isset($name){return
-ObjectMixin::has($this,$name);}public
+ObjectMixin::has($this,$name);}#[\ReturnTypeWillChange]
+public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Security{use Nette;
 class
