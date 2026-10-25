@@ -13,4 +13,5 @@ Containerized run
 1) Clone the repository.
 2) Copy app/config/*neon.sample to app/config/*.neon.
 3) docker compose up --build
-4) localhost:8080
+4) Make directories 'temp', 'log', 'www/webcache' and 'www/data/webcache' writeable to webserver (or use Dockerfile which sets permissions).
+5) localhost:8080

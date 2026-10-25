@@ -12,8 +12,8 @@ RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
     /etc/apache2/sites-available/*.conf \
     /etc/apache2/apache2.conf \
     /etc/apache2/conf-available/*.conf \
-    && mkdir -p temp log \
-    && chown -R www-data:www-data temp log \
-    && chmod -R u+rwX,g+rwX temp log
+    && mkdir -p temp log www/webcache www/data/webcache \
+    && chown -R www-data:www-data temp log www/webcache www/data/webcache \
+    && chmod -R u+rwX,g+rwX temp log www/webcache www/data/webcache
 
 EXPOSE 80
