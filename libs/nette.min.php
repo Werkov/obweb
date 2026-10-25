@@ -2,10 +2,10 @@
 namespace {
 error_reporting(E_ALL|E_STRICT);@iconv_set_encoding('internal_encoding','UTF-8');extension_loaded('mbstring')&&mb_internal_encoding('UTF-8');@header('X-Powered-By: Nette Framework');@header('Content-Type: text/html; charset=utf-8');define('NETTE',TRUE);define('NETTE_DIR',__DIR__);define('NETTE_VERSION_ID',20000);define('NETTE_PACKAGE','5.3');}namespace Nette\Application{use Nette;
 class
-AbortException extends\Exception{}class
-ApplicationException extends\Exception{}class
-InvalidPresenterException extends\Exception{}class
-BadRequestException extends\Exception{protected$defaultCode=404;public
+AbortException extends \Exception{}class
+ApplicationException extends \Exception{}class
+InvalidPresenterException extends \Exception{}class
+BadRequestException extends \Exception{protected$defaultCode=404;public
 function
 __construct($message='',$code=0,\Exception$previous=NULL){if($code<200||$code>504){$code=$this->defaultCode;}{parent::__construct($message,$code,$previous);}}}class
 ForbiddenRequestException extends
@@ -398,7 +398,7 @@ FILTER_STRICT='filterStrict';const
 OPTIONAL=0,PATH_OPTIONAL=1,CONSTANT=2;public static$defaultFlags=0;public static$styles=array('#'=>array(self::PATTERN=>'[^/]+',self::FILTER_IN=>'rawurldecode',self::FILTER_OUT=>'rawurlencode',),'?#'=>array(),'module'=>array(self::PATTERN=>'[a-z][a-z0-9.-]*',self::FILTER_IN=>array(__CLASS__,'path2presenter'),self::FILTER_OUT=>array(__CLASS__,'presenter2path'),),'presenter'=>array(self::PATTERN=>'[a-z][a-z0-9.-]*',self::FILTER_IN=>array(__CLASS__,'path2presenter'),self::FILTER_OUT=>array(__CLASS__,'presenter2path'),),'action'=>array(self::PATTERN=>'[a-z][a-z0-9-]*',self::FILTER_IN=>array(__CLASS__,'path2action'),self::FILTER_OUT=>array(__CLASS__,'action2path'),),'?module'=>array(),'?presenter'=>array(),'?action'=>array(),);private$mask;private$sequence;private$re;private$metadata=array();private$xlat;private$type;private$flags;public
 function
 __construct($mask,$metadata=array(),$flags=0){if(is_string($metadata)){$a=strrpos($metadata,':');if(!$a){throw new
-Nette\InvalidArgumentException("Second argument must be array or string in format Presenter:action, '$metadata' given.");}$metadata=array(self::PRESENTER_KEY=>substr($metadata,0,$a),'action'=>$a===strlen($metadata)-1?Application\UI\Presenter::DEFAULT_ACTION:substr($metadata,$a+1),);}elseif($metadata instanceof\Closure||$metadata instanceof
+Nette\InvalidArgumentException("Second argument must be array or string in format Presenter:action, '$metadata' given.");}$metadata=array(self::PRESENTER_KEY=>substr($metadata,0,$a),'action'=>$a===strlen($metadata)-1?Application\UI\Presenter::DEFAULT_ACTION:substr($metadata,$a+1),);}elseif($metadata instanceof \Closure||$metadata instanceof
 Nette\Callback){$metadata=array(self::PRESENTER_KEY=>'Nette:Micro','callback'=>$metadata,);}$this->flags=$flags|static::$defaultFlags;$this->setMask($mask,$metadata);}public
 function
 match(Nette\Http\IRequest$httpRequest){$url=$httpRequest->getUrl();if($this->type===self::HOST){$path='//'.$url->getHost().$url->getPath();}elseif($this->type===self::RELATIVE){$basePath=$url->getBasePath();if(strncmp($url->getPath(),$basePath,strlen($basePath))!==0){return
@@ -454,9 +454,9 @@ setStyleProperty($style,$key,$value){if(!isset(static::$styles[$style])){throw n
 Nette\InvalidArgumentException("Style '$style' doesn't exist.");}static::$styles[$style][$key]=$value;}}}namespace Nette{use Nette;
 class
 ArrayList extends
-LegacyObject implements\ArrayAccess,\Countable,\IteratorAggregate{private$list=array();public
+LegacyObject implements \ArrayAccess,\Countable,\IteratorAggregate{private$list=array();public
 function
-getIterator(){return new\ArrayIterator($this->list);}public
+getIterator(){return new \ArrayIterator($this->list);}public
 function
 count(){return
 count($this->list);}public
@@ -596,7 +596,7 @@ IComponent&&!isset($this->components[$name])){$class=get_class($this);throw new
 Nette\UnexpectedValueException("Method $class::$method() did not return or create the desired component.");}return$component;}}final public
 function
 getComponents($deep=FALSE,$filterType=NULL){$iterator=new
-RecursiveComponentIterator($this->components);if($deep){$deep=$deep>0?\RecursiveIteratorIterator::SELF_FIRST:\RecursiveIteratorIterator::CHILD_FIRST;$iterator=new\RecursiveIteratorIterator($iterator,$deep);}if($filterType){$iterator=new
+RecursiveComponentIterator($this->components);if($deep){$deep=$deep>0?\RecursiveIteratorIterator::SELF_FIRST:\RecursiveIteratorIterator::CHILD_FIRST;$iterator=new \RecursiveIteratorIterator($iterator,$deep);}if($filterType){$iterator=new
 Nette\Iterators\InstanceFilter($iterator,$filterType);}return$iterator;}protected
 function
 validateChildComponent(IComponent$child){}public
@@ -707,11 +707,11 @@ function
 getSnippetId($name=NULL){return'snippet-'.$this->getUniqueId().'-'.$name;}}}namespace Nette\Forms{use Nette;
 class
 Container extends
-Nette\ComponentModel\Container implements\ArrayAccess{public$onValidate;protected$currentGroup;protected$valid;public
+Nette\ComponentModel\Container implements \ArrayAccess{public$onValidate;protected$currentGroup;protected$valid;public
 function
 setDefaults($values,$erase=FALSE){$form=$this->getForm(FALSE);if(!$form||!$form->isAnchored()||!$form->isSubmitted()){$this->setValues($values,$erase);}return$this;}public
 function
-setValues($values,$erase=FALSE){if($values instanceof\Traversable){$values=iterator_to_array($values);}elseif(!is_array($values)){throw new
+setValues($values,$erase=FALSE){if($values instanceof \Traversable){$values=iterator_to_array($values);}elseif(!is_array($values)){throw new
 Nette\InvalidArgumentException("First parameter must be an array, ".gettype($values)." given.");}foreach($this->getComponents()as$name=>$control){if($control instanceof
 IControl){if(array_key_exists($name,$values)){$control->setValue($values[$name]);}elseif($erase){$control->setValue(NULL);}}elseif($control instanceof
 Container){if(array_key_exists($name,$values)){$control->setValues($values[$name],$erase);}elseif($erase){$control->setValues(array(),$erase);}}}return$this;}public
@@ -901,7 +901,7 @@ function
 signalReceived($signal){if($signal==='submit'){$this->fireEvents();}else{$class=get_class($this);throw new
 BadSignalException("Missing handler for signal '$signal' in $class.");}}}}namespace Nette\Application\UI{use Nette;
 class
-InvalidLinkException extends\Exception{}}namespace Nette\Application\UI{use Nette;
+InvalidLinkException extends \Exception{}}namespace Nette\Application\UI{use Nette;
 class
 Link extends
 Nette\LegacyObject{private$component;private$destination;private$params;public
@@ -1076,7 +1076,7 @@ getSession($namespace=NULL){$handler=$this->context->getByClass('Nette\Http\Sess
 function
 getUser(){return$this->context->getByClass('Nette\Http\IUser');}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-ClassType extends\ReflectionClass{private static$extMethods;public static
+ClassType extends \ReflectionClass{private static$extMethods;public static
 function
 from($class){return new static($class);}public
 function
@@ -1147,31 +1147,31 @@ getPersistentComponents($class=NULL){$class=$class===NULL?$this->getName():$clas
 function
 hasCallableMethod($method){$class=$this->getName();$cache=&self::$mcCache[strtolower($class.':'.$method)];if($cache===NULL)try{$cache=FALSE;$rm=Nette\Reflection\Method::from($class,$method);$cache=$this->isInstantiable()&&$rm->isPublic()&&!$rm->isAbstract()&&!$rm->isStatic();}catch(\ReflectionException$e){}return$cache;}}}namespace Nette{use Nette;
 class
-ArgumentOutOfRangeException extends\InvalidArgumentException{}class
-InvalidStateException extends\RuntimeException{}class
-NotImplementedException extends\LogicException{}class
-NotSupportedException extends\LogicException{}class
+ArgumentOutOfRangeException extends \InvalidArgumentException{}class
+InvalidStateException extends \RuntimeException{}class
+NotImplementedException extends \LogicException{}class
+NotSupportedException extends \LogicException{}class
 DeprecatedException extends
 NotSupportedException{}class
-MemberAccessException extends\LogicException{}class
-IOException extends\RuntimeException{}class
+MemberAccessException extends \LogicException{}class
+IOException extends \RuntimeException{}class
 FileNotFoundException extends
 IOException{}class
 DirectoryNotFoundException extends
 IOException{}class
-InvalidArgumentException extends\InvalidArgumentException{}class
-OutOfRangeException extends\OutOfRangeException{}class
-UnexpectedValueException extends\UnexpectedValueException{}class
-StaticClassException extends\LogicException{}class
-FatalErrorException extends\ErrorException{public
+InvalidArgumentException extends \InvalidArgumentException{}class
+OutOfRangeException extends \OutOfRangeException{}class
+UnexpectedValueException extends \UnexpectedValueException{}class
+StaticClassException extends \LogicException{}class
+FatalErrorException extends \ErrorException{public
 function
 __construct($message,$code,$severity,$file,$line,$context){parent::__construct($message,$code,$severity,$file,$line);$this->context=$context;}}}namespace Nette{use Nette;
 class
-ArrayHash extends\stdClass implements\ArrayAccess,\Countable,\IteratorAggregate{public static
+ArrayHash extends \stdClass implements \ArrayAccess,\Countable,\IteratorAggregate{public static
 function
 from($arr,$recursive=TRUE){$obj=new static;foreach($arr as$key=>$value){if($recursive&&is_array($value)){$obj->$key=static::from($value,TRUE);}else{$obj->$key=$value;}}return$obj;}public
 function
-getIterator(){return new\RecursiveArrayIterator($this);}public
+getIterator(){return new \RecursiveArrayIterator($this);}public
 function
 count(){return
 count((array)$this);}public
@@ -1186,7 +1186,7 @@ function
 offsetUnset($key){unset($this->$key);}}}namespace Nette\Caching{use Nette;
 class
 Cache extends
-Nette\LegacyObject implements\ArrayAccess{const
+Nette\LegacyObject implements \ArrayAccess{const
 PRIORITY='priority',EXPIRATION='expire',EXPIRE='expire',SLIDING='sliding',TAGS='tags',FILES='files',ITEMS='items',CONSTS='consts',CALLBACKS='callbacks',ALL='all';const
 NAMESPACE_SEPARATOR="\x00";private$storage;private$namespace;private$key;private$data;public
 function
@@ -1201,7 +1201,7 @@ function
 load($key,$fallback=NULL){$data=$this->storage->read($this->namespace.md5(is_scalar($key)?$key:serialize($key)));if($data===NULL&&$fallback){return$this->save($key,callback($fallback));}return$data;}public
 function
 save($key,$data,array$dp=NULL){$this->release();$key=$this->namespace.md5(is_scalar($key)?$key:serialize($key));if($data instanceof
-Nette\Callback||$data instanceof\Closure){$this->storage->lock($key);$data=callback($data)->invokeArgs(array(&$dp));}if($data===NULL){$this->storage->remove($key);}else{$this->storage->write($key,$data,$this->completeDependencies($dp,$data));return$data;}}private
+Nette\Callback||$data instanceof \Closure){$this->storage->lock($key);$data=callback($data)->invokeArgs(array(&$dp));}if($data===NULL){$this->storage->remove($key);}else{$this->storage->write($key,$data,$this->completeDependencies($dp,$data));return$data;}}private
 function
 completeDependencies($dp,$data){if(is_object($data)){$dp[self::CALLBACKS][]=array(array(__CLASS__,'checkSerializationVersion'),get_class($data),Nette\Reflection\ClassType::from($data)->getAnnotation('serializationVersion'));}if(isset($dp[Cache::EXPIRATION])){$dp[Cache::EXPIRATION]=Nette\DateTime::from($dp[Cache::EXPIRATION])->format('U')-time();}if(isset($dp[self::FILES])){foreach(array_unique((array)$dp[self::FILES])as$item){$dp[self::CALLBACKS][]=array(array(__CLASS__,'checkFile'),$item,@filemtime($item));}unset($dp[self::FILES]);}if(isset($dp[self::ITEMS])){$dp[self::ITEMS]=array_unique((array)$dp[self::ITEMS]);foreach($dp[self::ITEMS]as$k=>$item){$dp[self::ITEMS][$k]=$this->namespace.md5(is_scalar($item)?$item:serialize($item));}}if(isset($dp[self::CONSTS])){foreach(array_unique((array)$dp[self::CONSTS])as$item){$dp[self::CALLBACKS][]=array(array(__CLASS__,'checkConst'),$item,constant($item));}unset($dp[self::CONSTS]);}if(!is_array($dp)){$dp=array();}return$dp;}public
 function
@@ -1414,7 +1414,7 @@ isAvailable(){return
 extension_loaded('memcache');}public
 function
 __construct($host='localhost',$port=11211,$prefix='',IJournal$journal=NULL,$timeout=1){if(!static::isAvailable()){throw new
-Nette\NotSupportedException("PHP extension 'memcache' is not loaded.");}$this->prefix=$prefix;$this->journal=$journal;$this->memcache=new\Memcache;Nette\Diagnostics\Debugger::tryError();$this->memcache->connect($host,$port,$timeout);if(Nette\Diagnostics\Debugger::catchError($e)){throw new
+Nette\NotSupportedException("PHP extension 'memcache' is not loaded.");}$this->prefix=$prefix;$this->journal=$journal;$this->memcache=new \Memcache;Nette\Diagnostics\Debugger::tryError();$this->memcache->connect($host,$port,$timeout);if(Nette\Diagnostics\Debugger::catchError($e)){throw new
 Nette\InvalidStateException('Memcache::connect(): '.$e->getMessage(),0,$e);}}public
 function
 read($key){$key=$this->prefix.$key;$meta=$this->memcache->get($key);if(!$meta){return
@@ -1456,7 +1456,7 @@ class
 Callback extends
 LegacyObject{private$cb;public
 function
-__construct($t,$m=NULL){if($m===NULL){if(is_string($t)){$t=explode('::',$t,2);$this->cb=isset($t[1])?$t:$t[0];}elseif(is_object($t)){$this->cb=$t instanceof\Closure?$t:array($t,'__invoke');}else{$this->cb=$t;}}else{$this->cb=array($t,$m);}if(!is_callable($this->cb,TRUE)){throw new
+__construct($t,$m=NULL){if($m===NULL){if(is_string($t)){$t=explode('::',$t,2);$this->cb=isset($t[1])?$t:$t[0];}elseif(is_object($t)){$this->cb=$t instanceof \Closure?$t:array($t,'__invoke');}else{$this->cb=$t;}}else{$this->cb=array($t,$m);}if(!is_callable($this->cb,TRUE)){throw new
 InvalidArgumentException("Invalid callback.");}}public
 function
 __invoke(){if(!is_callable($this->cb)){throw new
@@ -1485,9 +1485,9 @@ function
 isStatic(){return
 is_array($this->cb)?is_string($this->cb[0]):is_string($this->cb);}public
 function
-__toString(){if($this->cb instanceof\Closure){return'{closure}';}elseif(is_string($this->cb)&&$this->cb[0]==="\0"){return'{lambda}';}else{is_callable($this->cb,TRUE,$textual);return$textual;}}}}namespace Nette\ComponentModel{use Nette;
+__toString(){if($this->cb instanceof \Closure){return'{closure}';}elseif(is_string($this->cb)&&$this->cb[0]==="\0"){return'{lambda}';}else{is_callable($this->cb,TRUE,$textual);return$textual;}}}}namespace Nette\ComponentModel{use Nette;
 class
-RecursiveComponentIterator extends\RecursiveArrayIterator implements\Countable{public
+RecursiveComponentIterator extends \RecursiveArrayIterator implements \Countable{public
 function
 hasChildren(){return$this->current()instanceof
 IContainer;}public
@@ -1569,9 +1569,9 @@ strcmp(Helpers::isInheriting($a),Helpers::isInheriting($b));});foreach($all as$n
 Nette\DI\ServiceCreationException("Service '$name': ".$e->getMessage(),NULL,$e);}}}public static
 function
 parseService(Nette\DI\ServiceDefinition$definition,$config,$shared=TRUE){if($config===NULL){return;}elseif(!is_array($config)){$config=array('class'=>NULL,'factory'=>$config);}$known=$shared?array('class','factory','arguments','setup','autowired','run','tags'):array('class','factory','arguments','setup','autowired','internal','parameters');if($error=array_diff(array_keys($config),$known)){throw new
-Nette\InvalidStateException("Unknown key '".implode("', '",$error)."' in definition of service.");}$arguments=array();if(array_key_exists('arguments',$config)){Validators::assertField($config,'arguments','array');$arguments=self::filterArguments($config['arguments']);$definition->setArguments($arguments);}if(array_key_exists('class',$config)||array_key_exists('factory',$config)){$definition->class=NULL;$definition->factory=NULL;}if(array_key_exists('class',$config)){Validators::assertField($config,'class','string|stdClass|null');if($config['class']instanceof\stdClass){$definition->setClass($config['class']->value,self::filterArguments($config['class']->attributes));}else{$definition->setClass($config['class'],$arguments);}}if(array_key_exists('factory',$config)){Validators::assertField($config,'factory','callable|stdClass|null');if($config['factory']instanceof\stdClass){$definition->setFactory($config['factory']->value,self::filterArguments($config['factory']->attributes));}else{$definition->setFactory($config['factory'],$arguments);}}if(isset($config['setup'])){if(Helpers::takeParent($config['setup'])){$definition->setup=array();}Validators::assertField($config,'setup','list');foreach($config['setup']as$id=>$setup){Validators::assert($setup,'callable|stdClass',"setup item #$id");if($setup instanceof\stdClass){Validators::assert($setup->value,'callable',"setup item #$id");if(strpos(is_array($setup->value)?implode('',$setup->value):$setup->value,'$')===FALSE){$definition->addSetup($setup->value,self::filterArguments($setup->attributes));}else{Validators::assert($setup->attributes,'list:1',"setup arguments for '$setup->value'");$definition->addSetup($setup->value,$setup->attributes[0]);}}else{$definition->addSetup($setup);}}}$definition->setShared($shared);if(isset($config['parameters'])){Validators::assertField($config,'parameters','array');$definition->setParameters($config['parameters']);}if(isset($config['autowired'])){Validators::assertField($config,'autowired','bool|string');$definition->setAutowired($config['autowired']);}if(isset($config['internal'])){Validators::assertField($config,'internal','bool');$definition->setInternal($config['internal']);}if(isset($config['run'])){$config['tags']['run']=(bool)$config['run'];}if(isset($config['tags'])){Validators::assertField($config,'tags','array');if(Helpers::takeParent($config['tags'])){$definition->tags=array();}foreach($config['tags']as$tag=>$attrs){if(is_int($tag)&&is_string($attrs)){$definition->addTag($attrs);}else{$definition->addTag($tag,$attrs);}}}}private static
+Nette\InvalidStateException("Unknown key '".implode("', '",$error)."' in definition of service.");}$arguments=array();if(array_key_exists('arguments',$config)){Validators::assertField($config,'arguments','array');$arguments=self::filterArguments($config['arguments']);$definition->setArguments($arguments);}if(array_key_exists('class',$config)||array_key_exists('factory',$config)){$definition->class=NULL;$definition->factory=NULL;}if(array_key_exists('class',$config)){Validators::assertField($config,'class','string|stdClass|null');if($config['class']instanceof \stdClass){$definition->setClass($config['class']->value,self::filterArguments($config['class']->attributes));}else{$definition->setClass($config['class'],$arguments);}}if(array_key_exists('factory',$config)){Validators::assertField($config,'factory','callable|stdClass|null');if($config['factory']instanceof \stdClass){$definition->setFactory($config['factory']->value,self::filterArguments($config['factory']->attributes));}else{$definition->setFactory($config['factory'],$arguments);}}if(isset($config['setup'])){if(Helpers::takeParent($config['setup'])){$definition->setup=array();}Validators::assertField($config,'setup','list');foreach($config['setup']as$id=>$setup){Validators::assert($setup,'callable|stdClass',"setup item #$id");if($setup instanceof \stdClass){Validators::assert($setup->value,'callable',"setup item #$id");if(strpos(is_array($setup->value)?implode('',$setup->value):$setup->value,'$')===FALSE){$definition->addSetup($setup->value,self::filterArguments($setup->attributes));}else{Validators::assert($setup->attributes,'list:1',"setup arguments for '$setup->value'");$definition->addSetup($setup->value,$setup->attributes[0]);}}else{$definition->addSetup($setup);}}}$definition->setShared($shared);if(isset($config['parameters'])){Validators::assertField($config,'parameters','array');$definition->setParameters($config['parameters']);}if(isset($config['autowired'])){Validators::assertField($config,'autowired','bool|string');$definition->setAutowired($config['autowired']);}if(isset($config['internal'])){Validators::assertField($config,'internal','bool');$definition->setInternal($config['internal']);}if(isset($config['run'])){$config['tags']['run']=(bool)$config['run'];}if(isset($config['tags'])){Validators::assertField($config,'tags','array');if(Helpers::takeParent($config['tags'])){$definition->tags=array();}foreach($config['tags']as$tag=>$attrs){if(is_int($tag)&&is_string($attrs)){$definition->addTag($attrs);}else{$definition->addTag($tag,$attrs);}}}}private static
 function
-filterArguments(array$args){foreach($args as$k=>$v){if($v==='...'){unset($args[$k]);}elseif($v instanceof\stdClass&&isset($v->value,$v->attributes)){$args[$k]=new
+filterArguments(array$args){foreach($args as$k=>$v){if($v==='...'){unset($args[$k]);}elseif($v instanceof \stdClass&&isset($v->value,$v->attributes)){$args[$k]=new
 Nette\DI\Statement($v->value,self::filterArguments($v->attributes));}}return$args;}}}namespace Nette\Config{use Nette,Nette\DI\ContainerBuilder; abstract
 class
 CompilerExtension extends
@@ -1832,7 +1832,7 @@ initialize(Connection$connection){$panel=new static;Debugger::$blueScreen->addPa
 function
 logQuery(Nette\Database\Statement$result,array$params=NULL){if($this->disabled){return;}$source=NULL;foreach(debug_backtrace(FALSE)as$row){if(isset($row['file'])&&is_file($row['file'])&&strpos($row['file'],NETTE_DIR.DIRECTORY_SEPARATOR)!==0){if(isset($row['function'])&&strpos($row['function'],'call_user_func')===0)continue;if(isset($row['class'])&&is_subclass_of($row['class'],'\\Nette\\Database\\Connection'))continue;$source=array($row['file'],(int)$row['line']);break;}}$this->totalTime+=$result->time;$this->queries[]=array($result->queryString,$params,$result->time,$result->rowCount(),$result->getConnection(),$source);}public
 function
-renderException($e){if($e instanceof\PDOException&&isset($e->queryString)){return array('tab'=>'SQL','panel'=>Connection::highlightSql($e->queryString),);}}public
+renderException($e){if($e instanceof \PDOException&&isset($e->queryString)){return array('tab'=>'SQL','panel'=>Connection::highlightSql($e->queryString),);}}public
 function
 getTab(){return'<span title="Nette\\Database '.htmlSpecialChars($this->name).'">'.'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAEYSURBVBgZBcHPio5hGAfg6/2+R980k6wmJgsJ5U/ZOAqbSc2GnXOwUg7BESgLUeIQ1GSjLFnMwsKGGg1qxJRmPM97/1zXFAAAAEADdlfZzr26miup2svnelq7d2aYgt3rebl585wN6+K3I1/9fJe7O/uIePP2SypJkiRJ0vMhr55FLCA3zgIAOK9uQ4MS361ZOSX+OrTvkgINSjS/HIvhjxNNFGgQsbSmabohKDNoUGLohsls6BaiQIMSs2FYmnXdUsygQYmumy3Nhi6igwalDEOJEjPKP7CA2aFNK8Bkyy3fdNCg7r9/fW3jgpVJbDmy5+PB2IYp4MXFelQ7izPrhkPHB+P5/PjhD5gCgCenx+VR/dODEwD+A3T7nqbxwf1HAAAAAElFTkSuQmCC" />'.count($this->queries).' queries'.($this->totalTime?' / '.sprintf('%0.1f',$this->totalTime*1000).'ms':'').'</span>';}public
 function
@@ -2065,7 +2065,7 @@ function
 formatLike($value,$pos){throw new
 Nette\NotSupportedException;}public
 function
-normalizeRow($row,$statement){if(!is_object($row)){$iterator=$row;}elseif($row instanceof\Traversable){$iterator=iterator_to_array($row);}else{$iterator=(array)$row;}foreach($iterator as$key=>$value){unset($row[$key]);if($key[0]==='['||$key[0]==='"'){$key=substr($key,1,-1);}$row[$key]=$value;}return$row;}public
+normalizeRow($row,$statement){if(!is_object($row)){$iterator=$row;}elseif($row instanceof \Traversable){$iterator=iterator_to_array($row);}else{$iterator=(array)$row;}foreach($iterator as$key=>$value){unset($row[$key]);if($key[0]==='['||$key[0]==='"'){$key=substr($key,1,-1);}$row[$key]=$value;}return$row;}public
 function
 getForeignKeys($table){throw new
 NotSupportedException;}}}namespace Nette\Database{use Nette;
@@ -2108,9 +2108,9 @@ __destruct(){if($this->cache){$this->cache->save('structure',$this->structure);}
 function
 getPrimary($table){$primary=&$this->structure['primary'][$table];if(isset($primary)){return$primary;}if($this->connection->getAttribute(\PDO::ATTR_DRIVER_NAME)==='sqlite'){$query=$this->connection->query("PRAGMA table_info($table)");$primaryKey='pk';$primaryVal='1';$primaryKeyColumn='name';}else{$query=$this->connection->query("EXPLAIN $table");$primaryKey=3;$primaryVal='PRI';$primaryKeyColumn=0;}foreach($query as$column){if($column[$primaryKey]===$primaryVal){if($primary!==NULL){$primary=FALSE;break;}$primary=$column[$primaryKeyColumn];}}return$primary;}public
 function
-getHasManyReference($table,$key,$refresh=TRUE){$reference=$this->structure['hasMany'];if(!empty($reference[$table])){foreach($reference[$table]as$targetTable=>$targetColumn){if(strpos($targetTable,strtolower($key))!==FALSE){return array($targetTable,$targetColumn,);}}}if(!$refresh){throw new\PDOException("No reference found for \${$table}->related({$key}).");}$this->reloadTableReferenceFor($table);return$this->getHasManyReference($table,$key,FALSE);}public
+getHasManyReference($table,$key,$refresh=TRUE){$reference=$this->structure['hasMany'];if(!empty($reference[$table])){foreach($reference[$table]as$targetTable=>$targetColumn){if(strpos($targetTable,strtolower($key))!==FALSE){return array($targetTable,$targetColumn,);}}}if(!$refresh){throw new \PDOException("No reference found for \${$table}->related({$key}).");}$this->reloadTableReferenceFor($table);return$this->getHasManyReference($table,$key,FALSE);}public
 function
-getBelongsToReference($table,$key,$refresh=TRUE){$reference=$this->structure['belongsTo'];if(!empty($reference[$table])){foreach($reference[$table]as$column=>$targetTable){if(strpos($column,strtolower($key))!==FALSE){return array($targetTable,$column,);}}}if(!$refresh){throw new\PDOException("No reference found for \${$table}->{$key}.");}$this->reloadTableReference($table);return$this->getBelongsToReference($table,$key,FALSE);}protected
+getBelongsToReference($table,$key,$refresh=TRUE){$reference=$this->structure['belongsTo'];if(!empty($reference[$table])){foreach($reference[$table]as$column=>$targetTable){if(strpos($column,strtolower($key))!==FALSE){return array($targetTable,$column,);}}}if(!$refresh){throw new \PDOException("No reference found for \${$table}->{$key}.");}$this->reloadTableReference($table);return$this->getBelongsToReference($table,$key,FALSE);}protected
 function
 reloadTableReferenceFor($table){$tables=array();$query='SELECT TABLE_NAME, COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE
 			WHERE TABLE_SCHEMA = DATABASE()	AND REFERENCED_TABLE_NAME = '.$this->connection->quote($table);foreach($this->connection->query($query)as$row){$tables[strtolower($row[0])]=$row[1];}uksort($tables,function($a,$b){return
@@ -2142,12 +2142,12 @@ callback($m){$m=$m[0];if($m[0]==="'"||$m[0]==='"'){return$m;}else{return$this->f
 function
 formatValue($value){if(is_string($value)){if(strlen($value)>20){$this->remaining[]=$value;return'?';}else{return$this->connection->quote($value);}}elseif(is_int($value)){return(string)$value;}elseif(is_float($value)){return
 rtrim(rtrim(number_format($value,10,'.',''),'0'),'.');}elseif(is_bool($value)){$this->remaining[]=$value;return'?';}elseif($value===NULL){return'NULL';}elseif($value instanceof
-Table\ActiveRow){return$value->getPrimary();}elseif(is_array($value)||$value instanceof\Traversable){$vx=$kx=array();if(isset($value[0])){foreach($value as$v){$vx[]=$this->formatValue($v);}return
+Table\ActiveRow){return$value->getPrimary();}elseif(is_array($value)||$value instanceof \Traversable){$vx=$kx=array();if(isset($value[0])){foreach($value as$v){$vx[]=$this->formatValue($v);}return
 implode(', ',$vx);}elseif($this->arrayMode==='values'){$this->arrayMode='multi';foreach($value as$k=>$v){$kx[]=$this->driver->delimite($k);$vx[]=$this->formatValue($v);}return'('.implode(', ',$kx).') VALUES ('.implode(', ',$vx).')';}elseif($this->arrayMode==='assoc'){foreach($value as$k=>$v){$vx[]=$this->driver->delimite($k).'='.$this->formatValue($v);}return
-implode(', ',$vx);}elseif($this->arrayMode==='multi'){foreach($value as$k=>$v){$vx[]=$this->formatValue($v);}return'('.implode(', ',$vx).')';}}elseif($value instanceof\DateTime){return$this->driver->formatDateTime($value);}elseif($value instanceof
+implode(', ',$vx);}elseif($this->arrayMode==='multi'){foreach($value as$k=>$v){$vx[]=$this->formatValue($v);}return'('.implode(', ',$vx).')';}}elseif($value instanceof \DateTime){return$this->driver->formatDateTime($value);}elseif($value instanceof
 SqlLiteral){return$value->value;}else{$this->remaining[]=$value;return'?';}}}}namespace Nette\Database{use Nette,PDO,Nette\ObjectMixin;
 class
-Statement extends\PDOStatement{private$connection;public$time;private$types;protected
+Statement extends \PDOStatement{private$connection;public$time;private$types;protected
 function
 __construct(Connection$connection){$this->connection=$connection;$this->setFetchMode(PDO::FETCH_CLASS,'Nette\Database\Row',array($this));}public
 function
@@ -2183,7 +2183,7 @@ function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Database\Table{use Nette;
 class
 ActiveRow extends
-Nette\LegacyObject implements\IteratorAggregate,\ArrayAccess{protected$table;protected$data;private$modified=array();public
+Nette\LegacyObject implements \IteratorAggregate,\ArrayAccess{protected$table;protected$data;private$modified=array();public
 function
 __construct(array$data,Selection$table){$this->data=$data;$this->table=$table;}public
 function
@@ -2202,7 +2202,7 @@ update($data=NULL){if($data===NULL){$data=$this->modified;}return$this->table->c
 function
 delete(){return$this->table->connection->table($this->table->name)->where($this->table->primary,$this[$this->table->primary])->delete();}public
 function
-getIterator(){$this->access(NULL);return new\ArrayIterator($this->data);}public
+getIterator(){$this->access(NULL);return new \ArrayIterator($this->data);}public
 function
 offsetSet($key,$value){$this->__set($key,$value);}public
 function
@@ -2225,7 +2225,7 @@ getReference($table,$column){if(array_key_exists($column,$this->data)){$this->ac
 ActiveRow?$value->getPrimary():$value;$referenced=$this->table->getReferencedTable($table,$column,!empty($this->modified[$column]));$referenced=isset($referenced[$value])?$referenced[$value]:NULL;if(!empty($this->modified[$column])){$this->modified[$column]=0;}return$referenced;}}}}namespace Nette\Database\Table{use Nette,PDO;
 class
 Selection extends
-Nette\LegacyObject implements\Iterator,\ArrayAccess,\Countable{public$connection;public$name;public$primary;protected$rows;protected$data;protected$select=array();protected$where=array();protected$conditions=array();protected$parameters=array();protected$order=array();protected$limit=NULL;protected$offset=NULL;protected$group='';protected$having='';protected$checkReferenceNewKeys=FALSE;protected$referenced=array();protected$referencing=array();protected$aggregation=array();protected$accessed;protected$prevAccessed;protected$keys=array();protected$delimitedName;protected$delimitedPrimary;public
+Nette\LegacyObject implements \Iterator,\ArrayAccess,\Countable{public$connection;public$name;public$primary;protected$rows;protected$data;protected$select=array();protected$where=array();protected$conditions=array();protected$parameters=array();protected$order=array();protected$limit=NULL;protected$offset=NULL;protected$group='';protected$having='';protected$checkReferenceNewKeys=FALSE;protected$referenced=array();protected$referencing=array();protected$aggregation=array();protected$accessed;protected$prevAccessed;protected$keys=array();protected$delimitedName;protected$delimitedPrimary;public
 function
 __construct($table,Nette\Database\Connection$connection){$this->name=$table;$this->connection=$connection;$this->primary=$this->getPrimary($table);$this->delimitedName=$this->tryDelimite($this->name);$this->delimitedPrimary=$connection->getSupplementalDriver()->delimite($this->primary);}public
 function
@@ -2285,11 +2285,11 @@ TRUE;}return
 FALSE;}public
 function
 insert($data){if($data instanceof
-Selection){$data=$data->getSql();}elseif($data instanceof\Traversable){$data=iterator_to_array($data);}$return=$this->connection->query("INSERT INTO $this->delimitedName",$data);if(!is_array($data)){return$return->rowCount();}$this->checkReferenceNewKeys=TRUE;if(!isset($data[$this->primary])&&($id=$this->connection->lastInsertId())){$data[$this->primary]=$id;return$this->rows[$id]=new
+Selection){$data=$data->getSql();}elseif($data instanceof \Traversable){$data=iterator_to_array($data);}$return=$this->connection->query("INSERT INTO $this->delimitedName",$data);if(!is_array($data)){return$return->rowCount();}$this->checkReferenceNewKeys=TRUE;if(!isset($data[$this->primary])&&($id=$this->connection->lastInsertId())){$data[$this->primary]=$id;return$this->rows[$id]=new
 ActiveRow($data,$this);}else{return new
 ActiveRow($data,$this);}}public
 function
-update($data){if($data instanceof\Traversable){$data=iterator_to_array($data);}elseif(!is_array($data)){throw new
+update($data){if($data instanceof \Traversable){$data=iterator_to_array($data);}elseif(!is_array($data)){throw new
 Nette\InvalidArgumentException;}if(!$data){return 0;}return$this->connection->queryArgs('UPDATE'.$this->topString()." $this->delimitedName SET ?".$this->whereString(),array_merge(array($data),$this->parameters))->rowCount();}public
 function
 delete(){return$this->query('DELETE'.$this->topString()." FROM $this->delimitedName".$this->whereString())->rowCount();}public
@@ -2345,7 +2345,7 @@ Selection($this->name,$this->connection);$selection->where=$this->where;$selecti
 function
 count($column=''){$return=parent::count($column);return isset($return)?$return:0;}public
 function
-insert($data){if($data instanceof\Traversable&&!$data instanceof
+insert($data){if($data instanceof \Traversable&&!$data instanceof
 Selection){$data=iterator_to_array($data);}if(Nette\Utils\Validators::isList($data)){foreach(array_keys($data)as$key){$data[$key][$this->column]=$this->active;}}else{$data[$this->column]=$this->active;}return
 parent::insert($data);}public
 function
@@ -2355,7 +2355,7 @@ delete(){$condition=array($this->where,$this->parameters);$this->where[0]="$this
 function
 execute(){if($this->rows!==NULL){return;}$referencing=&$this->refTable->referencing[$this->getSql()];if($referencing===NULL){$limit=$this->limit;$rows=count($this->refTable->rows);if($this->limit&&$rows>1){$this->limit=NULL;}parent::execute();$this->limit=$limit;$referencing=array();$offset=array();foreach($this->rows as$key=>$row){$ref=&$referencing[$row[$this->column]];$skip=&$offset[$row[$this->column]];if($limit===NULL||$rows<=1||(count($ref)<$limit&&$skip>=$this->offset)){$ref[$key]=$row;}else{unset($this->rows[$key]);}$skip++;unset($ref,$skip);}}$this->data=&$referencing[$this->active];if($this->data===NULL){$this->data=array();}}}}namespace Nette{use Nette;
 class
-DateTime extends\DateTime{const
+DateTime extends \DateTime{const
 MINUTE=60;const
 HOUR=3600;const
 DAY=86400;const
@@ -2363,7 +2363,7 @@ WEEK=604800;const
 MONTH=2629800;const
 YEAR=31557600;public static
 function
-from($time){if($time instanceof\DateTime){return clone$time;}elseif(is_numeric($time)){if($time<=self::YEAR){$time+=time();}return new static(date('Y-m-d H:i:s',$time));}else{return new static($time);}}}}namespace Nette\DI{use Nette;
+from($time){if($time instanceof \DateTime){return clone$time;}elseif(is_numeric($time)){if($time<=self::YEAR){$time+=time();}return new static(date('Y-m-d H:i:s',$time));}else{return new static($time);}}}}namespace Nette\DI{use Nette;
 interface
 IContainer{function
 addService($name,$service);function
@@ -2382,7 +2382,7 @@ getParameters(){return$this->parameters;}public
 function
 addService($name,$service,array$meta=NULL){$this->updating();if(!is_string($name)||$name===''){throw new
 Nette\InvalidArgumentException("Service name must be a non-empty string, ".gettype($name)." given.");}if(isset($this->registry[$name])){throw new
-Nette\InvalidStateException("Service '$name' has already been registered.");}if(is_object($service)&&!$service instanceof\Closure&&!$service instanceof
+Nette\InvalidStateException("Service '$name' has already been registered.");}if(is_object($service)&&!$service instanceof \Closure&&!$service instanceof
 Nette\Callback){$this->registry[$name]=$service;$this->meta[$name]=$meta;return$this;}elseif(!is_string($service)||strpos($service,':')!==FALSE){$service=callback($service);}$this->factories[$name]=array($service);$this->registry[$name]=&$this->factories[$name][1];$this->meta[$name]=$meta;return$this;}public
 function
 removeService($name){$this->updating();unset($this->registry[$name],$this->factories[$name],$this->meta[$name]);}public
@@ -2459,7 +2459,7 @@ function
 resolveClass($name,$recursive=array()){if(isset($recursive[$name])){throw new
 Nette\InvalidArgumentException('Circular reference detected for services: '.implode(', ',array_keys($recursive)).'.');}$recursive[$name]=TRUE;$def=$this->definitions[$name];$factory=$this->normalizeEntity($this->expand($def->factory->entity));if($def->class){return$def->class;}elseif(is_array($factory)){if($service=$this->getServiceName($factory[0])){if(strpos($service,'\\')!==FALSE){throw new
 ServiceCreationException("Unable resolve class name for service '$name'.");}$factory[0]=$this->resolveClass($service,$recursive);if(!$factory[0]){return;}}$factory=callback($factory);if(!$factory->isCallable()){throw new
-Nette\InvalidStateException("Factory '$factory' is not callable.");}try{$reflection=$factory->toReflection();$def->class=preg_replace('#[|\s].*#','',$reflection->getAnnotation('return'));if($def->class&&!class_exists($def->class)&&$def->class[0]!=='\\'&&$reflection instanceof\ReflectionMethod){$def->class=$reflection->getDeclaringClass()->getNamespaceName().'\\'.$def->class;}}catch(\ReflectionException$e){}}elseif($service=$this->getServiceName($factory)){if(strpos($service,'\\')!==FALSE){$def->autowired=FALSE;return$def->class=$service;}if($this->definitions[$service]->shared){$def->autowired=FALSE;}return$def->class=$this->resolveClass($service,$recursive);}else{return$def->class=$factory;}}public
+Nette\InvalidStateException("Factory '$factory' is not callable.");}try{$reflection=$factory->toReflection();$def->class=preg_replace('#[|\s].*#','',$reflection->getAnnotation('return'));if($def->class&&!class_exists($def->class)&&$def->class[0]!=='\\'&&$reflection instanceof \ReflectionMethod){$def->class=$reflection->getDeclaringClass()->getNamespaceName().'\\'.$def->class;}}catch(\ReflectionException$e){}}elseif($service=$this->getServiceName($factory)){if(strpos($service,'\\')!==FALSE){$def->autowired=FALSE;return$def->class=$service;}if($this->definitions[$service]->shared){$def->autowired=FALSE;}return$def->class=$this->resolveClass($service,$recursive);}else{return$def->class=$factory;}}public
 function
 addDependency($file){$this->dependencies[$file]=TRUE;}public
 function
@@ -2477,7 +2477,7 @@ PhpLiteral('$'.end($v));}$code='$service = '.$this->formatStatement(Helpers::exp
 function
 formatStatement(Statement$statement,$self=NULL){$entity=$this->normalizeEntity($statement->entity);$arguments=(array)$statement->arguments;if($entity instanceof
 PhpLiteral){return$this->formatPhp('call_user_func_array(?, ?)',array($entity,$arguments));}elseif($service=$this->getServiceName($entity)){if($this->definitions[$service]->shared){if($arguments){throw new
-ServiceCreationException("Unable to call service '$entity'.");}return$this->formatPhp('$this->?',array($this->sanitizeName($service)));}$params=array();foreach($this->definitions[$service]->parameters as$k=>$v){$params[]=preg_replace('#\w+$#','\$$0',(is_int($k)?$v:$k)).(is_int($k)?'':' = '.PhpHelpers::dump($v));}$rm=new\ReflectionFunction(eval('return function ('.implode(', ',$params).') {};'));$arguments=Helpers::autowireArguments($rm,$arguments,$this);return$this->formatPhp('$this->?(?*)',array('create'.ucfirst($service),$arguments),$self);}elseif($entity==='not'){return$this->formatPhp('!?',array($arguments[0]));}elseif(is_string($entity)){if($constructor=Nette\Reflection\ClassType::from($entity)->getConstructor()){$this->addDependency($constructor->getFileName());$arguments=Helpers::autowireArguments($constructor,$arguments,$this);}elseif($arguments){throw new
+ServiceCreationException("Unable to call service '$entity'.");}return$this->formatPhp('$this->?',array($this->sanitizeName($service)));}$params=array();foreach($this->definitions[$service]->parameters as$k=>$v){$params[]=preg_replace('#\w+$#','\$$0',(is_int($k)?$v:$k)).(is_int($k)?'':' = '.PhpHelpers::dump($v));}$rm=new \ReflectionFunction(eval('return function ('.implode(', ',$params).') {};'));$arguments=Helpers::autowireArguments($rm,$arguments,$this);return$this->formatPhp('$this->?(?*)',array('create'.ucfirst($service),$arguments),$self);}elseif($entity==='not'){return$this->formatPhp('!?',array($arguments[0]));}elseif(is_string($entity)){if($constructor=Nette\Reflection\ClassType::from($entity)->getConstructor()){$this->addDependency($constructor->getFileName());$arguments=Helpers::autowireArguments($constructor,$arguments,$this);}elseif($arguments){throw new
 ServiceCreationException("Unable to pass arguments, class $entity has no constructor.");}return$this->formatPhp("new $entity".($arguments?'(?*)':''),array($arguments));}elseif(!Validators::isList($entity)||count($entity)!==2){throw new
 Nette\InvalidStateException("Expected class, method or property, ".implode('::',$entity)." given.");}elseif($entity[0]===''){return$this->formatPhp("$entity[1](?*)",array($arguments),$self);}elseif(strpos($entity[1],'$')!==FALSE){if($this->getServiceName($entity[0],$self)){return$this->formatPhp('?->? = ?',array($entity[0],substr($entity[1],1),$statement->arguments),$self);}else{return$this->formatPhp($entity[0].'::$? = ?',array(substr($entity[1],1),$statement->arguments),$self);}}elseif($service=$this->getServiceName($entity[0],$self)){if($this->definitions[$service]->class){$arguments=$this->autowireArguments($this->definitions[$service]->class,$entity[1],$arguments);}return$this->formatPhp('?->?(?*)',array($entity[0],$entity[1],$arguments),$self);}else{$arguments=$this->autowireArguments($entity[0],$entity[1],$arguments);return$this->formatPhp("$entity[0]::$entity[1](?*)",array($arguments),$self);}}private
 function
@@ -2774,7 +2774,7 @@ Helpers::editorLink($row['file'],$row['line']),':',$row['line']?>
 						<div class="nette-collapsed outer" id="netteBsArgs<?php echo"$level-$key"?>">
 						<table>
 						<?php
- try{$r=isset($row['class'])?new\ReflectionMethod($row['class'],$row['function']):new\ReflectionFunction($row['function']);$params=$r->getParameters();}catch(\Exception$e){$params=array();}foreach($row['args']as$k=>$v){echo'<tr><th>',(isset($params[$k])?'$'.$params[$k]->name:"#$k"),'</th><td>';echo
+ try{$r=isset($row['class'])?new \ReflectionMethod($row['class'],$row['function']):new \ReflectionFunction($row['function']);$params=$r->getParameters();}catch(\Exception$e){$params=array();}foreach($row['args']as$k=>$v){echo'<tr><th>',(isset($params[$k])?'$'.$params[$k]->name:"#$k"),'</th><td>';echo
 Helpers::clickableDump($v);echo"</td></tr>\n";}?>
 						</table>
 						</div>
@@ -2991,8 +2991,8 @@ isEnabled(){return
 self::$enabled;}public static
 function
 log($message,$priority=self::INFO){if(self::$logDirectory===FALSE){return;}elseif(!self::$logDirectory){throw new
-Nette\InvalidStateException('Logging directory is not specified in Nette\Diagnostics\Debugger::$logDirectory.');}if($message instanceof\Exception){$exception=$message;$message=($message instanceof
-Nette\FatalErrorException?'Fatal error: '.$exception->getMessage():get_class($exception).": ".$exception->getMessage())." in ".$exception->getFile().":".$exception->getLine();$hash=md5($exception);$exceptionFilename="exception-".@date('Y-m-d-H-i-s')."-$hash.html";foreach(new\DirectoryIterator(self::$logDirectory)as$entry){if(strpos($entry,$hash)){$exceptionFilename=$entry;$saved=TRUE;break;}}}self::$logger->log(array(@date('[Y-m-d H-i-s]'),$message,self::$source?' @  '.self::$source:NULL,!empty($exceptionFilename)?' @@  '.$exceptionFilename:NULL),$priority);if(!empty($exceptionFilename)){$exceptionFilename=self::$logDirectory.'/'.$exceptionFilename;if(empty($saved)&&$logHandle=@fopen($exceptionFilename,'w')){ob_start();ob_start(function($buffer)use($logHandle){fwrite($logHandle,$buffer);},1);self::$blueScreen->render($exception);ob_end_flush();ob_end_clean();fclose($logHandle);}return
+Nette\InvalidStateException('Logging directory is not specified in Nette\Diagnostics\Debugger::$logDirectory.');}if($message instanceof \Exception){$exception=$message;$message=($message instanceof
+Nette\FatalErrorException?'Fatal error: '.$exception->getMessage():get_class($exception).": ".$exception->getMessage())." in ".$exception->getFile().":".$exception->getLine();$hash=md5($exception);$exceptionFilename="exception-".@date('Y-m-d-H-i-s')."-$hash.html";foreach(new \DirectoryIterator(self::$logDirectory)as$entry){if(strpos($entry,$hash)){$exceptionFilename=$entry;$saved=TRUE;break;}}}self::$logger->log(array(@date('[Y-m-d H-i-s]'),$message,self::$source?' @  '.self::$source:NULL,!empty($exceptionFilename)?' @@  '.$exceptionFilename:NULL),$priority);if(!empty($exceptionFilename)){$exceptionFilename=self::$logDirectory.'/'.$exceptionFilename;if(empty($saved)&&$logHandle=@fopen($exceptionFilename,'w')){ob_start();ob_start(function($buffer)use($logHandle){fwrite($logHandle,$buffer);},1);self::$blueScreen->render($exception);ob_end_flush();ob_end_clean();fclose($logHandle);}return
 strtr($exceptionFilename,'\\/',DIRECTORY_SEPARATOR.DIRECTORY_SEPARATOR);}}public static
 function
 _shutdownHandler(){if(!self::$enabled){return;}static$types=array(E_ERROR=>1,E_CORE_ERROR=>1,E_COMPILE_ERROR=>1,E_PARSE=>1,);$error=error_get_last();if(isset($types[$error['type']])){self::_exceptionHandler(new
@@ -3014,13 +3014,13 @@ _exceptionHandler($exception){if(!headers_sent()){header('HTTP/1.1 500 Internal 
 <?php }}else{if(self::$consoleMode){echo"$exception\n";if($file=self::log($exception)){echo"(stored in $file)\n";if(self::$browser){exec(self::$browser.' '.escapeshellarg($file));}}}elseif(self::isHtmlMode()){self::$blueScreen->render($exception);if(self::$bar){self::$bar->render();}}elseif(!self::fireLog($exception,self::ERROR)){$file=self::log($exception);if(!headers_sent()){header("X-Nette-Error-Log: $file");}}}foreach(self::$onFatalError as$handler){call_user_func($handler,$exception);}}catch(\Exception$e){if(self::$productionMode){echo
 self::isHtmlMode()?'<meta name=robots content=noindex>FATAL ERROR':'FATAL ERROR';}else{echo"FATAL ERROR: thrown ",get_class($e),': ',$e->getMessage(),"\nwhile processing ",get_class($exception),': ',$exception->getMessage(),"\n";}}self::$enabled=FALSE;exit(255);}public static
 function
-_errorHandler($severity,$message,$file,$line,$context){if(self::$scream){error_reporting(E_ALL|E_STRICT);}if(self::$lastError!==FALSE&&($severity&error_reporting())===$severity){self::$lastError=new\ErrorException($message,0,$severity,$file,$line);return
+_errorHandler($severity,$message,$file,$line,$context){if(self::$scream){error_reporting(E_ALL|E_STRICT);}if(self::$lastError!==FALSE&&($severity&error_reporting())===$severity){self::$lastError=new \ErrorException($message,0,$severity,$file,$line);return
 NULL;}if($severity===E_RECOVERABLE_ERROR||$severity===E_USER_ERROR){throw new
 Nette\FatalErrorException($message,0,$severity,$file,$line,$context);}elseif(($severity&error_reporting())!==$severity){return
 FALSE;}elseif(!self::$productionMode&&(is_bool(self::$strictMode)?self::$strictMode:((self::$strictMode&$severity)===$severity))){self::_exceptionHandler(new
 Nette\FatalErrorException($message,0,$severity,$file,$line,$context));}static$types=array(E_WARNING=>'Warning',E_COMPILE_WARNING=>'Warning',E_USER_WARNING=>'Warning',E_NOTICE=>'Notice',E_USER_NOTICE=>'Notice',E_STRICT=>'Strict standards',E_DEPRECATED=>'Deprecated',E_USER_DEPRECATED=>'Deprecated',);$message='PHP '.(isset($types[$severity])?$types[$severity]:'Unknown error').": $message";$count=&self::$errorPanel->data["$message|$file|$line"];if($count++){return
 NULL;}elseif(self::$productionMode){self::log("$message in $file:$line",self::ERROR);return
-NULL;}else{$ok=self::fireLog(new\ErrorException($message,0,$severity,$file,$line),self::WARNING);return!self::isHtmlMode()||(!self::$bar&&!$ok)?FALSE:NULL;}return
+NULL;}else{$ok=self::fireLog(new \ErrorException($message,0,$severity,$file,$line),self::WARNING);return!self::isHtmlMode()||(!self::$bar&&!$ok)?FALSE:NULL;}return
 FALSE;}public static
 function
 toStringException(\Exception$exception){if(self::$enabled){self::_exceptionHandler($exception);}else{trigger_error($exception->getMessage(),E_USER_ERROR);}}public static
@@ -3113,7 +3113,7 @@ Nette\LegacyObject{const
 DEBUG='debug',INFO='info',WARNING='warning',ERROR='error',CRITICAL='critical';private static$payload=array('logs'=>array());public static
 function
 log($message,$priority=self::DEBUG){if(!isset($_SERVER['HTTP_X_FIRELOGGER'])||headers_sent()){return
-FALSE;}$item=array('name'=>'PHP','level'=>$priority,'order'=>count(self::$payload['logs']),'time'=>str_pad(number_format((microtime(TRUE)-Debugger::$time)*1000,1,'.',' '),8,'0',STR_PAD_LEFT).' ms','template'=>'','message'=>'','style'=>'background:#767ab6',);$args=func_get_args();if(isset($args[0])&&is_string($args[0])){$item['template']=array_shift($args);}if(isset($args[0])&&$args[0]instanceof\Exception){$e=array_shift($args);$trace=$e->getTrace();if(isset($trace[0]['class'])&&$trace[0]['class']==='Nette\Diagnostics\Debugger'&&($trace[0]['function']==='_shutdownHandler'||$trace[0]['function']==='_errorHandler')){unset($trace[0]);}$file=str_replace(dirname(dirname(dirname($e->getFile()))),"\xE2\x80\xA6",$e->getFile());$item['template']=($e instanceof\ErrorException?'':get_class($e).': ').$e->getMessage().($e->getCode()?' #'.$e->getCode():'').' in '.$file.':'.$e->getLine();$item['pathname']=$e->getFile();$item['lineno']=$e->getLine();}else{$trace=debug_backtrace();if(isset($trace[1]['class'])&&$trace[1]['class']==='Nette\Diagnostics\Debugger'&&($trace[1]['function']==='fireLog')){unset($trace[0]);}foreach($trace as$frame){if(isset($frame['file'])&&is_file($frame['file'])){$item['pathname']=$frame['file'];$item['lineno']=$frame['line'];break;}}}$item['exc_info']=array('','',array());$item['exc_frames']=array();foreach($trace as$frame){$frame+=array('file'=>NULL,'line'=>NULL,'class'=>NULL,'type'=>NULL,'function'=>NULL,'object'=>NULL,'args'=>NULL);$item['exc_info'][2][]=array($frame['file'],$frame['line'],"$frame[class]$frame[type]$frame[function]",$frame['object']);$item['exc_frames'][]=$frame['args'];}if(isset($args[0])&&in_array($args[0],array(self::DEBUG,self::INFO,self::WARNING,self::ERROR,self::CRITICAL),TRUE)){$item['level']=array_shift($args);}$item['args']=$args;self::$payload['logs'][]=self::jsonDump($item,-1);foreach(str_split(base64_encode(@json_encode(self::$payload)),4990)as$k=>$v){header("FireLogger-de11e-$k:$v");}return
+FALSE;}$item=array('name'=>'PHP','level'=>$priority,'order'=>count(self::$payload['logs']),'time'=>str_pad(number_format((microtime(TRUE)-Debugger::$time)*1000,1,'.',' '),8,'0',STR_PAD_LEFT).' ms','template'=>'','message'=>'','style'=>'background:#767ab6',);$args=func_get_args();if(isset($args[0])&&is_string($args[0])){$item['template']=array_shift($args);}if(isset($args[0])&&$args[0]instanceof \Exception){$e=array_shift($args);$trace=$e->getTrace();if(isset($trace[0]['class'])&&$trace[0]['class']==='Nette\Diagnostics\Debugger'&&($trace[0]['function']==='_shutdownHandler'||$trace[0]['function']==='_errorHandler')){unset($trace[0]);}$file=str_replace(dirname(dirname(dirname($e->getFile()))),"\xE2\x80\xA6",$e->getFile());$item['template']=($e instanceof \ErrorException?'':get_class($e).': ').$e->getMessage().($e->getCode()?' #'.$e->getCode():'').' in '.$file.':'.$e->getLine();$item['pathname']=$e->getFile();$item['lineno']=$e->getLine();}else{$trace=debug_backtrace();if(isset($trace[1]['class'])&&$trace[1]['class']==='Nette\Diagnostics\Debugger'&&($trace[1]['function']==='fireLog')){unset($trace[0]);}foreach($trace as$frame){if(isset($frame['file'])&&is_file($frame['file'])){$item['pathname']=$frame['file'];$item['lineno']=$frame['line'];break;}}}$item['exc_info']=array('','',array());$item['exc_frames']=array();foreach($trace as$frame){$frame+=array('file'=>NULL,'line'=>NULL,'class'=>NULL,'type'=>NULL,'function'=>NULL,'object'=>NULL,'args'=>NULL);$item['exc_info'][2][]=array($frame['file'],$frame['line'],"$frame[class]$frame[type]$frame[function]",$frame['object']);$item['exc_frames'][]=$frame['args'];}if(isset($args[0])&&in_array($args[0],array(self::DEBUG,self::INFO,self::WARNING,self::ERROR,self::CRITICAL),TRUE)){$item['level']=array_shift($args);}$item['args']=$args;self::$payload['logs'][]=self::jsonDump($item,-1);foreach(str_split(base64_encode(@json_encode(self::$payload)),4990)as$k=>$v){header("FireLogger-de11e-$k:$v");}return
 TRUE;}private static
 function
 jsonDump(&$var,$level=0){if(is_bool($var)||is_null($var)||is_int($var)||is_float($var)){return$var;}elseif(is_string($var)){if(Debugger::$maxLen&&strlen($var)>Debugger::$maxLen){$var=substr($var,0,Debugger::$maxLen)." \xE2\x80\xA6 ";}return
@@ -3125,7 +3125,7 @@ editorLink($file,$line){if(Debugger::$editor&&is_file($file)){$dir=dirname(strtr
 Nette\Utils\Html::el('a')->href(strtr(Debugger::$editor,array('%file'=>rawurlencode($file),'%line'=>$line)))->title("$file:$line")->setHtml(htmlSpecialChars(rtrim($dir,DIRECTORY_SEPARATOR)).DIRECTORY_SEPARATOR.'<b>'.htmlSpecialChars(basename($file)).'</b>');}else{return
 Nette\Utils\Html::el('span')->setText($file);}}public static
 function
-htmlDump(&$var,$level=0){static$tableUtf,$tableBin,$reBinary='#[^\x09\x0A\x0D\x20-\x7E\xA0-\x{10FFFF}]#u';if($tableUtf===NULL){foreach(range("\x00","\xFF")as$ch){if(ord($ch)<32&&strpos("\r\n\t",$ch)===FALSE){$tableUtf[$ch]=$tableBin[$ch]='\\x'.str_pad(dechex(ord($ch)),2,'0',STR_PAD_LEFT);}elseif(ord($ch)<127){$tableUtf[$ch]=$tableBin[$ch]=$ch;}else{$tableUtf[$ch]=$ch;$tableBin[$ch]='\\x'.dechex(ord($ch));}}$tableBin["\\"]='\\\\';$tableBin["\r"]='\\r';$tableBin["\n"]='\\n';$tableBin["\t"]='\\t';$tableUtf['\\x']=$tableBin['\\x']='\\\\x';}if(is_bool($var)){return'<span class="php-bool">'.($var?'TRUE':'FALSE')."</span>\n";}elseif($var===NULL){return"<span class=\"php-null\">NULL</span>\n";}elseif(is_int($var)){return"<span class=\"php-int\">$var</span>\n";}elseif(is_float($var)){$var=var_export($var,TRUE);if(strpos($var,'.')===FALSE){$var.='.0';}return"<span class=\"php-float\">$var</span>\n";}elseif(is_string($var)){if(Debugger::$maxLen&&strlen($var)>Debugger::$maxLen){$s=htmlSpecialChars(substr($var,0,Debugger::$maxLen),ENT_NOQUOTES).' ... ';}else{$s=htmlSpecialChars($var,ENT_NOQUOTES);}$s=strtr($s,preg_match($reBinary,$s)||preg_last_error()?$tableBin:$tableUtf);$len=strlen($var);return"<span class=\"php-string\">\"$s\"</span>".($len>1?" ($len)":"")."\n";}elseif(is_array($var)){$s='<span class="php-array">array</span>('.count($var).") ";$space=str_repeat($space1='   ',$level);$brackets=range(0,count($var)-1)===array_keys($var)?"[]":"{}";static$marker;if($marker===NULL){$marker=uniqid("\x00",TRUE);}if(empty($var)){}elseif(isset($var[$marker])){$brackets=$var[$marker];$s.="$brackets[0] *RECURSION* $brackets[1]";}elseif($level<Debugger::$maxDepth||!Debugger::$maxDepth){$s.="<code>$brackets[0]\n";$var[$marker]=$brackets;foreach($var as$k=>&$v){if($k===$marker){continue;}$k=strtr($k,preg_match($reBinary,$k)||preg_last_error()?$tableBin:$tableUtf);$k=htmlSpecialChars(preg_match('#^\w+$#',$k)?$k:"\"$k\"");$s.="$space$space1<span class=\"php-key\">$k</span> => ".self::htmlDump($v,$level+1);}unset($var[$marker]);$s.="$space$brackets[1]</code>";}else{$s.="$brackets[0] ... $brackets[1]";}return$s."\n";}elseif(is_object($var)){if($var instanceof\Closure){$rc=new\ReflectionFunction($var);$arr=array();foreach($rc->getParameters()as$param){$arr[]='$'.$param->getName();}$arr=array('file'=>$rc->getFileName(),'line'=>$rc->getStartLine(),'parameters'=>implode(', ',$arr));}else{$arr=(array)$var;}$s='<span class="php-object">'.get_class($var)."</span>(".count($arr).") ";$space=str_repeat($space1='   ',$level);static$list=array();if(empty($arr)){}elseif(in_array($var,$list,TRUE)){$s.="{ *RECURSION* }";}elseif($level<Debugger::$maxDepth||!Debugger::$maxDepth||$var instanceof\Closure){$s.="<code>{\n";$list[]=$var;foreach($arr as$k=>&$v){$m='';if($k[0]==="\x00"){$m=' <span class="php-visibility">'.($k[1]==='*'?'protected':'private').'</span>';$k=substr($k,strrpos($k,"\x00")+1);}$k=strtr($k,preg_match($reBinary,$k)||preg_last_error()?$tableBin:$tableUtf);$k=htmlSpecialChars(preg_match('#^\w+$#',$k)?$k:"\"$k\"");$s.="$space$space1<span class=\"php-key\">$k</span>$m => ".self::htmlDump($v,$level+1);}array_pop($list);$s.="$space}</code>";}else{$s.="{ ... }";}return$s."\n";}elseif(is_resource($var)){return'<span class="php-resource">'.htmlSpecialChars(get_resource_type($var))." resource</span>\n";}else{return"<span>unknown type</span>\n";}}public static
+htmlDump(&$var,$level=0){static$tableUtf,$tableBin,$reBinary='#[^\x09\x0A\x0D\x20-\x7E\xA0-\x{10FFFF}]#u';if($tableUtf===NULL){foreach(range("\x00","\xFF")as$ch){if(ord($ch)<32&&strpos("\r\n\t",$ch)===FALSE){$tableUtf[$ch]=$tableBin[$ch]='\\x'.str_pad(dechex(ord($ch)),2,'0',STR_PAD_LEFT);}elseif(ord($ch)<127){$tableUtf[$ch]=$tableBin[$ch]=$ch;}else{$tableUtf[$ch]=$ch;$tableBin[$ch]='\\x'.dechex(ord($ch));}}$tableBin["\\"]='\\\\';$tableBin["\r"]='\\r';$tableBin["\n"]='\\n';$tableBin["\t"]='\\t';$tableUtf['\\x']=$tableBin['\\x']='\\\\x';}if(is_bool($var)){return'<span class="php-bool">'.($var?'TRUE':'FALSE')."</span>\n";}elseif($var===NULL){return"<span class=\"php-null\">NULL</span>\n";}elseif(is_int($var)){return"<span class=\"php-int\">$var</span>\n";}elseif(is_float($var)){$var=var_export($var,TRUE);if(strpos($var,'.')===FALSE){$var.='.0';}return"<span class=\"php-float\">$var</span>\n";}elseif(is_string($var)){if(Debugger::$maxLen&&strlen($var)>Debugger::$maxLen){$s=htmlSpecialChars(substr($var,0,Debugger::$maxLen),ENT_NOQUOTES).' ... ';}else{$s=htmlSpecialChars($var,ENT_NOQUOTES);}$s=strtr($s,preg_match($reBinary,$s)||preg_last_error()?$tableBin:$tableUtf);$len=strlen($var);return"<span class=\"php-string\">\"$s\"</span>".($len>1?" ($len)":"")."\n";}elseif(is_array($var)){$s='<span class="php-array">array</span>('.count($var).") ";$space=str_repeat($space1='   ',$level);$brackets=range(0,count($var)-1)===array_keys($var)?"[]":"{}";static$marker;if($marker===NULL){$marker=uniqid("\x00",TRUE);}if(empty($var)){}elseif(isset($var[$marker])){$brackets=$var[$marker];$s.="$brackets[0] *RECURSION* $brackets[1]";}elseif($level<Debugger::$maxDepth||!Debugger::$maxDepth){$s.="<code>$brackets[0]\n";$var[$marker]=$brackets;foreach($var as$k=>&$v){if($k===$marker){continue;}$k=strtr($k,preg_match($reBinary,$k)||preg_last_error()?$tableBin:$tableUtf);$k=htmlSpecialChars(preg_match('#^\w+$#',$k)?$k:"\"$k\"");$s.="$space$space1<span class=\"php-key\">$k</span> => ".self::htmlDump($v,$level+1);}unset($var[$marker]);$s.="$space$brackets[1]</code>";}else{$s.="$brackets[0] ... $brackets[1]";}return$s."\n";}elseif(is_object($var)){if($var instanceof \Closure){$rc=new \ReflectionFunction($var);$arr=array();foreach($rc->getParameters()as$param){$arr[]='$'.$param->getName();}$arr=array('file'=>$rc->getFileName(),'line'=>$rc->getStartLine(),'parameters'=>implode(', ',$arr));}else{$arr=(array)$var;}$s='<span class="php-object">'.get_class($var)."</span>(".count($arr).") ";$space=str_repeat($space1='   ',$level);static$list=array();if(empty($arr)){}elseif(in_array($var,$list,TRUE)){$s.="{ *RECURSION* }";}elseif($level<Debugger::$maxDepth||!Debugger::$maxDepth||$var instanceof \Closure){$s.="<code>{\n";$list[]=$var;foreach($arr as$k=>&$v){$m='';if($k[0]==="\x00"){$m=' <span class="php-visibility">'.($k[1]==='*'?'protected':'private').'</span>';$k=substr($k,strrpos($k,"\x00")+1);}$k=strtr($k,preg_match($reBinary,$k)||preg_last_error()?$tableBin:$tableUtf);$k=htmlSpecialChars(preg_match('#^\w+$#',$k)?$k:"\"$k\"");$s.="$space$space1<span class=\"php-key\">$k</span>$m => ".self::htmlDump($v,$level+1);}array_pop($list);$s.="$space}</code>";}else{$s.="{ ... }";}return$s."\n";}elseif(is_resource($var)){return'<span class="php-resource">'.htmlSpecialChars(get_resource_type($var))." resource</span>\n";}else{return"<span>unknown type</span>\n";}}public static
 function
 clickableDump($dump){return'<pre class="nette-dump">'.preg_replace_callback('#^( *)((?>[^(\r\n]{1,200}))\((\d+)\) <code>#m',function($m){return"$m[1]<a href='#' rel='next'>$m[2]($m[3]) ".(trim($m[1])||$m[3]<7?'<abbr>&#x25bc;</abbr> </a><code>':'<abbr>&#x25ba;</abbr> </a><code class="nette-collapsed">');},self::htmlDump($dump)).'</pre>';}}}namespace Nette\Diagnostics{use Nette;
 class
@@ -3141,10 +3141,10 @@ class
 ControlGroup extends
 Nette\LegacyObject{protected$controls;private$options=array();public
 function
-__construct(){$this->controls=new\SplObjectStorage;}public
+__construct(){$this->controls=new \SplObjectStorage;}public
 function
 add(){foreach(func_get_args()as$num=>$item){if($item instanceof
-IControl){$this->controls->attach($item);}elseif($item instanceof\Traversable||is_array($item)){foreach($item as$control){$this->controls->attach($control);}}else{throw new
+IControl){$this->controls->attach($item);}elseif($item instanceof \Traversable||is_array($item)){foreach($item as$control){$this->controls->attach($control);}}else{throw new
 Nette\InvalidArgumentException("Only IFormControl items are allowed, the #$num parameter is invalid.");}}return$this;}public
 function
 getControls(){return
@@ -3556,7 +3556,7 @@ VALIDATOR=2;const
 FILTER=3;public$control;public$operation;public$arg;public$type;public$isNegative=FALSE;public$message;public$subRules;}}namespace Nette\Forms{use Nette; final
 class
 Rules extends
-Nette\LegacyObject implements\IteratorAggregate{const
+Nette\LegacyObject implements \IteratorAggregate{const
 VALIDATE_PREFIX='validate';public static$defaultMessages=array(Form::PROTECTION=>'Security token did not match. Possible CSRF attack.',Form::EQUAL=>'Please enter %s.',Form::FILLED=>'Please complete mandatory field.',Form::MIN_LENGTH=>'Please enter a value of at least %d characters.',Form::MAX_LENGTH=>'Please enter a value no longer than %d characters.',Form::LENGTH=>'Please enter a value between %d and %d characters long.',Form::EMAIL=>'Please enter a valid email address.',Form::URL=>'Please enter a valid URL.',Form::INTEGER=>'Please enter a numeric value.',Form::FLOAT=>'Please enter a numeric value.',Form::RANGE=>'Please enter a value between %d and %d.',Form::MAX_FILE_SIZE=>'The size of the uploaded file can be up to %d bytes.',Form::IMAGE=>'The uploaded file must be image in format JPEG, GIF or PNG.',);private$rules=array();private$parent;private$toggles=array();private$control;public
 function
 __construct(IControl$control){$this->control=$control;}public
@@ -3581,7 +3581,7 @@ FALSE;}}elseif($rule->type===Rule::VALIDATOR&&!$success){if(!$onlyCheck){$rule->
 FALSE;}}return
 TRUE;}final public
 function
-getIterator(){return new\ArrayIterator($this->rules);}final public
+getIterator(){return new \ArrayIterator($this->rules);}final public
 function
 getToggles(){return$this->toggles;}private
 function
@@ -3797,7 +3797,7 @@ ltrim(substr($item,$len));}}return$default;}public
 function
 getHeaders(){$headers=array();foreach(headers_list()as$header){$a=strpos($header,':');$headers[substr($header,0,$a)]=(string)substr($header,$a+2);}return$headers;}public static
 function
-date($time=NULL){$time=Nette\DateTime::from($time);$time->setTimezone(new\DateTimeZone('GMT'));return$time->format('D, d M Y H:i:s \G\M\T');}public
+date($time=NULL){$time=Nette\DateTime::from($time);$time->setTimezone(new \DateTimeZone('GMT'));return$time->format('D, d M Y H:i:s \G\M\T');}public
 function
 __destruct(){if(self::$fixIE&&isset($_SERVER['HTTP_USER_AGENT'])&&strpos($_SERVER['HTTP_USER_AGENT'],'MSIE ')!==FALSE&&in_array($this->code,array(400,403,404,405,406,408,409,410,500,501,505),TRUE)&&$this->getHeader('Content-Type','text/html')==='text/html'){echo
 Nette\Utils\Strings::random(2e3," \t\r\n");self::$fixIE=FALSE;}}public
@@ -3845,7 +3845,7 @@ getNamespace($section){trigger_error(__METHOD__.'() is deprecated; use getSectio
 function
 hasSection($section){if($this->exists()&&!self::$started){$this->start();}return!empty($_SESSION['__NF']['DATA'][$section]);}public
 function
-getIterator(){if($this->exists()&&!self::$started){$this->start();}if(isset($_SESSION['__NF']['DATA'])){return new\ArrayIterator(array_keys($_SESSION['__NF']['DATA']));}else{return new\ArrayIterator;}}public
+getIterator(){if($this->exists()&&!self::$started){$this->start();}if(isset($_SESSION['__NF']['DATA'])){return new \ArrayIterator(array_keys($_SESSION['__NF']['DATA']));}else{return new \ArrayIterator;}}public
 function
 clean(){if(!self::$started||empty($_SESSION)){return;}$nf=&$_SESSION['__NF'];if(isset($nf['META'])&&is_array($nf['META'])){foreach($nf['META']as$name=>$foo){if(empty($nf['META'][$name])){unset($nf['META'][$name]);}}}if(empty($nf['META'])){unset($nf['META']);}if(empty($nf['DATA'])){unset($nf['DATA']);}if(empty($_SESSION)){}}public
 function
@@ -3873,14 +3873,14 @@ function
 sendCookie(){$cookie=$this->getCookieParameters();$this->response->setCookie(session_name(),session_id(),$cookie['lifetime']?$cookie['lifetime']+time():0,$cookie['path'],$cookie['domain'],$cookie['secure'],$cookie['httponly'])->setCookie('nette-browser',$_SESSION['__NF']['B'],Response::BROWSER,$cookie['path'],$cookie['domain']);}}}namespace Nette\Http{use Nette; final
 class
 SessionSection extends
-Nette\LegacyObject implements\IteratorAggregate,\ArrayAccess{private$session;private$name;private$data;private$meta=FALSE;public$warnOnUndefined=FALSE;public
+Nette\LegacyObject implements \IteratorAggregate,\ArrayAccess{private$session;private$name;private$data;private$meta=FALSE;public$warnOnUndefined=FALSE;public
 function
 __construct(Session$session,$name){if(!is_string($name)){throw new
 Nette\InvalidArgumentException("Session namespace must be a string, ".gettype($name)." given.");}$this->session=$session;$this->name=$name;}private
 function
 start(){if($this->meta===FALSE){$this->session->start();$this->data=&$_SESSION['__NF']['DATA'][$this->name];$this->meta=&$_SESSION['__NF']['META'][$this->name];}}public
 function
-getIterator(){$this->start();if(isset($this->data)){return new\ArrayIterator($this->data);}else{return new\ArrayIterator;}}public
+getIterator(){$this->start();if(isset($this->data)){return new \ArrayIterator($this->data);}else{return new \ArrayIterator;}}public
 function
 __set($name,$value){$this->start();$this->data[$name]=$value;if(is_object($value)){$this->meta[$name]['V']=Nette\Reflection\ClassType::from($value)->getAnnotation('serializationVersion');}}public
 function&__get($name){$this->start();if($this->warnOnUndefined&&!array_key_exists($name,$this->data)){trigger_error("The variable '$name' does not exist in session section",E_USER_NOTICE);}return$this->data[$name];}public
@@ -4022,7 +4022,7 @@ function
 getRoles(){if(!$this->isLoggedIn()){return array($this->guestRole);}$identity=$this->getIdentity();return$identity?$identity->getRoles():array($this->authenticatedRole);}final public
 function
 isInRole($role){return
-in_array($role,array_map(function($role){if($role instanceof\Nette\Security\IRole)return$role->getRoleId();else return$role;},$this->getRoles()),TRUE);}public
+in_array($role,array_map(function($role){if($role instanceof \Nette\Security\IRole)return$role->getRoleId();else return$role;},$this->getRoles()),TRUE);}public
 function
 isAllowed($resource=IAuthorizator::ALL,$privilege=IAuthorizator::ALL){$authorizator=$this->getAuthorizator();foreach($this->getRoles()as$role){if($authorizator->isAllowed($role,$resource,$privilege)){return
 TRUE;}}return
@@ -4110,11 +4110,11 @@ __call($name,$args){$function='image'.$name;if(function_exists($function)){forea
 self){$args[$key]=$value->getImageResource();}elseif(is_array($value)&&isset($value['red'])){$args[$key]=imagecolorallocatealpha($this->getImageResource(),$value['red'],$value['green'],$value['blue'],$value['alpha']);}}array_unshift($args,$this->getImageResource());$res=call_user_func_array($function,$args);return
 is_resource($res)&&get_resource_type($res)==='gd'?$this->setImageResource($res):$res;}return
 parent::__call($name,$args);}}class
-UnknownImageFileException extends\Exception{}}namespace Nette\Iterators{use Nette;
+UnknownImageFileException extends \Exception{}}namespace Nette\Iterators{use Nette;
 class
-CachingIterator extends\CachingIterator implements\Countable{private$counter=0;public
+CachingIterator extends \CachingIterator implements \Countable{private$counter=0;public
 function
-__construct($iterator){if(is_array($iterator)||$iterator instanceof\stdClass){$iterator=new\ArrayIterator($iterator);}elseif($iterator instanceof\Traversable){if($iterator instanceof\IteratorAggregate){$iterator=$iterator->getIterator();}elseif(!$iterator instanceof\Iterator){$iterator=new\IteratorIterator($iterator);}}else{throw new
+__construct($iterator){if(is_array($iterator)||$iterator instanceof \stdClass){$iterator=new \ArrayIterator($iterator);}elseif($iterator instanceof \Traversable){if($iterator instanceof \IteratorAggregate){$iterator=$iterator->getIterator();}elseif(!$iterator instanceof \Iterator){$iterator=new \IteratorIterator($iterator);}}else{throw new
 Nette\InvalidArgumentException("Invalid argument passed to foreach resp. ".__CLASS__."; array or Traversable expected, ".(is_object($iterator)?get_class($iterator):gettype($iterator))." given.");}parent::__construct($iterator,0);}public
 function
 isFirst($width=NULL){return$this->counter===1||($width&&$this->counter!==0&&(($this->counter-1)%$width)===0);}public
@@ -4129,7 +4129,7 @@ isEven(){return$this->counter % 2===0;}public
 function
 getCounter(){return$this->counter;}public
 function
-count(){$inner=$this->getInnerIterator();if($inner instanceof\Countable){return$inner->count();}else{throw new
+count(){$inner=$this->getInnerIterator();if($inner instanceof \Countable){return$inner->count();}else{throw new
 Nette\NotSupportedException('Iterator is not countable.');}}public
 function
 next(){parent::next();if(parent::valid()){$this->counter++;}}public
@@ -4153,14 +4153,14 @@ Nette\ObjectMixin::has($this,$name);}public
 function
 __unset($name){Nette\ObjectMixin::remove($this,$name);}}}namespace Nette\Iterators{use Nette;
 class
-Filter extends\FilterIterator{private$callback;public
+Filter extends \FilterIterator{private$callback;public
 function
 __construct(\Iterator$iterator,$callback){parent::__construct($iterator);$this->callback=$callback;}public
 function
 accept(){return
 call_user_func($this->callback,$this);}}}namespace Nette\Iterators{use Nette;
 class
-InstanceFilter extends\FilterIterator implements\Countable{private$type;public
+InstanceFilter extends \FilterIterator implements \Countable{private$type;public
 function
 __construct(\Iterator$iterator,$type){$this->type=$type;parent::__construct($iterator);}public
 function
@@ -4169,14 +4169,14 @@ function
 count(){return
 iterator_count($this);}}}namespace Nette\Iterators{use Nette;
 class
-Mapper extends\IteratorIterator{private$callback;public
+Mapper extends \IteratorIterator{private$callback;public
 function
 __construct(\Traversable$iterator,$callback){parent::__construct($iterator);$this->callback=$callback;}public
 function
 current(){return
 call_user_func($this->callback,parent::current(),parent::key());}}}namespace Nette\Iterators{use Nette;
 class
-RecursiveFilter extends\FilterIterator implements\RecursiveIterator{private$callback;private$childrenCallback;public
+RecursiveFilter extends \FilterIterator implements \RecursiveIterator{private$callback;private$childrenCallback;public
 function
 __construct(\RecursiveIterator$iterator,$callback,$childrenCallback=NULL){parent::__construct($iterator);$this->callback=$callback;$this->childrenCallback=$childrenCallback;}public
 function
@@ -4186,11 +4186,11 @@ hasChildren(){return$this->getInnerIterator()->hasChildren()&&($this->childrenCa
 function
 getChildren(){return new static($this->getInnerIterator()->getChildren(),$this->callback,$this->childrenCallback);}}}namespace Nette\Iterators{use Nette;
 class
-Recursor extends\IteratorIterator implements\RecursiveIterator,\Countable{public
+Recursor extends \IteratorIterator implements \RecursiveIterator,\Countable{public
 function
-hasChildren(){$obj=$this->current();return($obj instanceof\IteratorAggregate&&$obj->getIterator()instanceof\RecursiveIterator)||$obj instanceof\RecursiveIterator;}public
+hasChildren(){$obj=$this->current();return($obj instanceof \IteratorAggregate&&$obj->getIterator()instanceof \RecursiveIterator)||$obj instanceof \RecursiveIterator;}public
 function
-getChildren(){$obj=$this->current();return$obj instanceof\IteratorAggregate?$obj->getIterator():$obj;}public
+getChildren(){$obj=$this->current();return$obj instanceof \IteratorAggregate?$obj->getIterator():$obj;}public
 function
 count(){return
 iterator_count($this);}}}namespace Nette\Latte{use Nette;
@@ -4219,7 +4219,7 @@ MacroNode extends
 Nette\LegacyObject{public$macro;public$name;public$isEmpty=FALSE;public$args;public$modifiers;public$closing=FALSE;public$tokenizer;public$offset;public$parentNode;public$content;public$data;public
 function
 __construct(IMacro$macro,$name,$args=NULL,$modifiers=NULL,MacroNode$parentNode=NULL){$this->macro=$macro;$this->name=(string)$name;$this->modifiers=(string)$modifiers;$this->parentNode=$parentNode;$this->tokenizer=new
-MacroTokenizer($this->args);$this->data=new\stdClass;$this->setArgs($args);}public
+MacroTokenizer($this->args);$this->data=new \stdClass;$this->setArgs($args);}public
 function
 setArgs($args){$this->args=(string)$args;$this->tokenizer->tokenize($this->args);}public
 function
@@ -4430,7 +4430,7 @@ function
 reset(){$this->position=0;$this->current=NULL;}private
 function
 scan($wanted,$first,$advance=TRUE,$neg=FALSE,$prev=FALSE){$res=FALSE;$pos=$this->position+($prev?-2:0);while(isset($this->tokens[$pos])){$token=$this->tokens[$pos];$pos+=$prev?-1:1;$value=is_array($token)?$token['value']:$token;$type=is_array($token)?$token['type']:$token;if(!$wanted||(in_array($value,$wanted,TRUE)||in_array($type,$wanted,TRUE))^$neg){if($advance){$this->position=$pos;$this->current=$token;}$res.=$value;if($first){break;}}elseif($neg||!in_array($type,$this->ignored,TRUE)){break;}}return$res;}}class
-TokenizerException extends\Exception{}}namespace Nette\Latte{use Nette;
+TokenizerException extends \Exception{}}namespace Nette\Latte{use Nette;
 class
 MacroTokenizer extends
 Nette\Utils\Tokenizer{const
@@ -4456,7 +4456,7 @@ RE_STRING='\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"';const
 N_PREFIX='n:';private$macroRe;private$input;private$output;private$offset;private$macros;private$macroHandlers;private$htmlNodes=array();private$macroNodes=array();public$context;public$templateId;const
 CONTEXT_TEXT='text',CONTEXT_CDATA='cdata',CONTEXT_TAG='tag',CONTEXT_ATTRIBUTE='attribute',CONTEXT_NONE='none',CONTEXT_COMMENT='comment';public
 function
-__construct(){$this->macroHandlers=new\SplObjectStorage;$this->setDelimiters('\\{(?![\\s\'"{}])','\\}');$this->context=array(self::CONTEXT_NONE,'text');}public
+__construct(){$this->macroHandlers=new \SplObjectStorage;$this->setDelimiters('\\{(?![\\s\'"{}])','\\}');$this->context=array(self::CONTEXT_NONE,'text');}public
 function
 addMacro($name,IMacro$macro){$this->macros[$name][]=$macro;$this->macroHandlers->attach($macro);return$this;}public
 function
@@ -4602,7 +4602,7 @@ function
 addClass($class,$file,$time){$lClass=strtolower($class);if(isset($this->list[$lClass][0])&&($file2=$this->list[$lClass][0])!==$file&&is_file($file2)){if($this->files[$file2]!==filemtime($file2)){$this->scanScript($file2);return$this->addClass($class,$file,$time);}$e=new
 Nette\InvalidStateException("Ambiguous class '$class' resolution; defined in $file and in ".$this->list[$lClass][0].".");{throw$e;}}$this->list[$lClass]=array($file,$time,$class);$this->files[$file]=$time;}private
 function
-scanDirectory($dir){if(is_dir($dir)){$ignoreDirs=is_array($this->ignoreDirs)?$this->ignoreDirs:Strings::split($this->ignoreDirs,'#[,\s]+#');$disallow=array();foreach($ignoreDirs as$item){if($item=realpath($item)){$disallow[$item]=TRUE;}}$iterator=Nette\Utils\Finder::findFiles(is_array($this->acceptFiles)?$this->acceptFiles:Strings::split($this->acceptFiles,'#[,\s]+#'))->filter(function($file)use(&$disallow){return!isset($disallow[$file->getPathname()]);})->from($dir)->exclude($ignoreDirs)->filter($filter=function($dir)use(&$disallow){$path=$dir->getPathname();if(is_file("$path/netterobots.txt")){foreach(file("$path/netterobots.txt")as$s){if($matches=Strings::match($s,'#^disallow\\s*:\\s*(\\S+)#i')){$disallow[$path.str_replace('/',DIRECTORY_SEPARATOR,rtrim('/'.ltrim($matches[1],'/'),'/'))]=TRUE;}}}return!isset($disallow[$path]);});$filter(new\SplFileInfo($dir));}else{$iterator=new\ArrayIterator(array(new\SplFileInfo($dir)));}foreach($iterator as$entry){$path=$entry->getPathname();if(!isset($this->files[$path])||$this->files[$path]!==$entry->getMTime()){$this->scanScript($path);}}}private
+scanDirectory($dir){if(is_dir($dir)){$ignoreDirs=is_array($this->ignoreDirs)?$this->ignoreDirs:Strings::split($this->ignoreDirs,'#[,\s]+#');$disallow=array();foreach($ignoreDirs as$item){if($item=realpath($item)){$disallow[$item]=TRUE;}}$iterator=Nette\Utils\Finder::findFiles(is_array($this->acceptFiles)?$this->acceptFiles:Strings::split($this->acceptFiles,'#[,\s]+#'))->filter(function($file)use(&$disallow){return!isset($disallow[$file->getPathname()]);})->from($dir)->exclude($ignoreDirs)->filter($filter=function($dir)use(&$disallow){$path=$dir->getPathname();if(is_file("$path/netterobots.txt")){foreach(file("$path/netterobots.txt")as$s){if($matches=Strings::match($s,'#^disallow\\s*:\\s*(\\S+)#i')){$disallow[$path.str_replace('/',DIRECTORY_SEPARATOR,rtrim('/'.ltrim($matches[1],'/'),'/'))]=TRUE;}}}return!isset($disallow[$path]);});$filter(new \SplFileInfo($dir));}else{$iterator=new \ArrayIterator(array(new \SplFileInfo($dir)));}foreach($iterator as$entry){$path=$entry->getPathname();if(!isset($this->files[$path])||$this->files[$path]!==$entry->getMTime()){$this->scanScript($path);}}}private
 function
 scanScript($file){$T_NAMESPACE=PHP_VERSION_ID<50300?-1:T_NAMESPACE;$T_NS_SEPARATOR=PHP_VERSION_ID<50300?-1:T_NS_SEPARATOR;$expected=FALSE;$namespace='';$level=$minLevel=0;$time=filemtime($file);$s=file_get_contents($file);foreach($this->list as$class=>$pair){if(is_array($pair)&&$pair[0]===$file){unset($this->list[$class]);}}if($matches=Strings::match($s,'#//nette'.'loader=(\S*)#')){foreach(explode(',',$matches[1])as$name){$this->addClass($name,$file,$time);}return;}foreach(token_get_all($s)as$token){if(is_array($token)){switch($token[0]){case
 T_COMMENT:case
@@ -4766,7 +4766,7 @@ write($line,$expectedCode=NULL,$message=NULL){fwrite($this->connection,$line.Mes
 SmtpException('SMTP server did not accept '.($message?$message:$line));}}private
 function
 read(){$s='';while(($line=fgets($this->connection,1e3))!=NULL){$s.=$line;if(substr($line,3,1)===' '){break;}}return$s;}}class
-SmtpException extends\Exception{}}namespace Nette{use Nette; final
+SmtpException extends \Exception{}}namespace Nette{use Nette; final
 class
 ObjectMixin{private static$methods;final public
 function
@@ -4775,7 +4775,7 @@ StaticClassException;}public static
 function
 call($_this,$name,$args){$class=new
 Reflection\ClassType($_this);if($name===''){throw new
-MemberAccessException("Call to class '$class->name' method without name.");}if($class->hasEventProperty($name)){if(is_array($list=$_this->$name)||$list instanceof\Traversable){foreach($list as$handler){callback($handler)->invokeArgs($args);}}return
+MemberAccessException("Call to class '$class->name' method without name.");}if($class->hasEventProperty($name)){if(is_array($list=$_this->$name)||$list instanceof \Traversable){foreach($list as$handler){callback($handler)->invokeArgs($args);}}return
 NULL;}if($cb=$class->getExtensionMethod($name)){array_unshift($args,$_this);return$cb->invokeArgs($args);}throw new
 MemberAccessException("Call to undefined method $class->name::$name().");}public static
 function
@@ -4820,10 +4820,10 @@ function
 __construct(){throw new
 Nette\StaticClassException;}public static
 function
-getAll(\Reflector$r){if($r instanceof\ReflectionClass){$type=$r->getName();$member='';}elseif($r instanceof\ReflectionMethod){$type=$r->getDeclaringClass()->getName();$member=$r->getName();}else{$type=$r->getDeclaringClass()->getName();$member='$'.$r->getName();}if(!self::$useReflection){$file=$r instanceof\ReflectionClass?$r->getFileName():$r->getDeclaringClass()->getFileName();if($file&&isset(self::$timestamps[$file])&&self::$timestamps[$file]!==filemtime($file)){unset(self::$cache[$type]);}unset(self::$timestamps[$file]);}if(isset(self::$cache[$type][$member])){return
+getAll(\Reflector$r){if($r instanceof \ReflectionClass){$type=$r->getName();$member='';}elseif($r instanceof \ReflectionMethod){$type=$r->getDeclaringClass()->getName();$member=$r->getName();}else{$type=$r->getDeclaringClass()->getName();$member='$'.$r->getName();}if(!self::$useReflection){$file=$r instanceof \ReflectionClass?$r->getFileName():$r->getDeclaringClass()->getFileName();if($file&&isset(self::$timestamps[$file])&&self::$timestamps[$file]!==filemtime($file)){unset(self::$cache[$type]);}unset(self::$timestamps[$file]);}if(isset(self::$cache[$type][$member])){return
 self::$cache[$type][$member];}if(self::$useReflection===NULL){self::$useReflection=(bool)ClassType::from(__CLASS__)->getDocComment();}if(self::$useReflection){$annotations=self::parseComment($r->getDocComment());}else{if(!self::$cacheStorage){self::$cacheStorage=new
 Nette\Caching\Storages\DevNullStorage;}$outerCache=new
-Nette\Caching\Cache(self::$cacheStorage,'Nette.Reflection.Annotations');if(self::$cache===NULL){self::$cache=(array)$outerCache->offsetGet('list');self::$timestamps=isset(self::$cache['*'])?self::$cache['*']:array();}if(!isset(self::$cache[$type])&&$file){self::$cache['*'][$file]=filemtime($file);self::parseScript($file);$outerCache->save('list',self::$cache);}if(isset(self::$cache[$type][$member])){$annotations=self::$cache[$type][$member];}else{$annotations=array();}}if($r instanceof\ReflectionMethod&&!$r->isPrivate()&&(!$r->isConstructor()||!empty($annotations['inheritdoc'][0]))){try{$inherited=self::getAll(new\ReflectionMethod(get_parent_class($type),$member));}catch(\ReflectionException$e){try{$inherited=self::getAll($r->getPrototype());}catch(\ReflectionException$e){$inherited=array();}}$annotations+=array_intersect_key($inherited,array_flip(self::$inherited));}return
+Nette\Caching\Cache(self::$cacheStorage,'Nette.Reflection.Annotations');if(self::$cache===NULL){self::$cache=(array)$outerCache->offsetGet('list');self::$timestamps=isset(self::$cache['*'])?self::$cache['*']:array();}if(!isset(self::$cache[$type])&&$file){self::$cache['*'][$file]=filemtime($file);self::parseScript($file);$outerCache->save('list',self::$cache);}if(isset(self::$cache[$type][$member])){$annotations=self::$cache[$type][$member];}else{$annotations=array();}}if($r instanceof \ReflectionMethod&&!$r->isPrivate()&&(!$r->isConstructor()||!empty($annotations['inheritdoc'][0]))){try{$inherited=self::getAll(new \ReflectionMethod(get_parent_class($type),$member));}catch(\ReflectionException$e){try{$inherited=self::getAll($r->getPrototype());}catch(\ReflectionException$e){$inherited=array();}}$annotations+=array_intersect_key($inherited,array_flip(self::$inherited));}return
 self::$cache[$type][$member]=$annotations;}private static
 function
 parseComment($comment){static$tokens=array('true'=>TRUE,'false'=>FALSE,'null'=>NULL,''=>TRUE);$res=array();$comment=preg_replace('#^\s*\*\s?#ms','',trim($comment,'/*'));$parts=preg_split('#^\s*(?=@'.self::RE_IDENTIFIER.')#m',$comment,2);$description=trim($parts[0]);if($description!==''){$res['description']=array($description);}$matches=Strings::matchAll(isset($parts[1])?$parts[1]:'','~
@@ -4831,7 +4831,7 @@ parseComment($comment){static$tokens=array('true'=>TRUE,'false'=>FALSE,'null'=>N
 				(
 					\((?>'.self::RE_STRING.'|[^\'")@]+)+\)|  ##  (value)
 					[^(@\r\n][^@\r\n]*|)                     ##  value
-			~xi');foreach($matches as$match){list(,$name,$value)=$match;if(substr($value,0,1)==='('){$items=array();$key='';$val=TRUE;$value[0]=',';while($m=Strings::match($value,'#\s*,\s*(?>('.self::RE_IDENTIFIER.')\s*=\s*)?('.self::RE_STRING.'|[^\'"),\s][^\'"),]*)#A')){$value=substr($value,strlen($m[0]));list(,$key,$val)=$m;if($val[0]==="'"||$val[0]==='"'){$val=substr($val,1,-1);}elseif(is_numeric($val)){$val=1*$val;}else{$lval=strtolower($val);$val=array_key_exists($lval,$tokens)?$tokens[$lval]:$val;}if($key===''){$items[]=$val;}else{$items[$key]=$val;}}$value=count($items)<2&&$key===''?$val:$items;}else{$value=trim($value);if(is_numeric($value)){$value=1*$value;}else{$lval=strtolower($value);$value=array_key_exists($lval,$tokens)?$tokens[$lval]:$value;}}$class=$name.'Annotation';if(class_exists($class)){$res[$name][]=new$class(is_array($value)?$value:array('value'=>$value));}else{$res[$name][]=is_array($value)?new\ArrayObject($value,\ArrayObject::ARRAY_AS_PROPS):$value;}}return$res;}private static
+			~xi');foreach($matches as$match){list(,$name,$value)=$match;if(substr($value,0,1)==='('){$items=array();$key='';$val=TRUE;$value[0]=',';while($m=Strings::match($value,'#\s*,\s*(?>('.self::RE_IDENTIFIER.')\s*=\s*)?('.self::RE_STRING.'|[^\'"),\s][^\'"),]*)#A')){$value=substr($value,strlen($m[0]));list(,$key,$val)=$m;if($val[0]==="'"||$val[0]==='"'){$val=substr($val,1,-1);}elseif(is_numeric($val)){$val=1*$val;}else{$lval=strtolower($val);$val=array_key_exists($lval,$tokens)?$tokens[$lval]:$val;}if($key===''){$items[]=$val;}else{$items[$key]=$val;}}$value=count($items)<2&&$key===''?$val:$items;}else{$value=trim($value);if(is_numeric($value)){$value=1*$value;}else{$lval=strtolower($value);$value=array_key_exists($lval,$tokens)?$tokens[$lval]:$value;}}$class=$name.'Annotation';if(class_exists($class)){$res[$name][]=new$class(is_array($value)?$value:array('value'=>$value));}else{$res[$name][]=is_array($value)?new \ArrayObject($value,\ArrayObject::ARRAY_AS_PROPS):$value;}}return$res;}private static
 function
 parseScript($file){$T_NAMESPACE=PHP_VERSION_ID<50300?-1:T_NAMESPACE;$T_NS_SEPARATOR=PHP_VERSION_ID<50300?-1:T_NS_SEPARATOR;$s=file_get_contents($file);if(Strings::match($s,'#//nette'.'loader=(\S*)#')){return;}$expected=$namespace=$class=$docComment=NULL;$level=$classLevel=0;foreach(token_get_all($s)as$token){if(is_array($token)){switch($token[0]){case
 T_DOC_COMMENT:$docComment=$token[1];case
@@ -4862,7 +4862,7 @@ function
 getCacheStorage(){return
 self::$cacheStorage;}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-Extension extends\ReflectionExtension{public
+Extension extends \ReflectionExtension{public
 function
 __toString(){return'Extension '.$this->getName();}public
 function
@@ -4888,7 +4888,7 @@ ObjectMixin::has($this,$name);}public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-GlobalFunction extends\ReflectionFunction{private$value;public
+GlobalFunction extends \ReflectionFunction{private$value;public
 function
 __construct($name){parent::__construct($this->value=$name);}public
 function
@@ -4926,7 +4926,7 @@ ObjectMixin::has($this,$name);}public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-Method extends\ReflectionMethod{public static
+Method extends \ReflectionMethod{public static
 function
 from($class,$method){return new static(is_object($class)?get_class($class):$class,$method);}public
 function
@@ -4981,7 +4981,7 @@ buildDefaultParameters($params){$res=array();foreach($params as$param){$res[$par
 function
 combineArgs($params,$args){$res=array();$i=0;foreach($params as$name=>$def){if(isset($args[$name])){$val=$args[$name];if($def!==NULL){settype($val,gettype($def));}$res[$i++]=$val;}else{$res[$i++]=$def;}}return$res;}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-Parameter extends\ReflectionParameter{private$function;public
+Parameter extends \ReflectionParameter{private$function;public
 function
 __construct($function,$parameter){parent::__construct($this->function=$function,$parameter);}public
 function
@@ -5016,7 +5016,7 @@ ObjectMixin::has($this,$name);}public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Reflection{use Nette,Nette\ObjectMixin;
 class
-Property extends\ReflectionProperty{public
+Property extends \ReflectionProperty{public
 function
 __toString(){return'Property '.parent::getDeclaringClass()->getName().'::$'.$this->getName();}public
 function
@@ -5048,7 +5048,7 @@ ObjectMixin::has($this,$name);}public
 function
 __unset($name){ObjectMixin::remove($this,$name);}}}namespace Nette\Security{use Nette;
 class
-AuthenticationException extends\Exception{}}namespace Nette\Security{use Nette;
+AuthenticationException extends \Exception{}}namespace Nette\Security{use Nette;
 interface
 IAuthenticator{const
 USERNAME=0,PASSWORD=1;const
@@ -5078,7 +5078,7 @@ Identity extends
 Nette\FreezableObject implements
 IIdentity{private$id;private$roles;private$data;public
 function
-__construct($id,$roles=NULL,$data=NULL){$this->setId($id);$this->setRoles((array)$roles);$this->data=$data instanceof\Traversable?iterator_to_array($data):(array)$data;}public
+__construct($id,$roles=NULL,$data=NULL){$this->setId($id);$this->setRoles((array)$roles);$this->data=$data instanceof \Traversable?iterator_to_array($data):(array)$data;}public
 function
 setId($id){$this->updating();$this->id=is_numeric($id)?1*$id:$id;return$this;}public
 function
@@ -5315,7 +5315,7 @@ Caching\Storages\DevNullStorage;}return$this->cacheStorage;}private static
 function
 extractPhp($source,&$blocks){$res='';$blocks=array();$tokens=token_get_all($source);foreach($tokens as$n=>$token){if(is_array($token)){if($token[0]===T_INLINE_HTML||$token[0]===T_CLOSE_TAG){$res.=$token[1];continue;}elseif($token[0]===T_OPEN_TAG&&$token[1]==='<?'&&isset($tokens[$n+1][1])&&$tokens[$n+1][1]==='xml'){$php=&$res;$token[1]='<<?php ?>?';}elseif($token[0]===T_OPEN_TAG||$token[0]===T_OPEN_TAG_WITH_ECHO){$res.=$id="<?php \x01@php:p".count($blocks)."@\x02";$php=&$blocks[$id];}$php.=$token[1];}else{$php.=$token;}}return$res;}public static
 function
-optimizePhp($source,$lineLength=80,$existenceOfThisParameterSolvesDamnBugInPHP535=NULL){$res=$php='';$lastChar=';';$tokens=new\ArrayIterator(token_get_all($source));foreach($tokens as$key=>$token){if(is_array($token)){if($token[0]===T_INLINE_HTML){$lastChar='';$res.=$token[1];}elseif($token[0]===T_CLOSE_TAG){$next=isset($tokens[$key+1])?$tokens[$key+1]:NULL;if(substr($res,-1)!=='<'&&preg_match('#^<\?php\s*$#',$php)){$php='';}elseif(is_array($next)&&$next[0]===T_OPEN_TAG){if(!strspn($lastChar,';{}:/')){$php.=$lastChar=';';}if(substr($next[1],-1)==="\n"){$php.="\n";}$tokens->next();}elseif($next){$res.=preg_replace('#;?(\s)*$#','$1',$php).$token[1];if(strlen($res)-strrpos($res,"\n")>$lineLength&&(!is_array($next)||strpos($next[1],"\n")===FALSE)){$res.="\n";}$php='';}else{if(!strspn($lastChar,'};')){$php.=';';}}}elseif($token[0]===T_ELSE||$token[0]===T_ELSEIF){if($tokens[$key+1]===':'&&$lastChar==='}'){$php.=';';}$lastChar='';$php.=$token[1];}else{if(!in_array($token[0],array(T_WHITESPACE,T_COMMENT,T_DOC_COMMENT,T_OPEN_TAG))){$lastChar='';}$php.=$token[1];}}else{$php.=$lastChar=$token;}}return$res.$php;}}}namespace Nette\Templating{use Nette;
+optimizePhp($source,$lineLength=80,$existenceOfThisParameterSolvesDamnBugInPHP535=NULL){$res=$php='';$lastChar=';';$tokens=new \ArrayIterator(token_get_all($source));foreach($tokens as$key=>$token){if(is_array($token)){if($token[0]===T_INLINE_HTML){$lastChar='';$res.=$token[1];}elseif($token[0]===T_CLOSE_TAG){$next=isset($tokens[$key+1])?$tokens[$key+1]:NULL;if(substr($res,-1)!=='<'&&preg_match('#^<\?php\s*$#',$php)){$php='';}elseif(is_array($next)&&$next[0]===T_OPEN_TAG){if(!strspn($lastChar,';{}:/')){$php.=$lastChar=';';}if(substr($next[1],-1)==="\n"){$php.="\n";}$tokens->next();}elseif($next){$res.=preg_replace('#;?(\s)*$#','$1',$php).$token[1];if(strlen($res)-strrpos($res,"\n")>$lineLength&&(!is_array($next)||strpos($next[1],"\n")===FALSE)){$res.="\n";}$php='';}else{if(!strspn($lastChar,'};')){$php.=';';}}}elseif($token[0]===T_ELSE||$token[0]===T_ELSEIF){if($tokens[$key+1]===':'&&$lastChar==='}'){$php.=';';}$lastChar='';$php.=$token[1];}else{if(!in_array($token[0],array(T_WHITESPACE,T_COMMENT,T_DOC_COMMENT,T_OPEN_TAG))){$lastChar='';}$php.=$token[1];}}else{$php.=$lastChar=$token;}}return$res.$php;}}}namespace Nette\Templating{use Nette;
 interface
 IFileTemplate extends
 ITemplate{function
@@ -5400,10 +5400,10 @@ function
 isEmail($value){$atom="[-a-z0-9!#$%&'*+/=?^_`{|}~]";$localPart="(?:\"(?:[ !\\x23-\\x5B\\x5D-\\x7E]*|\\\\[ -~])+\"|$atom+(?:\\.$atom+)*)";$chars="a-z0-9\x80-\xFF";$domain="[$chars](?:[-$chars]{0,61}[$chars])";return(bool)preg_match("(^$localPart@(?:$domain?\\.)+[-$chars]{2,19}\\z)i",$value);}public static
 function
 isUrl($value){$chars="a-z0-9\x80-\xFF";return(bool)preg_match("#^https?://(?:[$chars](?:[-$chars]{0,61}[$chars])?\\.)+[-$chars]{2,19}(/\S*)?$#i",$value);}}class
-AssertionException extends\Exception{}}namespace Nette\Utils{use Nette,RecursiveIteratorIterator;
+AssertionException extends \Exception{}}namespace Nette\Utils{use Nette,RecursiveIteratorIterator;
 class
 Finder extends
-Nette\LegacyObject implements\IteratorAggregate{private$paths=array();private$groups;private$exclude=array();private$order=RecursiveIteratorIterator::SELF_FIRST;private$maxDepth=-1;private$cursor;public static
+Nette\LegacyObject implements \IteratorAggregate{private$paths=array();private$groups;private$exclude=array();private$order=RecursiveIteratorIterator::SELF_FIRST;private$maxDepth=-1;private$cursor;public static
 function
 find($mask){if(!is_array($mask)){$mask=func_get_args();}$finder=new static;return$finder->select(array(),'isDir')->select($mask,'isFile');}public static
 function
@@ -5424,10 +5424,10 @@ buildPattern($masks){$pattern=array();foreach($masks as$mask){$mask=rtrim(strtr(
 NULL;}elseif($mask[0]==='/'){$mask=ltrim($mask,'/');$prefix='(?<=^/)';}$pattern[]=$prefix.strtr(preg_quote($mask,'#'),array('\*\*'=>'.*','\*'=>'[^/]*','\?'=>'[^/]','\[\!'=>'[^','\['=>'[','\]'=>']','\-'=>'-'));}return$pattern?'#/('.implode('|',$pattern).')$#i':NULL;}public
 function
 getIterator(){if(!$this->paths){throw new
-Nette\InvalidStateException('Call in() or from() to specify directory to search.');}elseif(count($this->paths)===1){return$this->buildIterator($this->paths[0]);}else{$iterator=new\AppendIterator();foreach($this->paths as$path){$iterator->append($this->buildIterator($path));}return$iterator;}}private
+Nette\InvalidStateException('Call in() or from() to specify directory to search.');}elseif(count($this->paths)===1){return$this->buildIterator($this->paths[0]);}else{$iterator=new \AppendIterator();foreach($this->paths as$path){$iterator->append($this->buildIterator($path));}return$iterator;}}private
 function
 buildIterator($path){if(PHP_VERSION_ID<50301){$iterator=new
-RecursiveDirectoryIteratorFixed($path);}else{$iterator=new\RecursiveDirectoryIterator($path,\RecursiveDirectoryIterator::FOLLOW_SYMLINKS);}if($this->exclude){$filters=$this->exclude;$iterator=new
+RecursiveDirectoryIteratorFixed($path);}else{$iterator=new \RecursiveDirectoryIterator($path,\RecursiveDirectoryIterator::FOLLOW_SYMLINKS);}if($this->exclude){$filters=$this->exclude;$iterator=new
 Nette\Iterators\RecursiveFilter($iterator,function($file)use($filters){if(!$file->isDot()&&!$file->isFile()){foreach($filters as$filter){if(!call_user_func($filter,$file)){return
 FALSE;}}}return
 TRUE;});}if($this->maxDepth!==0){$iterator=new
@@ -5452,12 +5452,12 @@ Finder::compare($file->getMTime(),$operator,$date);});}public static
 function
 compare($l,$operator,$r){switch($operator){case'>':return$l>$r;case'>=':return$l>=$r;case'<':return$l<$r;case'<=':return$l<=$r;case'=':case'==':return$l==$r;case'!':case'!=':case'<>':return$l!=$r;}throw new
 Nette\InvalidArgumentException("Unknown operator $operator.");}}if(PHP_VERSION_ID<50301){class
-RecursiveDirectoryIteratorFixed extends\RecursiveDirectoryIterator{function
+RecursiveDirectoryIteratorFixed extends \RecursiveDirectoryIterator{function
 hasChildren(){return
 parent::hasChildren(TRUE);}}}}namespace Nette\Utils{use Nette;
 class
 Html extends
-Nette\LegacyObject implements\ArrayAccess,\Countable,\IteratorAggregate{private$name;private$isEmpty;public$attrs=array();protected$children=array();public static$xhtml=TRUE;public static$emptyElements=array('img'=>1,'hr'=>1,'br'=>1,'input'=>1,'meta'=>1,'area'=>1,'embed'=>1,'keygen'=>1,'source'=>1,'base'=>1,'col'=>1,'link'=>1,'param'=>1,'basefont'=>1,'frame'=>1,'isindex'=>1,'wbr'=>1,'command'=>1);public static
+Nette\LegacyObject implements \ArrayAccess,\Countable,\IteratorAggregate{private$name;private$isEmpty;public$attrs=array();protected$children=array();public static$xhtml=TRUE;public static$emptyElements=array('img'=>1,'hr'=>1,'br'=>1,'input'=>1,'meta'=>1,'area'=>1,'embed'=>1,'keygen'=>1,'source'=>1,'base'=>1,'col'=>1,'link'=>1,'param'=>1,'basefont'=>1,'frame'=>1,'isindex'=>1,'wbr'=>1,'command'=>1);public static
 function
 el($name=NULL,$attrs=NULL){$el=new static;$parts=explode(' ',$name,2);$el->setName($parts[0]);if(is_array($attrs)){$el->attrs=$attrs;}elseif($attrs!==NULL){$el->setText($attrs);}if(isset($parts[1])){foreach(Strings::matchAll($parts[1].' ','#([a-z0-9:-]+)(?:=(["\'])?(.*?)(?(2)\\2|\s))?#i')as$m){$el->attrs[$m[1]]=isset($m[3])?$m[3]:TRUE;}}return$el;}final public
 function
@@ -5510,9 +5510,9 @@ count($this->children);}public
 function
 removeChildren(){$this->children=array();}final public
 function
-getIterator($deep=FALSE){if($deep){$deep=$deep>0?\RecursiveIteratorIterator::SELF_FIRST:\RecursiveIteratorIterator::CHILD_FIRST;return new\RecursiveIteratorIterator(new
-Nette\Iterators\Recursor(new\ArrayIterator($this->children)),$deep);}else{return new
-Nette\Iterators\Recursor(new\ArrayIterator($this->children));}}final public
+getIterator($deep=FALSE){if($deep){$deep=$deep>0?\RecursiveIteratorIterator::SELF_FIRST:\RecursiveIteratorIterator::CHILD_FIRST;return new \RecursiveIteratorIterator(new
+Nette\Iterators\Recursor(new \ArrayIterator($this->children)),$deep);}else{return new
+Nette\Iterators\Recursor(new \ArrayIterator($this->children));}}final public
 function
 getChildren(){return$this->children;}final public
 function
@@ -5539,7 +5539,7 @@ JsonException($e->getMessage());}return$json;}public static
 function
 decode($json,$options=0){$json=(string)$json;$value=json_decode($json,(bool)($options&self::FORCE_ARRAY));if($value===NULL&&$json!==''&&strcasecmp($json,'null')){$error=PHP_VERSION_ID>=50300?json_last_error():0;throw new
 JsonException(isset(static::$messages[$error])?static::$messages[$error]:'Unknown error',$error);}return$value;}}class
-JsonException extends\Exception{}}namespace Nette\Utils{use Nette; final
+JsonException extends \Exception{}}namespace Nette\Utils{use Nette; final
 class
 LimitedScope{private static$vars;final public
 function
@@ -5567,7 +5567,7 @@ Neon extends
 Nette\LegacyObject{const
 BLOCK=1;private static$patterns=array('\'[^\'\n]*\'|"(?:\\\\.|[^"\\\\\n])*"','[:-](?=\s|$)|[,=[\]{}()]','?:#.*','\n[\t ]*','[^#"\',=[\]{}()<>\x00-\x20!`](?:[^#,:=\]})>(\x00-\x1F]+|:(?!\s|$)|(?<!\s)#)*(?<!\s)','?:[\t ]+',);private static$tokenizer;private static$brackets=array('['=>']','{'=>'}','('=>')',);private$n=0;private$indentTabs;public static
 function
-encode($var,$options=NULL){if($var instanceof\DateTime){return$var->format('Y-m-d H:i:s O');}elseif($var instanceof
+encode($var,$options=NULL){if($var instanceof \DateTime){return$var->format('Y-m-d H:i:s O');}elseif($var instanceof
 NeonEntity){return
 self::encode($var->value).'('.substr(self::encode($var->attributes),1,-1).')';}if(is_object($var)){$obj=$var;$var=array();foreach($obj as$k=>$v){$var[$k]=$v;}}if(is_array($var)){$isList=Validators::isList($var);$s='';if($options&self::BLOCK){if(count($var)===0){return"[]";}foreach($var as$k=>$v){$v=self::encode($v,self::BLOCK);$s.=($isList?'-':self::encode($k).':').(strpos($v,"\n")===FALSE?' '.$v:"\n\t".str_replace("\n","\n\t",$v))."\n";continue;}return$s;}else{foreach($var as$k=>$v){$s.=($isList?'':self::encode($k).': ').self::encode($v).', ';}return($isList?'[':'{').substr($s,0,-2).($isList?']':'}');}}elseif(is_string($var)&&!is_numeric($var)&&!preg_match('~[\x00-\x1F]|^\d{4}|^(true|false|yes|no|on|off|null)$~i',$var)&&preg_match('~^'.self::$patterns[4].'$~',$var)){return$var;}elseif(is_float($var)){$var=var_export($var,TRUE);return
 strpos($var,'.')===FALSE?$var.'.0':$var;}else{return
@@ -5589,8 +5589,8 @@ chr(hexdec(substr($sq,2)));}else{$this->error("Invalid escaping sequence $sq");}
 function
 error($message="Unexpected '%s'"){list(,$line,$col)=self::$tokenizer->getOffset($this->n);$token=isset(self::$tokenizer->tokens[$this->n])?str_replace("\n",'<new line>',Strings::truncate(self::$tokenizer->tokens[$this->n],40)):'end';throw new
 NeonException(str_replace('%s',$token,$message)." on line $line, column $col.");}}class
-NeonEntity extends\stdClass{public$value;public$attributes;}class
-NeonException extends\Exception{}}namespace Nette\Utils{use Nette;
+NeonEntity extends \stdClass{public$value;public$attributes;}class
+NeonException extends \Exception{}}namespace Nette\Utils{use Nette;
 class
 Paginator extends
 Nette\LegacyObject{private$base=1;private$itemsPerPage=1;private$page;private$itemCount;public
@@ -5793,7 +5793,7 @@ function
 catchPregError($pattern){if(Nette\Diagnostics\Debugger::catchError($e)){throw new
 RegexpException($e->getMessage()." in pattern: $pattern");}elseif(preg_last_error()){static$messages=array(PREG_INTERNAL_ERROR=>'Internal error',PREG_BACKTRACK_LIMIT_ERROR=>'Backtrack limit was exhausted',PREG_RECURSION_LIMIT_ERROR=>'Recursion limit was exhausted',PREG_BAD_UTF8_ERROR=>'Malformed UTF-8 data',5=>'Offset didn\'t correspond to the begin of a valid UTF-8 code point',);$code=preg_last_error();throw new
 RegexpException((isset($messages[$code])?$messages[$code]:'Unknown error')." (pattern: $pattern)",$code);}}}class
-RegexpException extends\Exception{}}namespace Nette\Utils{use Nette; final
+RegexpException extends \Exception{}}namespace Nette\Utils{use Nette; final
 class
 SafeStream{const
 PROTOCOL='safe';private$handle;private$tempHandle;private$file;private$tempFile;private$deleteFile;private$writeError=FALSE;public static
@@ -5848,7 +5848,7 @@ function
 __construct(Nette\DI\IContainer$context){$this->context=$context;}public
 function
 run(Application\Request$request){$this->request=$request;$httpRequest=$this->context->getByClass('Nette\Http\IRequest');if(!$httpRequest->isAjax()&&($request->isMethod('get')||$request->isMethod('head'))){$refUrl=clone$httpRequest->getUrl();$url=$this->context->router->constructUrl($request,$refUrl->setPath($refUrl->getScriptPath()));if($url!==NULL&&!$httpRequest->getUrl()->isEqual($url)){return new
-Responses\RedirectResponse($url,Http\IResponse::S301_MOVED_PERMANENTLY);}}$params=$request->getParameters();if(!isset($params['callback'])){return;}$params['presenter']=$this;$response=callback($params['callback'])->invokeNamedArgs($params);if(is_string($response)){$response=array($response,array());}if(is_array($response)){if($response[0]instanceof\SplFileInfo){$response=$this->createTemplate('Nette\Templating\FileTemplate')->setParameters($response[1])->setFile($response[0]);}else{$response=$this->createTemplate('Nette\Templating\Template')->setParameters($response[1])->setSource($response[0]);}}if($response instanceof
+Responses\RedirectResponse($url,Http\IResponse::S301_MOVED_PERMANENTLY);}}$params=$request->getParameters();if(!isset($params['callback'])){return;}$params['presenter']=$this;$response=callback($params['callback'])->invokeNamedArgs($params);if(is_string($response)){$response=array($response,array());}if(is_array($response)){if($response[0]instanceof \SplFileInfo){$response=$this->createTemplate('Nette\Templating\FileTemplate')->setParameters($response[1])->setFile($response[0]);}else{$response=$this->createTemplate('Nette\Templating\Template')->setParameters($response[1])->setSource($response[0]);}}if($response instanceof
 Nette\Templating\ITemplate){return new
 Responses\TextResponse($response);}else{return$response;}}public
 function
