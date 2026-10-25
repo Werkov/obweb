@@ -423,11 +423,11 @@ class CaptchaControl extends Nette\Forms\Controls\TextBase {
 	 for ($i = 0; $i < $this->getLength(); $i++) {
 	    if ($this->useNumbers === true && mt_rand(0, 10) % 3 === 0) {
 	       $group = self::NUMBERS;
-	       $s .= $group{mt_rand(0, strlen($group) - 1)};
+	       $s .= $group[mt_rand(0, strlen($group) - 1)];
 	       continue;
 	    }
 	    $group = $i % 2 === 0 ? self::CONSONANTS : self::VOWELS;
-	    $s .= $group{mt_rand(0, strlen($group) - 1)};
+	    $s .= $group[mt_rand(0, strlen($group) - 1)];
 	 }
 	 $this->word = $s;
       }
