@@ -139,7 +139,7 @@ class CheckboxList extends BaseControl
 		$control->name .= '[]';
 		$id = $control->id;
 		$counter = -1;
-		$values = $this->value === NULL ? NULL : (array) $this->getValue();
+		$values = (array) $this->getValue();
 		$label = Html::el('label');
 
 		foreach ($this->items as $k => $val) {
