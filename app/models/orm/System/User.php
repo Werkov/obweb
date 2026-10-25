@@ -178,6 +178,18 @@ class User extends \Navigation\Record implements \Nette\Security\IResource, \Net
         return $this->roles;
     }
 
+    public function __serialize(): array {
+        return array('id' => $this->getId());
+    }
+
+
+
+    public function __unserialize(array $data): void {
+        parent::__construct((int) $data['id']);
+    }
+
+
+
     #[\ReturnTypeWillChange]
     public function serialize() {
         return (string) $this->getId();
