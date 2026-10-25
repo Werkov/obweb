@@ -208,6 +208,7 @@ interface IDibiResultDriver
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 * @throws DibiException
 	 */
+	#[\ReturnTypeWillChange]
 	function seek($row);
 
 	/**

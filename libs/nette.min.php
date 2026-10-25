@@ -454,20 +454,26 @@ setStyleProperty($style,$key,$value){if(!isset(static::$styles[$style])){throw n
 Nette\InvalidArgumentException("Style '$style' doesn't exist.");}static::$styles[$style][$key]=$value;}}}namespace Nette{use Nette;
 class
 ArrayList extends
-LegacyObject implements \ArrayAccess,\Countable,\IteratorAggregate{private$list=array();public
+LegacyObject implements \ArrayAccess,\Countable,\IteratorAggregate{private$list=array();#[\ReturnTypeWillChange]
+public
 function
-getIterator(){return new \ArrayIterator($this->list);}public
+getIterator(){return new \ArrayIterator($this->list);}#[\ReturnTypeWillChange]
+public
 function
 count(){return
-count($this->list);}public
+count($this->list);}#[\ReturnTypeWillChange]
+public
 function
 offsetSet($index,$value){if($index===NULL){$this->list[]=$value;}elseif($index<0||$index>=count($this->list)){throw new
-OutOfRangeException("Offset invalid or out of range");}else{$this->list[(int)$index]=$value;}}public
+OutOfRangeException("Offset invalid or out of range");}else{$this->list[(int)$index]=$value;}}#[\ReturnTypeWillChange]
+public
 function
 offsetGet($index){if($index<0||$index>=count($this->list)){throw new
-OutOfRangeException("Offset invalid or out of range");}return$this->list[(int)$index];}public
+OutOfRangeException("Offset invalid or out of range");}return$this->list[(int)$index];}#[\ReturnTypeWillChange]
+public
 function
-offsetExists($index){return$index>=0&&$index<count($this->list);}public
+offsetExists($index){return$index>=0&&$index<count($this->list);}#[\ReturnTypeWillChange]
+public
 function
 offsetUnset($index){if($index<0||$index>=count($this->list)){throw new
 OutOfRangeException("Offset invalid or out of range");}array_splice($this->list,(int)$index,1);}}}namespace Nette\Application\Routers{use Nette;
@@ -484,7 +490,8 @@ function
 constructUrl(Nette\Application\Request$appRequest,Nette\Http\Url$refUrl){if($this->cachedRoutes===NULL){$routes=array();$routes['*']=array();foreach($this as$route){$presenter=$route instanceof
 Route?$route->getTargetPresenter():NULL;if($presenter===FALSE){continue;}if(is_string($presenter)){$presenter=strtolower($presenter);if(!isset($routes[$presenter])){$routes[$presenter]=$routes['*'];}$routes[$presenter][]=$route;}else{foreach($routes as$id=>$foo){$routes[$id][]=$route;}}}$this->cachedRoutes=$routes;}if($this->module){if(strncasecmp($tmp=$appRequest->getPresenterName(),$this->module,strlen($this->module))===0){$appRequest=clone$appRequest;$appRequest->setPresenterName(substr($tmp,strlen($this->module)));}else{return
 NULL;}}$presenter=strtolower($appRequest->getPresenterName());if(!isset($this->cachedRoutes[$presenter])){$presenter='*';}foreach($this->cachedRoutes[$presenter]as$route){$url=$route->constructUrl($appRequest,$refUrl);if($url!==NULL){return$url;}}return
-NULL;}public
+NULL;}#[\ReturnTypeWillChange]
+public
 function
 offsetSet($index,$route){if(!$route instanceof
 Nette\Application\IRouter){throw new
@@ -660,13 +667,17 @@ Link($this,$destination,$args);}public
 function
 isLinkCurrent($destination=NULL,$args=array()){if($destination!==NULL){if(!is_array($args)){$args=func_get_args();array_shift($args);}$this->link($destination,$args);}return$this->getPresenter()->getLastCreatedRequestFlag('current');}public
 function
-redirect($code,$destination=NULL,$args=array()){if(!is_numeric($code)){$args=$destination;$destination=$code;$code=NULL;}if(!is_array($args)){$args=func_get_args();if(is_numeric(array_shift($args))){array_shift($args);}}$presenter=$this->getPresenter();$presenter->redirectUrl($presenter->createRequest($this,$destination,$args,'redirect'),$code);}final public
+redirect($code,$destination=NULL,$args=array()){if(!is_numeric($code)){$args=$destination;$destination=$code;$code=NULL;}if(!is_array($args)){$args=func_get_args();if(is_numeric(array_shift($args))){array_shift($args);}}$presenter=$this->getPresenter();$presenter->redirectUrl($presenter->createRequest($this,$destination,$args,'redirect'),$code);}#[\ReturnTypeWillChange]
+final public
 function
-offsetSet($name,$component){$this->addComponent($component,$name);}final public
+offsetSet($name,$component){$this->addComponent($component,$name);}#[\ReturnTypeWillChange]
+final public
 function
-offsetGet($name){return$this->getComponent($name,TRUE);}final public
+offsetGet($name){return$this->getComponent($name,TRUE);}#[\ReturnTypeWillChange]
+final public
 function
-offsetExists($name){return$this->getComponent($name,FALSE)!==NULL;}final public
+offsetExists($name){return$this->getComponent($name,FALSE)!==NULL;}#[\ReturnTypeWillChange]
+final public
 function
 offsetUnset($name){$component=$this->getComponent($name,FALSE);if($component!==NULL){$this->removeComponent($component);}}}}namespace Nette\Application\UI{use Nette;
 interface
@@ -774,13 +785,17 @@ addImage($name,$src=NULL,$alt=NULL){return$this[$name]=new
 Controls\ImageButton($src,$alt);}public
 function
 addContainer($name){$control=new
-Container;$control->currentGroup=$this->currentGroup;return$this[$name]=$control;}final public
+Container;$control->currentGroup=$this->currentGroup;return$this[$name]=$control;}#[\ReturnTypeWillChange]
+final public
 function
-offsetSet($name,$component){$this->addComponent($component,$name);}final public
+offsetSet($name,$component){$this->addComponent($component,$name);}#[\ReturnTypeWillChange]
+final public
 function
-offsetGet($name){return$this->getComponent($name,TRUE);}final public
+offsetGet($name){return$this->getComponent($name,TRUE);}#[\ReturnTypeWillChange]
+final public
 function
-offsetExists($name){return$this->getComponent($name,FALSE)!==NULL;}final public
+offsetExists($name){return$this->getComponent($name,FALSE)!==NULL;}#[\ReturnTypeWillChange]
+final public
 function
 offsetUnset($name){$component=$this->getComponent($name,FALSE);if($component!==NULL){$this->removeComponent($component);}}final public
 function
@@ -1169,19 +1184,25 @@ __construct($message,$code,$severity,$file,$line,$context){parent::__construct($
 class
 ArrayHash extends \stdClass implements \ArrayAccess,\Countable,\IteratorAggregate{public static
 function
-from($arr,$recursive=TRUE){$obj=new static;foreach($arr as$key=>$value){if($recursive&&is_array($value)){$obj->$key=static::from($value,TRUE);}else{$obj->$key=$value;}}return$obj;}public
+from($arr,$recursive=TRUE){$obj=new static;foreach($arr as$key=>$value){if($recursive&&is_array($value)){$obj->$key=static::from($value,TRUE);}else{$obj->$key=$value;}}return$obj;}#[\ReturnTypeWillChange]
+public
 function
-getIterator(){return new \RecursiveArrayIterator($this);}public
+getIterator(){return new \RecursiveArrayIterator($this);}#[\ReturnTypeWillChange]
+public
 function
 count(){return
-count((array)$this);}public
+count((array)$this);}#[\ReturnTypeWillChange]
+public
 function
 offsetSet($key,$value){if(!is_scalar($key)){throw new
-InvalidArgumentException("Key must be either a string or an integer, ".gettype($key)." given.");}$this->$key=$value;}public
+InvalidArgumentException("Key must be either a string or an integer, ".gettype($key)." given.");}$this->$key=$value;}#[\ReturnTypeWillChange]
+public
 function
-offsetGet($key){return$this->$key;}public
+offsetGet($key){return$this->$key;}#[\ReturnTypeWillChange]
+public
 function
-offsetExists($key){return isset($this->$key);}public
+offsetExists($key){return isset($this->$key);}#[\ReturnTypeWillChange]
+public
 function
 offsetUnset($key){unset($this->$key);}}}namespace Nette\Caching{use Nette;
 class
@@ -1216,13 +1237,17 @@ wrap($function){$cache=$this;return
 function()use($cache,$function){$key=array($function,func_get_args());$data=$cache->load($key);if($data===NULL){$data=$cache->save($key,call_user_func_array($function,$key[1]));}return$data;};}public
 function
 start($key){$data=$this->load($key);if($data===NULL){return new
-OutputHelper($this,$key);}echo$data;}public
+OutputHelper($this,$key);}echo$data;}#[\ReturnTypeWillChange]
+public
 function
-offsetSet($key,$data){$this->save($key,$data);}public
+offsetSet($key,$data){$this->save($key,$data);}#[\ReturnTypeWillChange]
+public
 function
-offsetGet($key){$key=is_scalar($key)?(string)$key:serialize($key);if($this->key!==$key){$this->key=$key;$this->data=$this->load($key);}return$this->data;}public
+offsetGet($key){$key=is_scalar($key)?(string)$key:serialize($key);if($this->key!==$key){$this->key=$key;$this->data=$this->load($key);}return$this->data;}#[\ReturnTypeWillChange]
+public
 function
-offsetExists($key){$this->release();return$this->offsetGet($key)!==NULL;}public
+offsetExists($key){$this->release();return$this->offsetGet($key)!==NULL;}#[\ReturnTypeWillChange]
+public
 function
 offsetUnset($key){$this->save($key,NULL);}public
 function
@@ -1487,12 +1512,15 @@ is_array($this->cb)?is_string($this->cb[0]):is_string($this->cb);}public
 function
 __toString(){if($this->cb instanceof \Closure){return'{closure}';}elseif(is_string($this->cb)&&$this->cb[0]==="\0"){return'{lambda}';}else{is_callable($this->cb,TRUE,$textual);return$textual;}}}}namespace Nette\ComponentModel{use Nette;
 class
-RecursiveComponentIterator extends \RecursiveArrayIterator implements \Countable{public
+RecursiveComponentIterator extends \RecursiveArrayIterator implements \Countable{#[\ReturnTypeWillChange]
+public
 function
 hasChildren(){return$this->current()instanceof
-IContainer;}public
+IContainer;}#[\ReturnTypeWillChange]
+public
 function
-getChildren(){return$this->current()->getComponents();}public
+getChildren(){return$this->current()->getComponents();}#[\ReturnTypeWillChange]
+public
 function
 count(){return
 iterator_count($this);}}}namespace Nette\Config{use Nette;
@@ -2123,7 +2151,8 @@ class
 Row extends
 Nette\ArrayHash{public
 function
-__construct(Statement$statement){$statement->normalizeRow($this);}public
+__construct(Statement$statement){$statement->normalizeRow($this);}#[\ReturnTypeWillChange]
+public
 function
 offsetGet($key){if(is_int($key)){$arr=array_values((array)$this);return$arr[$key];}return$this->$key;}}}namespace Nette\Database{use Nette;
 class
@@ -2200,15 +2229,20 @@ related($key,$throughColumn=NULL){list($table,$column)=$this->table->connection-
 function
 update($data=NULL){if($data===NULL){$data=$this->modified;}return$this->table->connection->table($this->table->name)->where($this->table->primary,$this[$this->table->primary])->update($data);}public
 function
-delete(){return$this->table->connection->table($this->table->name)->where($this->table->primary,$this[$this->table->primary])->delete();}public
+delete(){return$this->table->connection->table($this->table->name)->where($this->table->primary,$this[$this->table->primary])->delete();}#[\ReturnTypeWillChange]
+public
 function
-getIterator(){$this->access(NULL);return new \ArrayIterator($this->data);}public
+getIterator(){$this->access(NULL);return new \ArrayIterator($this->data);}#[\ReturnTypeWillChange]
+public
 function
-offsetSet($key,$value){$this->__set($key,$value);}public
+offsetSet($key,$value){$this->__set($key,$value);}#[\ReturnTypeWillChange]
+public
 function
-offsetGet($key){return$this->__get($key);}public
+offsetGet($key){return$this->__get($key);}#[\ReturnTypeWillChange]
+public
 function
-offsetExists($key){return$this->__isset($key);}public
+offsetExists($key){return$this->__isset($key);}#[\ReturnTypeWillChange]
+public
 function
 offsetUnset($key){$this->__unset($key);}public
 function
@@ -2248,7 +2282,8 @@ page($page,$itemsPerPage){$this->rows=NULL;$this->limit=$itemsPerPage;$this->off
 function
 group($columns,$having=''){$this->__destruct();$this->group=$columns;$this->having=$having;return$this;}public
 function
-aggregation($function){$selection=clone$this;$selection->select($function);$selection->limit=null;$selection->order=array();foreach($selection->fetch()as$val){return$val;}}public
+aggregation($function){$selection=clone$this;$selection->select($function);$selection->limit=null;$selection->order=array();foreach($selection->fetch()as$val){return$val;}}#[\ReturnTypeWillChange]
+public
 function
 count($column=''){if(!$column){$this->execute();return
 count($this->data);}return$this->aggregation("COUNT($column)");}public
@@ -2301,25 +2336,34 @@ function
 getReferencingTable($table,$column){$referencing=new
 GroupedSelection($table,$this,$column);$referencing->where("$table.$column",array_keys((array)$this->rows));return$referencing;}private
 function
-getPrimary($table){return$this->connection->databaseReflection->getPrimary($table);}public
+getPrimary($table){return$this->connection->databaseReflection->getPrimary($table);}#[\ReturnTypeWillChange]
+public
 function
-rewind(){$this->execute();$this->keys=array_keys($this->data);reset($this->keys);}public
+rewind(){$this->execute();$this->keys=array_keys($this->data);reset($this->keys);}#[\ReturnTypeWillChange]
+public
 function
-current(){return$this->data[current($this->keys)];}public
+current(){return$this->data[current($this->keys)];}#[\ReturnTypeWillChange]
+public
 function
 key(){return
-current($this->keys);}public
+current($this->keys);}#[\ReturnTypeWillChange]
+public
 function
-next(){next($this->keys);}public
+next(){next($this->keys);}#[\ReturnTypeWillChange]
+public
 function
 valid(){return
-current($this->keys)!==FALSE;}public
+current($this->keys)!==FALSE;}#[\ReturnTypeWillChange]
+public
 function
-offsetSet($key,$value){$this->execute();$this->data[$key]=$value;}public
+offsetSet($key,$value){$this->execute();$this->data[$key]=$value;}#[\ReturnTypeWillChange]
+public
 function
-offsetGet($key){$this->execute();return$this->data[$key];}public
+offsetGet($key){$this->execute();return$this->data[$key];}#[\ReturnTypeWillChange]
+public
 function
-offsetExists($key){$this->execute();return isset($this->data[$key]);}public
+offsetExists($key){$this->execute();return isset($this->data[$key]);}#[\ReturnTypeWillChange]
+public
 function
 offsetUnset($key){$this->execute();unset($this->data[$key]);}public
 function
@@ -2341,7 +2385,8 @@ order($columns){if(!$this->order){$this->order[]="$this->delimitedName.$this->de
 parent::order($columns);}public
 function
 aggregation($function){$aggregation=&$this->refTable->aggregation[$function.implode('',$this->where).implode('',$this->conditions)];if($aggregation===NULL){$aggregation=array();$selection=new
-Selection($this->name,$this->connection);$selection->where=$this->where;$selection->parameters=$this->parameters;$selection->conditions=$this->conditions;$selection->select($function);$selection->select("{$this->name}.{$this->column}");$selection->group("{$this->name}.{$this->column}");foreach($selection as$row){$aggregation[$row[$this->column]]=$row;}}if(isset($aggregation[$this->active])){foreach($aggregation[$this->active]as$val){return$val;}}}public
+Selection($this->name,$this->connection);$selection->where=$this->where;$selection->parameters=$this->parameters;$selection->conditions=$this->conditions;$selection->select($function);$selection->select("{$this->name}.{$this->column}");$selection->group("{$this->name}.{$this->column}");foreach($selection as$row){$aggregation[$row[$this->column]]=$row;}}if(isset($aggregation[$this->active])){foreach($aggregation[$this->active]as$val){return$val;}}}#[\ReturnTypeWillChange]
+public
 function
 count($column=''){$return=parent::count($column);return isset($return)?$return:0;}public
 function
@@ -3579,7 +3624,8 @@ function
 validate($onlyCheck=FALSE){foreach($this->rules as$rule){if($rule->control->isDisabled()){continue;}$success=($rule->isNegative xor$this->getCallback($rule)->invoke($rule->control,$rule->arg));if($rule->type===Rule::CONDITION&&$success){if(!$rule->subRules->validate($onlyCheck)){return
 FALSE;}}elseif($rule->type===Rule::VALIDATOR&&!$success){if(!$onlyCheck){$rule->control->addError(static::formatMessage($rule,TRUE));}return
 FALSE;}}return
-TRUE;}final public
+TRUE;}#[\ReturnTypeWillChange]
+final public
 function
 getIterator(){return new \ArrayIterator($this->rules);}final public
 function
@@ -3843,7 +3889,8 @@ function
 getSection($section,$class='Nette\Http\SessionSection'){return new$class($this,$section);}function
 getNamespace($section){trigger_error(__METHOD__.'() is deprecated; use getSection() instead.',E_USER_WARNING);return$this->getSection($section);}public
 function
-hasSection($section){if($this->exists()&&!self::$started){$this->start();}return!empty($_SESSION['__NF']['DATA'][$section]);}public
+hasSection($section){if($this->exists()&&!self::$started){$this->start();}return!empty($_SESSION['__NF']['DATA'][$section]);}#[\ReturnTypeWillChange]
+public
 function
 getIterator(){if($this->exists()&&!self::$started){$this->start();}if(isset($_SESSION['__NF']['DATA'])){return new \ArrayIterator(array_keys($_SESSION['__NF']['DATA']));}else{return new \ArrayIterator;}}public
 function
@@ -3878,7 +3925,8 @@ function
 __construct(Session$session,$name){if(!is_string($name)){throw new
 Nette\InvalidArgumentException("Session namespace must be a string, ".gettype($name)." given.");}$this->session=$session;$this->name=$name;}private
 function
-start(){if($this->meta===FALSE){$this->session->start();$this->data=&$_SESSION['__NF']['DATA'][$this->name];$this->meta=&$_SESSION['__NF']['META'][$this->name];}}public
+start(){if($this->meta===FALSE){$this->session->start();$this->data=&$_SESSION['__NF']['DATA'][$this->name];$this->meta=&$_SESSION['__NF']['META'][$this->name];}}#[\ReturnTypeWillChange]
+public
 function
 getIterator(){$this->start();if(isset($this->data)){return new \ArrayIterator($this->data);}else{return new \ArrayIterator;}}public
 function
@@ -3887,13 +3935,17 @@ function&__get($name){$this->start();if($this->warnOnUndefined&&!array_key_exist
 function
 __isset($name){if($this->session->exists()){$this->start();}return isset($this->data[$name]);}public
 function
-__unset($name){$this->start();unset($this->data[$name],$this->meta[$name]);}public
+__unset($name){$this->start();unset($this->data[$name],$this->meta[$name]);}#[\ReturnTypeWillChange]
+public
 function
-offsetSet($name,$value){$this->__set($name,$value);}public
+offsetSet($name,$value){$this->__set($name,$value);}#[\ReturnTypeWillChange]
+public
 function
-offsetGet($name){return$this->__get($name);}public
+offsetGet($name){return$this->__get($name);}#[\ReturnTypeWillChange]
+public
 function
-offsetExists($name){return$this->__isset($name);}public
+offsetExists($name){return$this->__isset($name);}#[\ReturnTypeWillChange]
+public
 function
 offsetUnset($name){$this->__unset($name);}public
 function
@@ -4127,12 +4179,15 @@ isOdd(){return$this->counter % 2===1;}public
 function
 isEven(){return$this->counter % 2===0;}public
 function
-getCounter(){return$this->counter;}public
+getCounter(){return$this->counter;}#[\ReturnTypeWillChange]
+public
 function
 count(){$inner=$this->getInnerIterator();if($inner instanceof \Countable){return$inner->count();}else{throw new
-Nette\NotSupportedException('Iterator is not countable.');}}public
+Nette\NotSupportedException('Iterator is not countable.');}}#[\ReturnTypeWillChange]
+public
 function
-next(){parent::next();if(parent::valid()){$this->counter++;}}public
+next(){parent::next();if(parent::valid()){$this->counter++;}}#[\ReturnTypeWillChange]
+public
 function
 rewind(){parent::rewind();$this->counter=parent::valid()?1:0;}public
 function
@@ -4155,42 +4210,52 @@ __unset($name){Nette\ObjectMixin::remove($this,$name);}}}namespace Nette\Iterato
 class
 Filter extends \FilterIterator{private$callback;public
 function
-__construct(\Iterator$iterator,$callback){parent::__construct($iterator);$this->callback=$callback;}public
+__construct(\Iterator$iterator,$callback){parent::__construct($iterator);$this->callback=$callback;}#[\ReturnTypeWillChange]
+public
 function
 accept(){return
 call_user_func($this->callback,$this);}}}namespace Nette\Iterators{use Nette;
 class
 InstanceFilter extends \FilterIterator implements \Countable{private$type;public
 function
-__construct(\Iterator$iterator,$type){$this->type=$type;parent::__construct($iterator);}public
+__construct(\Iterator$iterator,$type){$this->type=$type;parent::__construct($iterator);}#[\ReturnTypeWillChange]
+public
 function
-accept(){return$this->current()instanceof$this->type;}public
+accept(){return$this->current()instanceof$this->type;}#[\ReturnTypeWillChange]
+public
 function
 count(){return
 iterator_count($this);}}}namespace Nette\Iterators{use Nette;
 class
 Mapper extends \IteratorIterator{private$callback;public
 function
-__construct(\Traversable$iterator,$callback){parent::__construct($iterator);$this->callback=$callback;}public
+__construct(\Traversable$iterator,$callback){parent::__construct($iterator);$this->callback=$callback;}#[\ReturnTypeWillChange]
+public
 function
 current(){return
 call_user_func($this->callback,parent::current(),parent::key());}}}namespace Nette\Iterators{use Nette;
 class
 RecursiveFilter extends \FilterIterator implements \RecursiveIterator{private$callback;private$childrenCallback;public
 function
-__construct(\RecursiveIterator$iterator,$callback,$childrenCallback=NULL){parent::__construct($iterator);$this->callback=$callback;$this->childrenCallback=$childrenCallback;}public
+__construct(\RecursiveIterator$iterator,$callback,$childrenCallback=NULL){parent::__construct($iterator);$this->callback=$callback;$this->childrenCallback=$childrenCallback;}#[\ReturnTypeWillChange]
+public
 function
-accept(){return$this->callback===NULL||call_user_func($this->callback,$this);}public
+accept(){return$this->callback===NULL||call_user_func($this->callback,$this);}#[\ReturnTypeWillChange]
+public
 function
-hasChildren(){return$this->getInnerIterator()->hasChildren()&&($this->childrenCallback===NULL||call_user_func($this->childrenCallback,$this));}public
+hasChildren(){return$this->getInnerIterator()->hasChildren()&&($this->childrenCallback===NULL||call_user_func($this->childrenCallback,$this));}#[\ReturnTypeWillChange]
+public
 function
 getChildren(){return new static($this->getInnerIterator()->getChildren(),$this->callback,$this->childrenCallback);}}}namespace Nette\Iterators{use Nette;
 class
-Recursor extends \IteratorIterator implements \RecursiveIterator,\Countable{public
+Recursor extends \IteratorIterator implements \RecursiveIterator,\Countable{#[\ReturnTypeWillChange]
+public
 function
-hasChildren(){$obj=$this->current();return($obj instanceof \IteratorAggregate&&$obj->getIterator()instanceof \RecursiveIterator)||$obj instanceof \RecursiveIterator;}public
+hasChildren(){$obj=$this->current();return($obj instanceof \IteratorAggregate&&$obj->getIterator()instanceof \RecursiveIterator)||$obj instanceof \RecursiveIterator;}#[\ReturnTypeWillChange]
+public
 function
-getChildren(){$obj=$this->current();return$obj instanceof \IteratorAggregate?$obj->getIterator():$obj;}public
+getChildren(){$obj=$this->current();return$obj instanceof \IteratorAggregate?$obj->getIterator():$obj;}#[\ReturnTypeWillChange]
+public
 function
 count(){return
 iterator_count($this);}}}namespace Nette\Latte{use Nette;
@@ -5421,7 +5486,8 @@ function
 childFirst(){$this->order=RecursiveIteratorIterator::CHILD_FIRST;return$this;}private static
 function
 buildPattern($masks){$pattern=array();foreach($masks as$mask){$mask=rtrim(strtr($mask,'\\','/'),'/');$prefix='';if($mask===''){continue;}elseif($mask==='*'){return
-NULL;}elseif($mask[0]==='/'){$mask=ltrim($mask,'/');$prefix='(?<=^/)';}$pattern[]=$prefix.strtr(preg_quote($mask,'#'),array('\*\*'=>'.*','\*'=>'[^/]*','\?'=>'[^/]','\[\!'=>'[^','\['=>'[','\]'=>']','\-'=>'-'));}return$pattern?'#/('.implode('|',$pattern).')$#i':NULL;}public
+NULL;}elseif($mask[0]==='/'){$mask=ltrim($mask,'/');$prefix='(?<=^/)';}$pattern[]=$prefix.strtr(preg_quote($mask,'#'),array('\*\*'=>'.*','\*'=>'[^/]*','\?'=>'[^/]','\[\!'=>'[^','\['=>'[','\]'=>']','\-'=>'-'));}return$pattern?'#/('.implode('|',$pattern).')$#i':NULL;}#[\ReturnTypeWillChange]
+public
 function
 getIterator(){if(!$this->paths){throw new
 Nette\InvalidStateException('Call in() or from() to specify directory to search.');}elseif(count($this->paths)===1){return$this->buildIterator($this->paths[0]);}else{$iterator=new \AppendIterator();foreach($this->paths as$path){$iterator->append($this->buildIterator($path));}return$iterator;}}private
@@ -5452,7 +5518,8 @@ Finder::compare($file->getMTime(),$operator,$date);});}public static
 function
 compare($l,$operator,$r){switch($operator){case'>':return$l>$r;case'>=':return$l>=$r;case'<':return$l<$r;case'<=':return$l<=$r;case'=':case'==':return$l==$r;case'!':case'!=':case'<>':return$l!=$r;}throw new
 Nette\InvalidArgumentException("Unknown operator $operator.");}}if(PHP_VERSION_ID<50301){class
-RecursiveDirectoryIteratorFixed extends \RecursiveDirectoryIterator{function
+RecursiveDirectoryIteratorFixed extends \RecursiveDirectoryIterator{#[\ReturnTypeWillChange]
+function
 hasChildren(){return
 parent::hasChildren(TRUE);}}}}namespace Nette\Utils{use Nette;
 class
@@ -5495,24 +5562,31 @@ create($name,$attrs=NULL){$this->insert(NULL,$child=static::el($name,$attrs));re
 function
 insert($index,$child,$replace=FALSE){if($child instanceof
 Html||is_scalar($child)){if($index===NULL){$this->children[]=$child;}else{array_splice($this->children,(int)$index,$replace?1:0,array($child));}}else{throw new
-Nette\InvalidArgumentException("Child node must be scalar or Html object, ".(is_object($child)?get_class($child):gettype($child))." given.");}return$this;}final public
+Nette\InvalidArgumentException("Child node must be scalar or Html object, ".(is_object($child)?get_class($child):gettype($child))." given.");}return$this;}#[\ReturnTypeWillChange]
+final public
 function
-offsetSet($index,$child){$this->insert($index,$child,TRUE);}final public
+offsetSet($index,$child){$this->insert($index,$child,TRUE);}#[\ReturnTypeWillChange]
+final public
 function
-offsetGet($index){return$this->children[$index];}final public
+offsetGet($index){return$this->children[$index];}#[\ReturnTypeWillChange]
+final public
 function
-offsetExists($index){return isset($this->children[$index]);}public
+offsetExists($index){return isset($this->children[$index]);}#[\ReturnTypeWillChange]
+public
 function
-offsetUnset($index){if(isset($this->children[$index])){array_splice($this->children,(int)$index,1);}}final public
+offsetUnset($index){if(isset($this->children[$index])){array_splice($this->children,(int)$index,1);}}#[\ReturnTypeWillChange]
+final public
 function
 count(){return
 count($this->children);}public
 function
-removeChildren(){$this->children=array();}final public
+removeChildren(){$this->children=array();}#[\ReturnTypeWillChange]
+final public
 function
 getIterator($deep=FALSE){if($deep){$deep=$deep>0?\RecursiveIteratorIterator::SELF_FIRST:\RecursiveIteratorIterator::CHILD_FIRST;return new \RecursiveIteratorIterator(new
 Nette\Iterators\Recursor(new \ArrayIterator($this->children)),$deep);}else{return new
-Nette\Iterators\Recursor(new \ArrayIterator($this->children));}}final public
+Nette\Iterators\Recursor(new \ArrayIterator($this->children));}}#[\ReturnTypeWillChange]
+final public
 function
 getChildren(){return$this->children;}final public
 function

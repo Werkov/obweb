@@ -363,6 +363,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	 * @param  Html node
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetSet($index, $child)
 	{
 		$this->insert($index, $child, TRUE);
@@ -375,6 +376,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	 * @param  int index
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetGet($index)
 	{
 		return $this->children[$index];
@@ -387,6 +389,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	 * @param  int index
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetExists($index)
 	{
 		return isset($this->children[$index]);
@@ -399,6 +402,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	 * @param  int index
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($index)
 	{
 		if (isset($this->children[$index])) {
@@ -412,6 +416,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	 * Required by the \Countable interface.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	final public function count()
 	{
 		return count($this->children);
@@ -436,6 +441,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	 * @param  string  class types filter
 	 * @return \RecursiveIterator
 	 */
+	#[\ReturnTypeWillChange]
 	final public function getIterator($deep = FALSE)
 	{
 		if ($deep) {
@@ -453,6 +459,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	 * Returns all of children.
 	 * return array
 	 */
+	#[\ReturnTypeWillChange]
 	final public function getChildren()
 	{
 		return $this->children;

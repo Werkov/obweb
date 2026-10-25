@@ -72,6 +72,7 @@ final class SessionSection extends Nette\LegacyObject implements \IteratorAggreg
 	 * Returns an iterator over all section variables.
 	 * @return \ArrayIterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		$this->start();
@@ -152,6 +153,7 @@ final class SessionSection extends Nette\LegacyObject implements \IteratorAggreg
 	 * @param  mixed   value
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($name, $value)
 	{
 		$this->__set($name, $value);
@@ -164,6 +166,7 @@ final class SessionSection extends Nette\LegacyObject implements \IteratorAggreg
 	 * @param  string    name
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($name)
 	{
 		return $this->__get($name);
@@ -176,6 +179,7 @@ final class SessionSection extends Nette\LegacyObject implements \IteratorAggreg
 	 * @param  string    name
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($name)
 	{
 		return $this->__isset($name);
@@ -188,6 +192,7 @@ final class SessionSection extends Nette\LegacyObject implements \IteratorAggreg
 	 * @param  string    name
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($name)
 	{
 		$this->__unset($name);

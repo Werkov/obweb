@@ -52,6 +52,7 @@ class DibiResultIterator implements Iterator, Countable
 	 * Rewinds the iterator to the first element.
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function rewind()
 	{
 		$this->pointer = 0;
@@ -65,6 +66,7 @@ class DibiResultIterator implements Iterator, Countable
 	 * Returns the key of the current element.
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	public function key()
 	{
 		return $this->pointer;
@@ -76,6 +78,7 @@ class DibiResultIterator implements Iterator, Countable
 	 * Returns the current element.
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	public function current()
 	{
 		return $this->row;
@@ -87,6 +90,7 @@ class DibiResultIterator implements Iterator, Countable
 	 * Moves forward to next element.
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function next()
 	{
 		$this->row = $this->result->fetch();
@@ -99,6 +103,7 @@ class DibiResultIterator implements Iterator, Countable
 	 * Checks if there is a current element after calls to rewind() or next().
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function valid()
 	{
 		return !empty($this->row);
@@ -110,6 +115,7 @@ class DibiResultIterator implements Iterator, Countable
 	 * Required by the Countable interface.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return $this->result->getRowCount();

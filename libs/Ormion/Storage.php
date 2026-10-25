@@ -390,6 +390,7 @@ class Storage extends \Nette\FreezableObject implements \ArrayAccess, \IteratorA
 
 	// <editor-fold defaultstate="collapsed" desc="ArrayAccess">
 
+	#[\ReturnTypeWillChange]
 	public function offsetExists($offset)
 	{
 		return $this->__isset($offset);
@@ -397,6 +398,7 @@ class Storage extends \Nette\FreezableObject implements \ArrayAccess, \IteratorA
 
 
 
+	#[\ReturnTypeWillChange]
 	public function offsetGet($offset)
 	{
 		return $this->__get($offset);
@@ -404,6 +406,7 @@ class Storage extends \Nette\FreezableObject implements \ArrayAccess, \IteratorA
 
 
 
+	#[\ReturnTypeWillChange]
 	public function offsetSet($offset, $value)
 	{
 		$this->__set($offset, $value);
@@ -411,6 +414,7 @@ class Storage extends \Nette\FreezableObject implements \ArrayAccess, \IteratorA
 
 
 
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($offset)
 	{
 		$this->__unset($offset);
@@ -420,6 +424,7 @@ class Storage extends \Nette\FreezableObject implements \ArrayAccess, \IteratorA
 
 	// <editor-fold defaultstate="collapsed" desc="IteratorAggregate">
 
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		return new ArrayIterator($this->getValues());

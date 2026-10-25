@@ -336,6 +336,7 @@ class Session extends Nette\LegacyObject
 	 * Iteration over all sections.
 	 * @return \ArrayIterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		if ($this->exists() && !self::$started) {

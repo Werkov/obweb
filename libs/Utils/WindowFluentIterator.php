@@ -17,23 +17,28 @@ class WindowFluentIterator implements \Iterator {
         $this->windowSize = $windowSize;
     }
 
+    #[\ReturnTypeWillChange]
     public function current() {
         return $this->windowIterator->current();
     }
 
+    #[\ReturnTypeWillChange]
     public function key() {
         return $this->windowIndex * $this->windowSize + $this->windowIterator->key();
     }
 
+    #[\ReturnTypeWillChange]
     public function next() {
         $this->windowIterator->next();
     }
 
+    #[\ReturnTypeWillChange]
     public function rewind() {
         $this->windowIndex = 0;
         $this->loadWindow();
     }
 
+    #[\ReturnTypeWillChange]
     public function valid() {
         if (!$this->windowIterator->valid()) {
             $this->windowIndex += 1;

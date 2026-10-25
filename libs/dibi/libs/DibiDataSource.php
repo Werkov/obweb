@@ -177,6 +177,7 @@ class DibiDataSource extends DibiObject implements IDataSource
 	/**
 	 * @return DibiResultIterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		return $this->getResult()->getIterator();
@@ -304,6 +305,7 @@ class DibiDataSource extends DibiObject implements IDataSource
 	 * Returns the number of rows in a given data source.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		if ($this->count === NULL) {

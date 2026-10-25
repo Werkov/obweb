@@ -339,6 +339,7 @@ class DibiSqlite3Driver extends DibiObject implements IDibiDriver, IDibiResultDr
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 * @throws NotSupportedException
 	 */
+	#[\ReturnTypeWillChange]
 	public function seek($row)
 	{
 		throw new NotSupportedException('Cannot seek an unbuffered result set.');

@@ -241,6 +241,7 @@ class JSMin {
     return $this->output;
   }
 
+  #[\ReturnTypeWillChange]
   protected function next() {
     $c = $this->get();
 

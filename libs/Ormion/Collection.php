@@ -111,6 +111,7 @@ class Collection extends BaseCollection implements \IDataSource
 	 * Count items in collection
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return $this->loaded ? parent::count() : $this->fluent->count();

@@ -396,6 +396,7 @@ class DibiMySqlDriver extends DibiObject implements IDibiDriver, IDibiResultDriv
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 * @throws DibiException
 	 */
+	#[\ReturnTypeWillChange]
 	public function seek($row)
 	{
 		if (!$this->buffered) {

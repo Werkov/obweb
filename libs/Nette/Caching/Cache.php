@@ -289,6 +289,7 @@ class Cache extends Nette\LegacyObject implements \ArrayAccess
 	 * @return void
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($key, $data)
 	{
 		$this->save($key, $data);
@@ -302,6 +303,7 @@ class Cache extends Nette\LegacyObject implements \ArrayAccess
 	 * @return mixed|NULL
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($key)
 	{
 		$key = is_scalar($key) ? (string) $key : serialize($key);
@@ -320,6 +322,7 @@ class Cache extends Nette\LegacyObject implements \ArrayAccess
 	 * @return bool
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($key)
 	{
 		$this->release();
@@ -334,6 +337,7 @@ class Cache extends Nette\LegacyObject implements \ArrayAccess
 	 * @return void
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($key)
 	{
 		$this->save($key, NULL);

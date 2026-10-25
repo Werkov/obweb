@@ -108,6 +108,7 @@ class GroupedSelection extends Selection
 
 
 
+	#[\ReturnTypeWillChange]
 	public function count($column = '')
 	{
 		$return = parent::count($column);

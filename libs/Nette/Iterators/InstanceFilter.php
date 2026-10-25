@@ -43,6 +43,7 @@ class InstanceFilter extends \FilterIterator implements \Countable
 	 * Expose the current element of the inner iterator?
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function accept()
 	{
 		return $this->current() instanceof $this->type;
@@ -54,6 +55,7 @@ class InstanceFilter extends \FilterIterator implements \Countable
 	 * Returns the count of elements.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return iterator_count($this);

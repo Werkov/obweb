@@ -94,6 +94,7 @@ abstract class AbstractModel implements IModel
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		return new ArrayIterator($this->getItems());
@@ -115,6 +116,7 @@ abstract class AbstractModel implements IModel
 
 
 
+	#[\ReturnTypeWillChange]
 	public function count($refresh = false)
 	{
 		if ($this->count === null || $refresh == true) {

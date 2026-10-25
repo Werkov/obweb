@@ -206,6 +206,7 @@ class Finder extends Nette\LegacyObject implements \IteratorAggregate
 	 * Returns iterator.
 	 * @return Nette\Iterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		if (!$this->paths) {
@@ -412,6 +413,7 @@ if (PHP_VERSION_ID < 50301) {
 	/** @internal */
 	class RecursiveDirectoryIteratorFixed extends \RecursiveDirectoryIterator
 	{
+		#[\ReturnTypeWillChange]
 		function hasChildren()
 		{
 			return parent::hasChildren(TRUE);

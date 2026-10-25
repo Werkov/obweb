@@ -314,6 +314,7 @@ class DibiMsSqlDriver extends DibiObject implements IDibiDriver, IDibiResultDriv
 	 * @param  int      the 0-based cursor pos to seek to
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 */
+	#[\ReturnTypeWillChange]
 	public function seek($row)
 	{
 		return mssql_data_seek($this->resultSet, $row);

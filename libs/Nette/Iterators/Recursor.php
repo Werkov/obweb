@@ -27,6 +27,7 @@ class Recursor extends \IteratorIterator implements \RecursiveIterator, \Countab
 	 * Has the current element has children?
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function hasChildren()
 	{
 		$obj = $this->current();
@@ -40,6 +41,7 @@ class Recursor extends \IteratorIterator implements \RecursiveIterator, \Countab
 	 * The sub-iterator for the current element.
 	 * @return \RecursiveIterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getChildren()
 	{
 		$obj = $this->current();
@@ -52,6 +54,7 @@ class Recursor extends \IteratorIterator implements \RecursiveIterator, \Countab
 	 * Returns the count of elements.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return iterator_count($this);

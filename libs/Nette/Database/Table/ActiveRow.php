@@ -144,6 +144,7 @@ class ActiveRow extends Nette\LegacyObject implements \IteratorAggregate, \Array
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		$this->access(NULL);
@@ -161,6 +162,7 @@ class ActiveRow extends Nette\LegacyObject implements \IteratorAggregate, \Array
 	 * @param  string column name
 	 * @return NULL
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($key, $value)
 	{
 		$this->__set($key, $value);
@@ -173,6 +175,7 @@ class ActiveRow extends Nette\LegacyObject implements \IteratorAggregate, \Array
 	 * @param  string column name
 	 * @return string
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($key)
 	{
 		return $this->__get($key);
@@ -185,6 +188,7 @@ class ActiveRow extends Nette\LegacyObject implements \IteratorAggregate, \Array
 	 * @param  string column name
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($key)
 	{
 		return $this->__isset($key);
@@ -197,6 +201,7 @@ class ActiveRow extends Nette\LegacyObject implements \IteratorAggregate, \Array
 	 * @param  string column name
 	 * @return NULL
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($key)
 	{
 		$this->__unset($key);

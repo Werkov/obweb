@@ -369,6 +369,7 @@ class DibiPostgreDriver extends DibiObject implements IDibiDriver, IDibiResultDr
 	 * @param  int      the 0-based cursor pos to seek to
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 */
+	#[\ReturnTypeWillChange]
 	public function seek($row)
 	{
 		return pg_result_seek($this->resultSet, $row);

@@ -39,6 +39,7 @@ class Mapper extends \IteratorIterator
 
 
 
+	#[\ReturnTypeWillChange]
 	public function current()
 	{
 		return call_user_func($this->callback, parent::current(), parent::key());

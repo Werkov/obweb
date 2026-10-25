@@ -422,6 +422,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  Nette\ComponentModel\IComponent
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetSet($name, $component)
 	{
 		$this->addComponent($component, $name);
@@ -435,6 +436,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @return Nette\ComponentModel\IComponent
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetGet($name)
 	{
 		return $this->getComponent($name, TRUE);
@@ -447,6 +449,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  string  component name
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetExists($name)
 	{
 		return $this->getComponent($name, FALSE) !== NULL;
@@ -459,6 +462,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  string  component name
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetUnset($name)
 	{
 		$component = $this->getComponent($name, FALSE);

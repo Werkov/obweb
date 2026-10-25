@@ -393,6 +393,7 @@ class DibiPdoDriver extends DibiObject implements IDibiDriver, IDibiResultDriver
 	 * @param  int      the 0-based cursor pos to seek to
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 */
+	#[\ReturnTypeWillChange]
 	public function seek($row)
 	{
 		throw new NotSupportedException('Cannot seek an unbuffered result set.');

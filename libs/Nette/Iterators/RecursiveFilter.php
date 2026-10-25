@@ -43,6 +43,7 @@ class RecursiveFilter extends \FilterIterator implements \RecursiveIterator
 
 
 
+	#[\ReturnTypeWillChange]
 	public function accept()
 	{
 		return $this->callback === NULL || call_user_func($this->callback, $this);
@@ -50,6 +51,7 @@ class RecursiveFilter extends \FilterIterator implements \RecursiveIterator
 
 
 
+	#[\ReturnTypeWillChange]
 	public function hasChildren()
 	{
 		return $this->getInnerIterator()->hasChildren()
@@ -58,6 +60,7 @@ class RecursiveFilter extends \FilterIterator implements \RecursiveIterator
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getChildren()
 	{
 		return new static($this->getInnerIterator()->getChildren(), $this->callback, $this->childrenCallback);

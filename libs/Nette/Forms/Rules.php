@@ -202,6 +202,7 @@ final class Rules extends Nette\LegacyObject implements \IteratorAggregate
 	 * Iterates over ruleset.
 	 * @return \ArrayIterator
 	 */
+	#[\ReturnTypeWillChange]
 	final public function getIterator()
 	{
 		return new \ArrayIterator($this->rules);
