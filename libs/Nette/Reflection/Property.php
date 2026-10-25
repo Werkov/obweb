@@ -110,7 +110,7 @@ class Property extends \ReflectionProperty
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

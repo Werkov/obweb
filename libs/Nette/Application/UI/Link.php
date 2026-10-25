@@ -25,7 +25,7 @@ use Nette;
  * @property-read string $destination
  * @property-read array $parameters
  */
-class Link extends Nette\Object
+class Link extends Nette\LegacyObject
 {
 	/** @var PresenterComponent */
 	private $component;

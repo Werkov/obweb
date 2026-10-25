@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class Template extends Nette\Object implements ITemplate
+class Template extends Nette\LegacyObject implements ITemplate
 {
 	/** @var bool */
 	public $warnOnUndefined = TRUE;

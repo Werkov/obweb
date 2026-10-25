@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class DefaultFormRenderer extends Nette\Object implements Nette\Forms\IFormRenderer
+class DefaultFormRenderer extends Nette\LegacyObject implements Nette\Forms\IFormRenderer
 {
 	/**
 	 *  /--- form.container

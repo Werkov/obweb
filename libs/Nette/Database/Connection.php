@@ -331,7 +331,7 @@ class Connection extends PDO
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

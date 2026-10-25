@@ -10,7 +10,7 @@ use dibi, DibiTableInfo;
  * @author Jan Marek
  * @license MIT
  */
-class Config extends \Nette\Object
+class Config extends \Nette\LegacyObject
 {
 	/** @var array */
 	private $data;

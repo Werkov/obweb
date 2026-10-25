@@ -24,7 +24,7 @@ use Nette,
  *
  * @property-read string $sql
  */
-class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Countable
+class Selection extends Nette\LegacyObject implements \Iterator, \ArrayAccess, \Countable
 {
 	/** @var Nette\Database\Connection */
 	public $connection;

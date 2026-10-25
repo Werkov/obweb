@@ -25,7 +25,7 @@ use Nette;
  * @property-read string $name
  * @property IContainer $parent
  */
-abstract class Component extends Nette\Object implements IComponent
+abstract class Component extends Nette\LegacyObject implements IComponent
 {
 	/** @var IContainer */
 	private $parent;

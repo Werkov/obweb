@@ -8,7 +8,7 @@ namespace Ormion\Validation;
  * @author Jan Marek
  * @license MIT
  */
-class Validators extends \Nette\Object
+class Validators extends \Nette\LegacyObject
 {
 	/**
 	 * Validate presence of required value

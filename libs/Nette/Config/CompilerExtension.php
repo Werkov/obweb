@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-abstract class CompilerExtension extends Nette\Object
+abstract class CompilerExtension extends Nette\LegacyObject
 {
 	/** @var Compiler */
 	protected $compiler;

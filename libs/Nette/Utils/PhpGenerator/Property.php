@@ -26,7 +26,7 @@ use Nette;
  * @method Property setVisibility(string $access)
  * @method Property addDocument(string $doc)
  */
-class Property extends Nette\Object
+class Property extends Nette\LegacyObject
 {
 	/** @var string */
 	public $name;

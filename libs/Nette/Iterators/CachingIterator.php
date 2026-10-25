@@ -194,7 +194,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

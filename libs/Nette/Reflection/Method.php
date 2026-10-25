@@ -206,7 +206,7 @@ class Method extends \ReflectionMethod
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

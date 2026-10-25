@@ -6,7 +6,7 @@ namespace Navigation;
  *
  * @author Michal Koutny
  */
-abstract class BasicNode extends \Nette\Object {
+abstract class BasicNode extends \Nette\LegacyObject {
 
    /**
     * @var BasicNode

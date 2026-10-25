@@ -24,7 +24,7 @@ use Nette;
  * @property-read array $headers
  * @property-read mixed $sent
  */
-final class Response extends Nette\Object implements IResponse
+final class Response extends Nette\LegacyObject implements IResponse
 {
 	/** @var bool  Send invisible garbage for IE 6? */
 	private static $fixIE = TRUE;

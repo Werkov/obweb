@@ -30,7 +30,7 @@ use Nette,
  * @property-read array $roles
  * @property   IAuthorizator $authorizator
  */
-class User extends Nette\Object implements IUser {
+class User extends Nette\LegacyObject implements IUser {
     /** log-out reason {@link User::getLogoutReason()} */
     const MANUAL = 1,
     INACTIVITY = 2,

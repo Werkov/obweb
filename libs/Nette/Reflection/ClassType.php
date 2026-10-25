@@ -288,7 +288,7 @@ class ClassType extends \ReflectionClass
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

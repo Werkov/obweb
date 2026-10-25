@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     Jakub Onderka
  */
-class FileJournal extends Nette\Object implements IJournal
+class FileJournal extends Nette\LegacyObject implements IJournal
 {
 	/** Filename with journal */
 	const FILE = 'btfj.dat';

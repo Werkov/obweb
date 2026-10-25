@@ -7,7 +7,7 @@ namespace Navigation;
  *
  * @author Michal
  */
-class PathNode extends \Nette\Object {
+class PathNode extends \Nette\LegacyObject {
 
 	protected $link = "";
 	protected $text;

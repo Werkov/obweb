@@ -10,7 +10,7 @@ use dibi;
  * @author Jan Marek
  * @license MIT
  */
-final class Ormion extends \Nette\Object
+final class Ormion extends \Nette\LegacyObject
 {
 	const DEFAULT_CONNECTION_NAME = NULL;
 

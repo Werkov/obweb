@@ -123,7 +123,7 @@ class GlobalFunction extends \ReflectionFunction
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

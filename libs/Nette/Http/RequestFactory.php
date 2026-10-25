@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class RequestFactory extends Nette\Object
+class RequestFactory extends Nette\LegacyObject
 {
 	/** @internal */
 	const NONCHARS = '#[^\x09\x0A\x0D\x20-\x7E\xA0-\x{10FFFF}]#u';

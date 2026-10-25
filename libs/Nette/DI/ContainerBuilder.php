@@ -25,7 +25,7 @@ use Nette,
  * @property-read array $definitions
  * @property-read array $dependencies
  */
-class ContainerBuilder extends Nette\Object
+class ContainerBuilder extends Nette\LegacyObject
 {
 	const CREATED_SERVICE = 'self',
 		THIS_CONTAINER = 'container';

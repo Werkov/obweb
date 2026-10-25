@@ -1,6 +1,6 @@
 <?php
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Nette\Environment;
 
 /**
@@ -48,7 +48,7 @@ use Nette\Environment;
  * @author      Jan Kuchař
  * @version     $Id$
  */
-abstract class BaseDownloader extends Object implements IDownloader {
+abstract class BaseDownloader extends LegacyObject implements IDownloader {
 
     /**
      * Sends a standard headers for file download

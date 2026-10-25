@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-class OdbcDriver extends Nette\Object implements Nette\Database\ISupplementalDriver
+class OdbcDriver extends Nette\LegacyObject implements Nette\Database\ISupplementalDriver
 {
 	/** @var array */
 	public $supports = array('meta' => TRUE);

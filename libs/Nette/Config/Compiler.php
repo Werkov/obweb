@@ -25,7 +25,7 @@ use Nette,
  * @property-read Nette\DI\ContainerBuilder $container
  * @property-read array $config
  */
-class Compiler extends Nette\Object
+class Compiler extends Nette\LegacyObject
 {
 	/** @var array of CompilerExtension */
 	private $extensions = array();

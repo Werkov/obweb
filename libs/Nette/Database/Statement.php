@@ -217,7 +217,7 @@ class Statement extends \PDOStatement
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

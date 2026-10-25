@@ -1,6 +1,6 @@
 <?php
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Nette\Application\BadRequestException;
 use Nette\Environment;
 
@@ -70,7 +70,7 @@ use Nette\Environment;
  * @property-read int $sourceFileSize   File size
  * @property-read int $transferID       TransferId
  */
-class FileDownload extends Object
+class FileDownload extends LegacyObject
 {
     /**
      * Array with defaults (will web called <code>$file->$key = $val;</code>)

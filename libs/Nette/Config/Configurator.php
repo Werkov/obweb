@@ -25,7 +25,7 @@ use Nette,
  * @property   string $tempDirectory
  * @property-read \SystemContainer $container
  */
-class Configurator extends Nette\Object
+class Configurator extends Nette\LegacyObject
 {
 	/** config file sections */
 	const DEVELOPMENT = 'development',

@@ -9,7 +9,7 @@ use Ormion\IRecord;
  *
  * @author Jan Marek, Michal Koutny
  */
-class Sortable extends \Nette\Object implements IBehavior {
+class Sortable extends \Nette\LegacyObject implements IBehavior {
 
     /** @var string */
     private $orderColumn;

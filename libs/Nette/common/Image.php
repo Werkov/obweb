@@ -100,7 +100,7 @@ use Nette;
  * @property-read int $height
  * @property-read resource $imageResource
  */
-class Image extends Object
+class Image extends LegacyObject
 {
 	/** {@link resize()} only shrinks images */
 	const SHRINK_ONLY = 1;

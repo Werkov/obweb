@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-class MacroNode extends Nette\Object
+class MacroNode extends Nette\LegacyObject
 {
 	/** @var IMacro */
 	public $macro;

@@ -94,7 +94,7 @@ class Parameter extends \ReflectionParameter
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

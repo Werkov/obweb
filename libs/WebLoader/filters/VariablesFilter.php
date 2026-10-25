@@ -8,7 +8,7 @@ namespace WebLoader;
  * @author Jan Marek
  * @license MIT
  */
-class VariablesFilter extends \Nette\Object {
+class VariablesFilter extends \Nette\LegacyObject {
 
 	/** @var string */
 	private $startVariable = '{{$';
