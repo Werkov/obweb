@@ -48,7 +48,7 @@ final class DefaultHelpers
 	);
 
 	/** @var string default date format */
-	public static $dateFormat = '%x';
+	public static $dateFormat = 'm/d/y';
 
 
 

@@ -107,7 +107,7 @@ abstract class SitePresenter extends \PublicModule\PublicPresenter {
         $this->template->eventPath = $this->context->parameters['organization']['eventsPath'] . '/' . $event->url;
         $this->template->clubFull = $this->context->parameters['club']['fullName'];
         $this->template->clubShort = $this->context->parameters['club']['shortName'];
-        $this->template->baseDomainUrl = 'http://www.' . $this->context->parameters['domain'];
+        $this->template->baseDomainUrl = 'https://www.' . $this->context->parameters['domain'];
     }
 
     protected function hasExtendedLayout() {

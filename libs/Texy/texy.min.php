@@ -103,7 +103,7 @@ public
 function&__get($name){return$this->attrs[$name];}final
 public
 function
-href($path,$query=NULL){if($query){$query=http_build_query($query,NULL,'&');if($query!=='')$path.='?'.$query;}$this->attrs['href']=$path;return$this;}final
+href($path,$query=NULL){if($query){$query=http_build_query($query,'','&');if($query!=='')$path.='?'.$query;}$this->attrs['href']=$path;return$this;}final
 public
 function
 setText($text){if(is_scalar($text)){$this->removeChildren();$this->children=array($text);}elseif($text!==NULL){throw

@@ -289,7 +289,7 @@ class Image extends LegacyObject
 	 */
 	protected function setImageResource($image)
 	{
-		if (!is_resource($image) || get_resource_type($image) !== 'gd') {
+		if (!$image instanceof \GdImage && (!is_resource($image) || get_resource_type($image) !== 'gd')) {
 			throw new InvalidArgumentException('Image is not valid.');
 		}
 		$this->image = $image;
@@ -359,18 +359,18 @@ class Image extends LegacyObject
 	 */
 	public static function calculateSize($srcWidth, $srcHeight, $newWidth, $newHeight, $flags = self::FIT)
 	{
-		if (substr($newWidth, -1) === '%') {
-			$newWidth = round($srcWidth / 100 * abs($newWidth));
+		if (substr((string) $newWidth, -1) === '%') {
+			$newWidth = round($srcWidth / 100 * abs((float) $newWidth));
 			$percents = TRUE;
 		} else {
-			$newWidth = (int) abs($newWidth);
+			$newWidth = (int) abs((float) $newWidth);
 		}
 
-		if (substr($newHeight, -1) === '%') {
-			$newHeight = round($srcHeight / 100 * abs($newHeight));
+		if (substr((string) $newHeight, -1) === '%') {
+			$newHeight = round($srcHeight / 100 * abs((float) $newHeight));
 			$flags |= empty($percents) ? 0 : self::STRETCH;
 		} else {
-			$newHeight = (int) abs($newHeight);
+			$newHeight = (int) abs((float) $newHeight);
 		}
 
 		if ($flags & self::STRETCH) { // non-proportional
@@ -446,17 +446,17 @@ class Image extends LegacyObject
 	 */
 	public static function calculateCutout($srcWidth, $srcHeight, $left, $top, $newWidth, $newHeight)
 	{
-		if (substr($newWidth, -1) === '%') {
-			$newWidth = round($srcWidth / 100 * $newWidth);
+		if (substr((string) $newWidth, -1) === '%') {
+			$newWidth = round($srcWidth / 100 * (float) $newWidth);
 		}
-		if (substr($newHeight, -1) === '%') {
-			$newHeight = round($srcHeight / 100 * $newHeight);
+		if (substr((string) $newHeight, -1) === '%') {
+			$newHeight = round($srcHeight / 100 * (float) $newHeight);
 		}
-		if (substr($left, -1) === '%') {
-			$left = round(($srcWidth - $newWidth) / 100 * $left);
+		if (substr((string) $left, -1) === '%') {
+			$left = round(($srcWidth - $newWidth) / 100 * (float) $left);
 		}
-		if (substr($top, -1) === '%') {
-			$top = round(($srcHeight - $newHeight) / 100 * $top);
+		if (substr((string) $top, -1) === '%') {
+			$top = round(($srcHeight - $newHeight) / 100 * (float) $top);
 		}
 		if ($left < 0) {
 			$newWidth += $left; $left = 0;
@@ -499,12 +499,12 @@ class Image extends LegacyObject
 	{
 		$opacity = max(0, min(100, (int) $opacity));
 
-		if (substr($left, -1) === '%') {
-			$left = round(($this->getWidth() - $image->getWidth()) / 100 * $left);
+		if (substr((string) $left, -1) === '%') {
+			$left = round(($this->getWidth() - $image->getWidth()) / 100 * (float) $left);
 		}
 
-		if (substr($top, -1) === '%') {
-			$top = round(($this->getHeight() - $image->getHeight()) / 100 * $top);
+		if (substr((string) $top, -1) === '%') {
+			$top = round(($this->getHeight() - $image->getHeight()) / 100 * (float) $top);
 		}
 
 		if ($opacity === 100) {
@@ -641,7 +641,7 @@ class Image extends LegacyObject
 			array_unshift($args, $this->getImageResource());
 
 			$res = call_user_func_array($function, $args);
-			return is_resource($res) && get_resource_type($res) === 'gd' ? $this->setImageResource($res) : $res;
+			return $res instanceof \GdImage || is_resource($res) && get_resource_type($res) === 'gd' ? $this->setImageResource($res) : $res;
 		}
 
 		return parent::__call($name, $args);

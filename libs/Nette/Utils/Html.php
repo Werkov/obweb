@@ -222,7 +222,7 @@ class Html extends Nette\LegacyObject implements \ArrayAccess, \Countable, \Iter
 	final public function href($path, $query = NULL)
 	{
 		if ($query) {
-			$query = http_build_query($query, NULL, '&');
+			$query = http_build_query($query, '', '&');
 			if ($query !== '') {
 				$path .= '?' . $query;
 			}

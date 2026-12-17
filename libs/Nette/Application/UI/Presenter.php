@@ -967,7 +967,7 @@ abstract class Presenter extends Control implements Application\IPresenter
 		$url = $router->constructUrl($this->lastCreatedRequest, $refUrl);
 		if ($url === NULL) {
 			unset($args[self::ACTION_KEY]);
-			$params = urldecode(http_build_query($args, NULL, ', '));
+			$params = urldecode(http_build_query($args, '', ', '));
 			throw new InvalidLinkException("No route for $presenter:$action($params)");
 		}
 

@@ -104,6 +104,7 @@ final class EventPresenter extends \RecordPresenter {
                         "Měl by být alespoň tři znaky dlouhý.", "[-a-z0-9]{3,20}")
                 ->addRule(\Nette\Forms\Form::MAX_LENGTH, null, 20);
 
+        $items = array();
         foreach (\Model\System\User::findAll(array("active" => 1))->orderBy('surname, name')->fetchAll() as $user) {
             $items[$user->id] = $user->getFullName();
         }

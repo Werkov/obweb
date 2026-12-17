@@ -441,7 +441,7 @@ class FileDownload extends LegacyObject
         //TODO: test this code:
             if ($finfo = @finfo_open(FILEINFO_MIME)) {
                 $mime = @finfo_file($finfo, $this->transferFileName);
-                @finfo_close($finfo);
+                unset($finfo);
                 if(FDTools::isValidMimeType($mime))
                     return $mime;
             }

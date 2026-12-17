@@ -20,23 +20,6 @@
 class DibiDateTime extends DateTime
 {
 
-	public function __sleep()
-	{
-		$this->fix = array($this->format('Y-m-d H:i:s'), $this->getTimezone()->getName());
-		return array('fix');
-	}
-
-
-
-	#[\ReturnTypeWillChange]
-	public function __wakeup()
-	{
-		$this->__construct($this->fix[0], new DateTimeZone($this->fix[1]));
-		unset($this->fix);
-	}
-
-
-
 	#[\ReturnTypeWillChange]
 	public function getTimestamp()
 	{

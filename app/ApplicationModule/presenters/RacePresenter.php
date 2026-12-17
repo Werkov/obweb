@@ -184,6 +184,7 @@ final class RacePresenter extends \RecordPresenter {
         $form->addTextArea("note", "Poznámka");
 
 
+        $items = array();
         foreach (\Model\System\User::findAll(array("active" => 1))->orderBy('surname, name')->fetchAll() as $user) {
             $items[$user->id] = $user->getFullName();
         }

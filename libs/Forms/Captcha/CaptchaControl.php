@@ -493,7 +493,7 @@ class CaptchaControl extends Nette\Forms\Controls\TextBase {
       $x = ($width - $box['width']) / 2;
       $y = ($height + $box['height']) / 2;
 
-      $first->fttext($size, 0, $x, $y, $textColor, $font, $word);
+      $first->fttext($size, 0, (int) $x, (int) $y, $textColor, $font, $word);
 
       $frequency = $this->getRandom(0.05, 0.1);
       $amplitude = $this->getRandom(2, 4);
@@ -509,7 +509,7 @@ class CaptchaControl extends Nette\Forms\Controls\TextBase {
 	 }
       }
 
-      $first->destroy();
+      unset($first);
 
       if (defined('IMG_FILTER_SMOOTH')) {
 	 $second->filter(IMG_FILTER_SMOOTH, $this->getFilterSmooth());

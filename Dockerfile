@@ -1,7 +1,11 @@
 FROM php:8.5-apache
 
-RUN a2enmod rewrite \
-    && docker-php-ext-install mysqli
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-freetype \
+    && docker-php-ext-install mysqli gd \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
 COPY . .

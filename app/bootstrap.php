@@ -46,12 +46,18 @@ $container->parameters['baseUrl'] = rtrim($container->httpRequest->getUrl()->get
 
 // Step 4: Setup application router
 $domain = $container->parameters['domain'];
-$domain = $domain . "[!:8080]";
+// non-standard port (e.g. local php -S) must be part of the host mask
+$port = $container->httpRequest->getUrl()->getPort();
+if ($port && $port != 80 && $port != 443) {
+    $domain .= "[!:$port]";
+}
 $router = $container->router;
 
+Route::$defaultFlags = Route::SECURED;
+
 // organized races at subdomains
-$router[] = new Route("//[<subdomain (?!www)[^/]+>.]$domain/index.php", 'Organization:Homepage:default', Route::ONE_WAY);
-$router[] = new Route("//[<subdomain (?!www)[^/]+>.]$domain/[<race>-]<presenter>[/<action>[/<id>]]", array(
+$router[] = new Route("//<subdomain (?!www)[^/]+>.$domain/index.php", 'Organization:Homepage:default', Route::ONE_WAY);
+$router[] = new Route("//<subdomain (?!www)[^/]+>.$domain/[<race>-]<presenter>[/<action>[/<id>]]", array(
             'presenter' => array(
                 Route::VALUE => 'Organization:Homepage',
                 Route::FILTER_TABLE => array(

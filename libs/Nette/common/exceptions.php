@@ -142,6 +142,7 @@ class StaticClassException extends \LogicException
 
 class FatalErrorException extends \ErrorException
 {
+	public $context;
 
 	public function __construct($message, $code, $severity, $file, $line, $context)
 	{
