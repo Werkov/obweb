@@ -22,7 +22,7 @@ use Nette;
  * @author     Jan Skrasek
  * @property-write Nette\Database\Connection $connection
  */
-class ConventionalReflection extends Nette\Object implements Nette\Database\IReflection
+class ConventionalReflection extends Nette\LegacyObject implements Nette\Database\IReflection
 {
 	/** @var string */
 	protected $primary;

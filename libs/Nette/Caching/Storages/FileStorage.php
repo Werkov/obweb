@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class FileStorage extends Nette\Object implements Nette\Caching\IStorage
+class FileStorage extends Nette\LegacyObject implements Nette\Caching\IStorage
 {
 	/**
 	 * Atomic thread safe logic:
@@ -69,7 +69,7 @@ class FileStorage extends Nette\Object implements Nette\Caching\IStorage
 
 
 
-	public function __construct($dir, IJournal $journal = NULL)
+	public function __construct($dir, ?IJournal $journal = NULL)
 	{
 		$this->dir = realpath($dir);
 		if ($this->dir === FALSE) {

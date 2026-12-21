@@ -42,7 +42,7 @@ class TextUrl extends TextInput {
      * Adds addCheckboxList() method to Nette\Forms\Container
      */
     public static function register() {
-        \Nette\Forms\Container::extensionMethod('addTextUrl', function (\Nette\Forms\Container $_this, $name, $label, array $items = NULL) {
+        \Nette\Forms\Container::extensionMethod('addTextUrl', function (\Nette\Forms\Container $_this, $name, $label, ?array $items = NULL) {
                     return $_this[$name] = new TextUrl($label, $items);
                 });
     }

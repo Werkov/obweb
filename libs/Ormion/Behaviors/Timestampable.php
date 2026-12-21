@@ -2,7 +2,7 @@
 
 namespace Ormion\Behavior;
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Ormion\IRecord;
 
 /**
@@ -11,7 +11,7 @@ use Ormion\IRecord;
  * @author Jan Marek
  * @license MIT
  */
-class Timestampable extends Object implements IBehavior
+class Timestampable extends LegacyObject implements IBehavior
 {
 	/** @var string|null */
 	private $created;

@@ -17,6 +17,7 @@
  *
  * @author     David Grudl
  */
+#[AllowDynamicProperties]
 class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 {
 
@@ -101,6 +102,7 @@ class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 
 
 
+	#[\ReturnTypeWillChange]
 	final public function count()
 	{
 		return count((array) $this);
@@ -108,13 +110,15 @@ class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 
 
 
+	#[\ReturnTypeWillChange]
 	final public function getIterator()
 	{
-		return new ArrayIterator($this);
+		return new ArrayIterator((array) $this);
 	}
 
 
 
+	#[\ReturnTypeWillChange]
 	final public function offsetSet($nm, $val)
 	{
 		$this->$nm = $val;
@@ -122,6 +126,7 @@ class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 
 
 
+	#[\ReturnTypeWillChange]
 	final public function offsetGet($nm)
 	{
 		return $this->$nm;
@@ -129,6 +134,7 @@ class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 
 
 
+	#[\ReturnTypeWillChange]
 	final public function offsetExists($nm)
 	{
 		return isset($this->$nm);
@@ -136,6 +142,7 @@ class DibiRow implements ArrayAccess, IteratorAggregate, Countable
 
 
 
+	#[\ReturnTypeWillChange]
 	final public function offsetUnset($nm)
 	{
 		unset($this->$nm);

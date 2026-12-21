@@ -2,7 +2,7 @@
 
 namespace ACL;
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Nette\Security\AuthenticationException;
 use Nette\Security\IAuthenticator;
 use Model\System\User;
@@ -11,7 +11,7 @@ use Model\System\User;
  * Users authenticator.
  *
  */
-class Authenticator extends Object implements IAuthenticator {
+class Authenticator extends LegacyObject implements IAuthenticator {
    const INVALID_CREDENTIAL_MSG = "Nesprávné přihlašovací údaje.";
 
    /**

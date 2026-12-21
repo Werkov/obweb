@@ -8,7 +8,7 @@ namespace Ormion\Association;
  * @author Jan Marek
  * @license MIT
  */
-abstract class BaseAssociation extends \Nette\Object implements IAssociation
+abstract class BaseAssociation extends \Nette\LegacyObject implements IAssociation
 {
 	/** @var string */
 	protected $name;

@@ -211,7 +211,7 @@ class NetteLoader extends AutoLoader
 		'nette\memberaccessexception' => '/common/exceptions.php',
 		'nette\notimplementedexception' => '/common/exceptions.php',
 		'nette\notsupportedexception' => '/common/exceptions.php',
-		'nette\object' => '/common/Object.php',
+		'nette\legacyobject' => '/common/Object.php',
 		'nette\objectmixin' => '/common/ObjectMixin.php',
 		'nette\outofrangeexception' => '/common/exceptions.php',
 		'nette\reflection\annotation' => '/Reflection/Annotation.php',

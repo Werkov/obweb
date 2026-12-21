@@ -21,7 +21,7 @@ use Nette;
  * @see http://firelogger.binaryage.com
  * @author     David Grudl
  */
-class FireLogger extends Nette\Object
+class FireLogger extends Nette\LegacyObject
 {
 	const DEBUG = 'debug',
 		INFO = 'info',

@@ -21,7 +21,7 @@ use Nette;
  * @author     David Grudl
  * @internal
  */
-class Tokenizer extends Nette\Object
+class Tokenizer extends Nette\LegacyObject
 {
 	/** @var array */
 	public $tokens;

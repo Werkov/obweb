@@ -43,7 +43,7 @@ class CheckboxList extends BaseControl
 	 * @param string $label
 	 * @param array $items  Options from which to choose
 	 */
-	public function __construct($label, array $items = NULL)
+	public function __construct($label, ?array $items = NULL)
 	{
 		parent::__construct($label);
 		$this->control->type = 'checkbox';
@@ -139,7 +139,7 @@ class CheckboxList extends BaseControl
 		$control->name .= '[]';
 		$id = $control->id;
 		$counter = -1;
-		$values = $this->value === NULL ? NULL : (array) $this->getValue();
+		$values = (array) $this->getValue();
 		$label = Html::el('label');
 
 		foreach ($this->items as $k => $val) {
@@ -200,7 +200,7 @@ class CheckboxList extends BaseControl
 	 */
 	public static function register()
 	{
-		Container::extensionMethod('addCheckboxList', function (Container $_this, $name, $label, array $items = NULL) {
+		Container::extensionMethod('addCheckboxList', function (Container $_this, $name, $label, ?array $items = NULL) {
 			return $_this[$name] = new CheckboxList($label, $items);
 		});
 	}

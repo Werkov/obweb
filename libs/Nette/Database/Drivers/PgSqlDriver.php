@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-class PgSqlDriver extends Nette\Object implements Nette\Database\ISupplementalDriver
+class PgSqlDriver extends Nette\LegacyObject implements Nette\Database\ISupplementalDriver
 {
 	/** @var array */
 	public $supports = array('meta' => TRUE);

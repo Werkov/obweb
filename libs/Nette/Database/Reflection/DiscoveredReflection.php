@@ -21,7 +21,7 @@ use Nette;
  * @author     Jakuv Vrana
  * @property-write Nette\Database\Connection $connection
  */
-class DiscoveredReflection extends Nette\Object implements Nette\Database\IReflection
+class DiscoveredReflection extends Nette\LegacyObject implements Nette\Database\IReflection
 {
 	/** @var Nette\Caching\Cache */
 	protected $cache;
@@ -45,7 +45,7 @@ class DiscoveredReflection extends Nette\Object implements Nette\Database\IRefle
 	 * Create autodiscovery structure.
 	 * @param  Nette\Caching\IStorage
 	 */
-	public function __construct(Nette\Caching\IStorage $storage = NULL)
+	public function __construct(?Nette\Caching\IStorage $storage = NULL)
 	{
 		$this->cacheStorage = $storage;
 	}

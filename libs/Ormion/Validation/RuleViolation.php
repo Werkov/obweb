@@ -8,7 +8,7 @@ namespace Ormion\Validation;
  * @author Jan Marek
  * @license MIT
  */
-class RuleViolation extends \Nette\Object
+class RuleViolation extends \Nette\LegacyObject
 {
 	/** @var string */
 	private $message;

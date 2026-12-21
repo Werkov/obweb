@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-final class Callback extends Object
+final class Callback extends LegacyObject
 {
 	/** @var string|array|\Closure */
 	private $cb;

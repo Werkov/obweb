@@ -14,7 +14,7 @@ use Ormion\IRecord;
  *
  * @author Michal Koutny
  */
-class Traversable extends \Nette\Object implements IBehavior {
+class Traversable extends \Nette\LegacyObject implements IBehavior {
 
    /** @var string */
    private $orderColumn; //not implemented

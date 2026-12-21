@@ -77,7 +77,7 @@ class Container extends Component implements IContainer
 		$this->validateChildComponent($component);
 
 		try {
-			if (isset($this->components[$insertBefore])) {
+			if ($insertBefore !== NULL && isset($this->components[$insertBefore])) {
 				$tmp = array();
 				foreach ($this->components as $k => $v) {
 					if ($k === $insertBefore) {

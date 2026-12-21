@@ -42,7 +42,7 @@ class Grid extends \Nette\Application\UI\Control {
    // </editor-fold>
    // <editor-fold defaultstate="collapsed" desc="constructor">
 
-   public function __construct(\Nette\ComponentModel\IContainer $parent = null, $name = null) {
+   public function __construct(?\Nette\ComponentModel\IContainer $parent = null, $name = null) {
       parent::__construct($parent, $name);
 
       $this->addComponent(new Container, "toolbar");

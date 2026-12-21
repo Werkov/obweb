@@ -125,6 +125,7 @@ class RouteList extends Nette\ArrayList implements Nette\Application\IRouter
 	 * @param  Nette\Application\IRouter
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($index, $route)
 	{
 		if (!$route instanceof Nette\Application\IRouter) {

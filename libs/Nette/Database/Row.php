@@ -35,6 +35,7 @@ class Row extends Nette\ArrayHash
 	 * @param  mixed  key or index
 	 * @return mixed
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($key)
 	{
 		if (is_int($key)) {

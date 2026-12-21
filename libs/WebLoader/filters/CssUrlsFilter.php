@@ -11,7 +11,7 @@ use Nette\Utils\Strings;
  * @author Jan Marek
  * @license MIT
  */
-class CssUrlsFilter extends \Nette\Object {
+class CssUrlsFilter extends \Nette\LegacyObject {
 
 	/**
 	 * Make relative url absolute

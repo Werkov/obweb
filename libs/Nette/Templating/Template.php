@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class Template extends Nette\Object implements ITemplate
+class Template extends Nette\LegacyObject implements ITemplate
 {
 	/** @var bool */
 	public $warnOnUndefined = TRUE;
@@ -259,7 +259,7 @@ class Template extends Nette\Object implements ITemplate
 	 * @param  Nette\Localization\ITranslator
 	 * @return Template  provides a fluent interface
 	 */
-	public function setTranslator(Nette\Localization\ITranslator $translator = NULL)
+	public function setTranslator(?Nette\Localization\ITranslator $translator = NULL)
 	{
 		$this->registerHelper('translate', $translator === NULL ? NULL : array($translator, 'translate'));
 		return $this;

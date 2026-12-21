@@ -477,7 +477,7 @@ INSERT INTO `system_tokenType` (`id`, `name`) VALUES
 (1,	'RSSnews');
 
 INSERT INTO `system_user` (`id`, `login`, `password`, `name`, `surname`, `sex`, `lastLog`, `lastIP`, `phone`, `address`, `email`, `IM`, `other`, `public`, `active`, `account_id`, `registration`) VALUES
-(1,	'admin',	'21232f297a57a5a743894a0e4a801fc3',	'[Admin]',	'[Adminovič]',	'M',	'0000-00-00 00:00:00',	NULL,	NULL,	NULL,	NULL,	NULL,	NULL,	0,	1,	NULL,	NULL);
+(1,	'admin',	'$2y$12$ivQqr.rMuoF0tGdZNTVaMuV.Keo2p1YQdBepu/eIu9e7D5zyXF4l2',	'[Admin]',	'[Adminovič]',	'M',	'0000-00-00 00:00:00',	NULL,	NULL,	NULL,	NULL,	NULL,	NULL,	0,	1,	NULL,	NULL);
 
 INSERT INTO `system_user2role` (`user_id`, `role_id`) VALUES
 (1,	2);

@@ -111,7 +111,7 @@ class DibiProfiler extends DibiObject implements IDibiProfiler, \Nette\Diagnosti
 	{
 		if ($event & self::QUERY) dibi::$numOfQueries++;
 		dibi::$elapsedTime = FALSE;
-		self::$tickets[] = array($connection, $event, trim($sql), -microtime(TRUE), NULL, NULL);
+		self::$tickets[] = array($connection, $event, trim((string) $sql), -microtime(TRUE), NULL, NULL);
 		end(self::$tickets);
 		return key(self::$tickets);
 	}

@@ -381,6 +381,7 @@ class DibiFirebirdDriver extends DibiObject implements IDibiDriver, IDibiResultD
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 * @throws DibiException
 	 */
+	#[\ReturnTypeWillChange]
 	public function seek($row)
 	{
 		throw new DibiDriverException("Firebird/Interbase do not support seek in result set.");

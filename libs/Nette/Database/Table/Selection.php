@@ -24,7 +24,7 @@ use Nette,
  *
  * @property-read string $sql
  */
-class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Countable
+class Selection extends Nette\LegacyObject implements \Iterator, \ArrayAccess, \Countable
 {
 	/** @var Nette\Database\Connection */
 	public $connection;
@@ -329,6 +329,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 	 * @param  string
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count($column = '')
 	{
 		if (!$column) {
@@ -717,6 +718,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 
 
 
+	#[\ReturnTypeWillChange]
 	public function rewind()
 	{
 		$this->execute();
@@ -727,6 +729,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 
 
 	/** @return ActiveRow */
+	#[\ReturnTypeWillChange]
 	public function current()
 	{
 		return $this->data[current($this->keys)];
@@ -737,6 +740,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 	/**
 	 * @return string row ID
 	 */
+	#[\ReturnTypeWillChange]
 	public function key()
 	{
 		return current($this->keys);
@@ -744,6 +748,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 
 
 
+	#[\ReturnTypeWillChange]
 	public function next()
 	{
 		next($this->keys);
@@ -751,6 +756,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 
 
 
+	#[\ReturnTypeWillChange]
 	public function valid()
 	{
 		return current($this->keys) !== FALSE;
@@ -768,6 +774,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 	 * @param  ActiveRow
 	 * @return NULL
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($key, $value)
 	{
 		$this->execute();
@@ -781,6 +788,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 	 * @param  string row ID
 	 * @return ActiveRow or NULL if there is no such row
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($key)
 	{
 		$this->execute();
@@ -794,6 +802,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 	 * @param  string row ID
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($key)
 	{
 		$this->execute();
@@ -807,6 +816,7 @@ class Selection extends Nette\Object implements \Iterator, \ArrayAccess, \Counta
 	 * @param  string row ID
 	 * @return NULL
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($key)
 	{
 		$this->execute();

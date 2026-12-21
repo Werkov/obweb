@@ -140,6 +140,7 @@ class DibiResult extends DibiObject implements IDataSource
 	 * @return boolean  TRUE on success, FALSE if unable to seek to specified record
 	 * @throws DibiException
 	 */
+	#[\ReturnTypeWillChange]
 	final public function seek($row)
 	{
 		return ($row !== 0 || $this->fetched) ? (bool) $this->getDriver()->seek($row) : TRUE;
@@ -151,6 +152,7 @@ class DibiResult extends DibiObject implements IDataSource
 	 * Required by the Countable interface.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	final public function count()
 	{
 		return $this->getDriver()->getRowCount();
@@ -184,6 +186,7 @@ class DibiResult extends DibiObject implements IDataSource
 	 * Required by the IteratorAggregate interface.
 	 * @return DibiResultIterator
 	 */
+	#[\ReturnTypeWillChange]
 	final public function getIterator()
 	{
 		if (func_num_args()) {
@@ -675,7 +678,7 @@ class DibiResult extends DibiObject implements IDataSource
 			echo "\t<tr>\n\t\t<th>", $i, "</th>\n";
 			foreach ($row as $col) {
 				//if (is_object($col)) $col = $col->__toString();
-				echo "\t\t<td>", htmlSpecialChars($col), "</td>\n";
+				echo "\t\t<td>", htmlSpecialChars((string) $col), "</td>\n";
 			}
 			echo "\t</tr>\n";
 			$i++;

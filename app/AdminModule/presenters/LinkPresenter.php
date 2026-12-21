@@ -96,7 +96,7 @@ final class LinkPresenter extends \RecordPresenter {
    // </editor-fold>
 
    protected function setRelations(\Nette\Application\UI\Form $form) {
-      if (substr($this->currentRecord->URL, 0, 7) != "http://") {
+      if (!preg_match('~^https?://~i', $this->currentRecord->URL)) {
 	 $this->currentRecord->URL = "http://" . $this->currentRecord->URL;
       }
    }

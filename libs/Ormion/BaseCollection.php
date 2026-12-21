@@ -81,6 +81,7 @@ abstract class BaseCollection extends \Nette\FreezableObject implements \ArrayAc
 	 * Returns an iterator over all items.
 	 * @return \ArrayIterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		return new \ArrayIterator($this->toArray());
@@ -92,6 +93,7 @@ abstract class BaseCollection extends \Nette\FreezableObject implements \ArrayAc
 	 * Returns items count.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return count($this->toArray());
@@ -106,6 +108,7 @@ abstract class BaseCollection extends \Nette\FreezableObject implements \ArrayAc
 	 * @return void
 	 * @throws \OutOfRangeException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($index, $value)
 	{
 		$this->beforeAdd($value);
@@ -131,6 +134,7 @@ abstract class BaseCollection extends \Nette\FreezableObject implements \ArrayAc
 	 * @return mixed
 	 * @throws \OutOfRangeException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($index)
 	{
 		$list = $this->toArray();
@@ -149,6 +153,7 @@ abstract class BaseCollection extends \Nette\FreezableObject implements \ArrayAc
 	 * @param  int
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($index)
 	{
 		return $index >= 0 && $index < count($this->toArray());
@@ -162,6 +167,7 @@ abstract class BaseCollection extends \Nette\FreezableObject implements \ArrayAc
 	 * @return void
 	 * @throws \OutOfRangeException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($index)
 	{
 		$list = $this->toArray();

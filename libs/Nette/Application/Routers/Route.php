@@ -28,7 +28,7 @@ use Nette,
  * @property-read int $flags
  * @property-read string|FALSE $targetPresenter
  */
-class Route extends Nette\Object implements Application\IRouter
+class Route extends Nette\LegacyObject implements Application\IRouter
 {
 	const PRESENTER_KEY = 'presenter';
 	const MODULE_KEY = 'module';
@@ -295,7 +295,7 @@ class Route extends Nette\Object implements Application\IRouter
 			}
 
 			if (isset($meta['fixity'])) {
-				if (is_scalar($params[$name]) ? strcasecmp($params[$name], $meta[self::VALUE]) === 0
+				if (is_scalar($params[$name]) ? strcasecmp((string) $params[$name], (string) $meta[self::VALUE]) === 0
 					: $params[$name] === $meta[self::VALUE]
 				) { // remove default values; NULL values are retain
 					unset($params[$name]);
@@ -315,7 +315,7 @@ class Route extends Nette\Object implements Application\IRouter
 				return NULL;
 
 			} elseif (isset($meta[self::FILTER_OUT])) {
-				$params[$name] = call_user_func($meta[self::FILTER_OUT], $params[$name]);
+				$params[$name] = call_user_func($meta[self::FILTER_OUT], (string) $params[$name]);
 			}
 
 			if (isset($meta[self::PATTERN]) && !preg_match($meta[self::PATTERN], rawurldecode($params[$name]))) {
@@ -550,7 +550,7 @@ class Route extends Nette\Object implements Application\IRouter
 					$meta['defOut'] = $meta['filterTable2'][$meta[self::VALUE]];
 
 				} elseif (isset($meta[self::FILTER_OUT])) {
-					$meta['defOut'] = call_user_func($meta[self::FILTER_OUT], $meta[self::VALUE]);
+					$meta['defOut'] = call_user_func($meta[self::FILTER_OUT], (string) $meta[self::VALUE]);
 
 				} else {
 					$meta['defOut'] = $meta[self::VALUE];
@@ -702,7 +702,7 @@ class Route extends Nette\Object implements Application\IRouter
 	{
 		$s = preg_replace('#(.)(?=[A-Z])#', '$1-', $s);
 		$s = strtolower($s);
-		$s = rawurlencode($s);
+		$s = rawurlencode((string) $s);
 		return $s;
 	}
 
@@ -735,7 +735,7 @@ class Route extends Nette\Object implements Application\IRouter
 		$s = strtr($s, ':', '.');
 		$s = preg_replace('#([^.])(?=[A-Z])#', '$1-', $s);
 		$s = strtolower($s);
-		$s = rawurlencode($s);
+		$s = rawurlencode((string) $s);
 		return $s;
 	}
 

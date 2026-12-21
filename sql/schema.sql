@@ -1,6 +1,7 @@
 -- Adminer 3.6.1 MySQL dump
 
 SET NAMES utf8;
+SET foreign_key_checks=0;
 
 DROP TABLE IF EXISTS `app_account`;
 CREATE TABLE `app_account` (
@@ -650,7 +651,7 @@ DROP TABLE IF EXISTS `system_user`;
 CREATE TABLE `system_user` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `login` varchar(20) COLLATE utf8_czech_ci NOT NULL DEFAULT '',
-  `password` varchar(32) CHARACTER SET utf8 NOT NULL DEFAULT '' COMMENT 'MD5 hash - figure out transition to more secure version',
+  `password` varchar(64) CHARACTER SET utf8 NOT NULL DEFAULT '' COMMENT '',
   `name` varchar(50) COLLATE utf8_czech_ci NOT NULL DEFAULT '',
   `surname` varchar(50) COLLATE utf8_czech_ci NOT NULL DEFAULT '',
   `sex` enum('M','F') COLLATE utf8_czech_ci NOT NULL DEFAULT 'M',

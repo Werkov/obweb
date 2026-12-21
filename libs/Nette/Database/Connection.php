@@ -48,7 +48,7 @@ class Connection extends PDO
 
 
 
-	public function __construct($dsn, $username = NULL, $password  = NULL, array $options = NULL)
+	public function __construct($dsn, $username = NULL, $password  = NULL, ?array $options = NULL)
 	{
 		parent::__construct($this->dsn = $dsn, $username, $password, $options);
 		$this->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -115,7 +115,7 @@ class Connection extends PDO
 	 * @param Nette\Caching\IStorage $storage
 	 * @return Connection   provides a fluent interface
 	 */
-	public function setCacheStorage(Nette\Caching\IStorage $storage = NULL)
+	public function setCacheStorage(?Nette\Caching\IStorage $storage = NULL)
 	{
 		$this->cache = $storage ? new Nette\Caching\Cache($storage, 'Nette.Database.' . md5($this->dsn)) : NULL;
 		return $this;
@@ -136,7 +136,7 @@ class Connection extends PDO
 	 * @param  mixed   [parameters, ...]
 	 * @return Statement
 	 */
-	public function query($statement)
+	public function query($statement, $fetchMode = NULL, ...$fetchModeArgs): \PDOStatement
 	{
 		$args = func_get_args();
 		return $this->queryArgs(array_shift($args), $args);
@@ -150,7 +150,7 @@ class Connection extends PDO
 	 * @param  mixed   [parameters, ...]
 	 * @return int     number of affected rows
 	 */
-	public function exec($statement)
+	public function exec($statement): int
 	{
 		$args = func_get_args();
 		return $this->queryArgs(array_shift($args), $args)->rowCount();
@@ -331,7 +331,7 @@ class Connection extends PDO
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

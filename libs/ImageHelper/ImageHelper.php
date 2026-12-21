@@ -1,9 +1,9 @@
 <?php
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Nette\Image;
 
-abstract class LayoutHelpers extends Object {
+abstract class LayoutHelpers extends LegacyObject {
     /*     * ************************* vytvareni miniatur ************************** */
 
     /** @var string relativni URI k adresari s miniaturami (zacina se v document_rootu) */

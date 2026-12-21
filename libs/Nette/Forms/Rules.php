@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-final class Rules extends Nette\Object implements \IteratorAggregate
+final class Rules extends Nette\LegacyObject implements \IteratorAggregate
 {
 	/** @internal */
 	const VALIDATE_PREFIX = 'validate';
@@ -202,6 +202,7 @@ final class Rules extends Nette\Object implements \IteratorAggregate
 	 * Iterates over ruleset.
 	 * @return \ArrayIterator
 	 */
+	#[\ReturnTypeWillChange]
 	final public function getIterator()
 	{
 		return new \ArrayIterator($this->rules);
@@ -264,10 +265,10 @@ final class Rules extends Nette\Object implements \IteratorAggregate
 			$message = $translator->translate($message, is_int($rule->arg) ? $rule->arg : NULL);
 		}
 		$message = vsprintf(preg_replace('#%(name|label|value)#', '%$0', $message), (array) $rule->arg);
-		$message = str_replace('%name', $rule->control->getName(), $message);
-		$message = str_replace('%label', $rule->control->translate($rule->control->caption), $message);
+		$message = str_replace('%name', (string) $rule->control->getName(), $message);
+		$message = str_replace('%label', (string) $rule->control->translate($rule->control->caption), $message);
 		if ($withValue && strpos($message, '%value') !== FALSE) {
-			$message = str_replace('%value', $rule->control->getValue(), $message);
+			$message = str_replace('%value', (string) $rule->control->getValue(), $message);
 		}
 		return $message;
 	}

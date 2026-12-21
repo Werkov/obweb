@@ -29,7 +29,7 @@ use Nette;
  * @method Method setReturnReference(bool $on)
  * @method Method addDocument(string $doc)
  */
-class Method extends Nette\Object
+class Method extends Nette\LegacyObject
 {
 	/** @var string */
 	public $name;
@@ -84,7 +84,7 @@ class Method extends Nette\Object
 
 
 	/** @return Method */
-	public function setBody($statement, array $args = NULL)
+	public function setBody($statement, ?array $args = NULL)
 	{
 		$this->body = func_num_args() > 1 ? Helpers::formatArgs($statement, $args) : $statement;
 		return $this;
@@ -93,7 +93,7 @@ class Method extends Nette\Object
 
 
 	/** @return Method */
-	public function addBody($statement, array $args = NULL)
+	public function addBody($statement, ?array $args = NULL)
 	{
 		$this->body .= (func_num_args() > 1 ? Helpers::formatArgs($statement, $args) : $statement) . "\n";
 		return $this;

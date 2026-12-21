@@ -110,7 +110,7 @@ final class SafeStream
 		}
 
 		// create temporary file in the same directory to provide atomicity
-		$tmp = '~~' . lcg_value() . '.tmp';
+		$tmp = '~~' . mt_rand() / (mt_getrandmax() + 1) . '.tmp';
 		if (!$this->tempHandle = fopen($path . $tmp, (strpos($mode, '+') ? 'x+' : 'x').$flag, $use_path)) {
 			$this->clean();
 			return FALSE;

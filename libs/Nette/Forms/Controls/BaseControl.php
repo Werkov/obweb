@@ -242,7 +242,7 @@ abstract class BaseControl extends Nette\ComponentModel\Component implements ICo
 	 * @param  Nette\Localization\ITranslator
 	 * @return BaseControl  provides a fluent interface
 	 */
-	public function setTranslator(Nette\Localization\ITranslator $translator = NULL)
+	public function setTranslator(?Nette\Localization\ITranslator $translator = NULL)
 	{
 		$this->translator = $translator;
 		return $this;

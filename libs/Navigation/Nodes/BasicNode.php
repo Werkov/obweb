@@ -6,7 +6,7 @@ namespace Navigation;
  *
  * @author Michal Koutny
  */
-abstract class BasicNode extends \Nette\Object {
+abstract class BasicNode extends \Nette\LegacyObject {
 
    /**
     * @var BasicNode
@@ -55,6 +55,7 @@ abstract class BasicNode extends \Nette\Object {
    // <editor-fold desc="Getters and setters">
    abstract public function getPathNodes($last = false);
 
+   #[\ReturnTypeWillChange]
    public function getChildren() {
       return $this->children;
    }

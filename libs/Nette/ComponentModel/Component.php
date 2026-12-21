@@ -25,7 +25,7 @@ use Nette;
  * @property-read string $name
  * @property IContainer $parent
  */
-abstract class Component extends Nette\Object implements IComponent
+abstract class Component extends Nette\LegacyObject implements IComponent
 {
 	/** @var IContainer */
 	private $parent;
@@ -40,7 +40,7 @@ abstract class Component extends Nette\Object implements IComponent
 
 	/**
 	 */
-	public function __construct(IContainer $parent = NULL, $name = NULL)
+	public function __construct(?IContainer $parent = NULL, $name = NULL)
 	{
 		if ($parent !== NULL) {
 			$parent->addComponent($this, $name);
@@ -195,7 +195,7 @@ abstract class Component extends Nette\Object implements IComponent
 	 * @throws Nette\InvalidStateException
 	 * @internal
 	 */
-	public function setParent(IContainer $parent = NULL, $name = NULL)
+	public function setParent(?IContainer $parent = NULL, $name = NULL)
 	{
 		if ($parent === NULL && $this->parent === NULL && $name !== NULL) {
 			$this->name = $name; // just rename

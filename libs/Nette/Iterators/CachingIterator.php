@@ -133,6 +133,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 	 * Returns the count of elements.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		$inner = $this->getInnerIterator();
@@ -150,6 +151,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 	 * Forwards to the next element.
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function next()
 	{
 		parent::next();
@@ -164,6 +166,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 	 * Rewinds the Iterator.
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	public function rewind()
 	{
 		parent::rewind();
@@ -194,7 +197,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

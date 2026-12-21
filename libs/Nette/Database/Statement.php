@@ -61,6 +61,7 @@ class Statement extends \PDOStatement
 	 * @param  array
 	 * @return Statement  provides a fluent interface
 	 */
+	#[\ReturnTypeWillChange]
 	public function execute($params = array())
 	{
 		static $types = array('boolean' => PDO::PARAM_BOOL, 'integer' => PDO::PARAM_INT,
@@ -217,7 +218,7 @@ class Statement extends \PDOStatement
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 

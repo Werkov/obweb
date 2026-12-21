@@ -26,7 +26,7 @@ use Nette,
  * @property   string $encoding
  * @property   mixed $body
  */
-class MimePart extends Nette\Object
+class MimePart extends Nette\LegacyObject
 {
 	/** encoding */
 	const ENCODING_BASE64 = 'base64',
@@ -219,7 +219,7 @@ class MimePart extends Nette\Object
 	 * @param  MimePart
 	 * @return MimePart
 	 */
-	public function addPart(MimePart $part = NULL)
+	public function addPart(?MimePart $part = NULL)
 	{
 		return $this->parts[] = $part === NULL ? new self : $part;
 	}

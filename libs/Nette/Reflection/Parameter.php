@@ -48,9 +48,20 @@ class Parameter extends \ReflectionParameter
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public function getClass()
 	{
-		return ($ref = parent::getClass()) ? new ClassType($ref->getName()) : NULL;
+		$type = parent::getType();
+		if ($type instanceof \ReflectionNamedType && !$type->isBuiltin()) {
+			return new ClassType($type->getName());
+		} elseif ($type instanceof \ReflectionUnionType) {
+			foreach ($type->getTypes() as $item) {
+				if (!$item->isBuiltin()) {
+					return new ClassType($item->getName());
+				}
+			}
+		}
+		return NULL;
 	}
 
 
@@ -58,6 +69,7 @@ class Parameter extends \ReflectionParameter
 	/**
 	 * @return string
 	 */
+	#[\ReturnTypeWillChange]
 	public function getClassName()
 	{
 		return ($tmp = Nette\Utils\Strings::match($this, '#>\s+([a-z0-9_\\\\]+)#i')) ? $tmp[1] : NULL;
@@ -68,6 +80,7 @@ class Parameter extends \ReflectionParameter
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDeclaringClass()
 	{
 		return ($ref = parent::getDeclaringClass()) ? new ClassType($ref->getName()) : NULL;
@@ -78,6 +91,7 @@ class Parameter extends \ReflectionParameter
 	/**
 	 * @return Method | FunctionReflection
 	 */
+	#[\ReturnTypeWillChange]
 	public function getDeclaringFunction()
 	{
 		return is_array($this->function)
@@ -94,13 +108,14 @@ class Parameter extends \ReflectionParameter
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public static function getReflection()
 	{
 		return new ClassType(get_called_class());
@@ -108,6 +123,7 @@ class Parameter extends \ReflectionParameter
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __call($name, $args)
 	{
 		return ObjectMixin::call($this, $name, $args);
@@ -115,6 +131,7 @@ class Parameter extends \ReflectionParameter
 
 
 
+	#[\ReturnTypeWillChange]
 	public function &__get($name)
 	{
 		return ObjectMixin::get($this, $name);
@@ -122,6 +139,7 @@ class Parameter extends \ReflectionParameter
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __set($name, $value)
 	{
 		return ObjectMixin::set($this, $name, $value);
@@ -129,6 +147,7 @@ class Parameter extends \ReflectionParameter
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __isset($name)
 	{
 		return ObjectMixin::has($this, $name);
@@ -136,6 +155,7 @@ class Parameter extends \ReflectionParameter
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __unset($name)
 	{
 		ObjectMixin::remove($this, $name);

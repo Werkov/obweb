@@ -22,7 +22,7 @@ use Nette;
  *
  * @property-read Nette\Application\Request $request
  */
-class ForwardResponse extends Nette\Object implements Nette\Application\IResponse
+class ForwardResponse extends Nette\LegacyObject implements Nette\Application\IResponse
 {
 	/** @var Nette\Application\Request */
 	private $request;

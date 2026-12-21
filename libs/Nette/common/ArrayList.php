@@ -22,7 +22,7 @@ use Nette;
  *
  * @property-read \ArrayIterator $iterator
  */
-class ArrayList extends Object implements \ArrayAccess, \Countable, \IteratorAggregate
+class ArrayList extends LegacyObject implements \ArrayAccess, \Countable, \IteratorAggregate
 {
 	private $list = array();
 
@@ -32,6 +32,7 @@ class ArrayList extends Object implements \ArrayAccess, \Countable, \IteratorAgg
 	 * Returns an iterator over all items.
 	 * @return \ArrayIterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		return new \ArrayIterator($this->list);
@@ -43,6 +44,7 @@ class ArrayList extends Object implements \ArrayAccess, \Countable, \IteratorAgg
 	 * Returns items count.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return count($this->list);
@@ -57,6 +59,7 @@ class ArrayList extends Object implements \ArrayAccess, \Countable, \IteratorAgg
 	 * @return void
 	 * @throws OutOfRangeException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($index, $value)
 	{
 		if ($index === NULL) {
@@ -78,6 +81,7 @@ class ArrayList extends Object implements \ArrayAccess, \Countable, \IteratorAgg
 	 * @return mixed
 	 * @throws OutOfRangeException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($index)
 	{
 		if ($index < 0 || $index >= count($this->list)) {
@@ -93,6 +97,7 @@ class ArrayList extends Object implements \ArrayAccess, \Countable, \IteratorAgg
 	 * @param  int
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($index)
 	{
 		return $index >= 0 && $index < count($this->list);
@@ -106,6 +111,7 @@ class ArrayList extends Object implements \ArrayAccess, \Countable, \IteratorAgg
 	 * @return void
 	 * @throws OutOfRangeException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($index)
 	{
 		if ($index < 0 || $index >= count($this->list)) {

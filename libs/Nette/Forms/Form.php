@@ -317,7 +317,7 @@ class Form extends Container
 	 * @param  Nette\Localization\ITranslator
 	 * @return Form  provides a fluent interface
 	 */
-	public function setTranslator(Nette\Localization\ITranslator $translator = NULL)
+	public function setTranslator(?Nette\Localization\ITranslator $translator = NULL)
 	{
 		$this->translator = $translator;
 		return $this;
@@ -382,7 +382,7 @@ class Form extends Container
 	 * @param  ISubmitterControl
 	 * @return Form  provides a fluent interface
 	 */
-	public function setSubmittedBy(ISubmitterControl $by = NULL)
+	public function setSubmittedBy(?ISubmitterControl $by = NULL)
 	{
 		$this->submittedBy = $by === NULL ? FALSE : $by;
 		return $this;

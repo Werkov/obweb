@@ -35,6 +35,7 @@ class Extension extends \ReflectionExtension
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getClasses()
 	{
 		$res = array();
@@ -46,6 +47,7 @@ class Extension extends \ReflectionExtension
 
 
 
+	#[\ReturnTypeWillChange]
 	public function getFunctions()
 	{
 		foreach ($res = parent::getFunctions() as $key => $val) {
@@ -56,13 +58,14 @@ class Extension extends \ReflectionExtension
 
 
 
-	/********************* Nette\Object behaviour ****************d*g**/
+	/********************* Nette\LegacyObject behaviour ****************d*g**/
 
 
 
 	/**
 	 * @return ClassType
 	 */
+	#[\ReturnTypeWillChange]
 	public static function getReflection()
 	{
 		return new ClassType(get_called_class());
@@ -70,6 +73,7 @@ class Extension extends \ReflectionExtension
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __call($name, $args)
 	{
 		return ObjectMixin::call($this, $name, $args);
@@ -77,6 +81,7 @@ class Extension extends \ReflectionExtension
 
 
 
+	#[\ReturnTypeWillChange]
 	public function &__get($name)
 	{
 		return ObjectMixin::get($this, $name);
@@ -84,6 +89,7 @@ class Extension extends \ReflectionExtension
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __set($name, $value)
 	{
 		return ObjectMixin::set($this, $name, $value);
@@ -91,6 +97,7 @@ class Extension extends \ReflectionExtension
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __isset($name)
 	{
 		return ObjectMixin::has($this, $name);
@@ -98,6 +105,7 @@ class Extension extends \ReflectionExtension
 
 
 
+	#[\ReturnTypeWillChange]
 	public function __unset($name)
 	{
 		ObjectMixin::remove($this, $name);

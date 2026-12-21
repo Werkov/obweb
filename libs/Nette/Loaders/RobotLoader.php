@@ -310,6 +310,7 @@ class RobotLoader extends AutoLoader
 
 				case $T_NS_SEPARATOR:
 				case T_STRING:
+				case T_NAME_QUALIFIED:
 					if ($expected) {
 						$name .= $token[1];
 					}

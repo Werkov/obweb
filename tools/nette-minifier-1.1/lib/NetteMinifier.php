@@ -312,7 +312,7 @@ class NetteMinifier {
                     $space = "\n";
                     break;
             }
-            if (isset(self::$setArray[substr($output, -1)]) || isset(self::$setArray[$token[1]{0}]))
+            if (isset(self::$setArray[substr($output, -1)]) || isset(self::$setArray[$token[1][0]]))
                 $space = '';
 
             $output .= $space . $token[1];

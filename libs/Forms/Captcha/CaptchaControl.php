@@ -423,11 +423,11 @@ class CaptchaControl extends Nette\Forms\Controls\TextBase {
 	 for ($i = 0; $i < $this->getLength(); $i++) {
 	    if ($this->useNumbers === true && mt_rand(0, 10) % 3 === 0) {
 	       $group = self::NUMBERS;
-	       $s .= $group{mt_rand(0, strlen($group) - 1)};
+	       $s .= $group[mt_rand(0, strlen($group) - 1)];
 	       continue;
 	    }
 	    $group = $i % 2 === 0 ? self::CONSONANTS : self::VOWELS;
-	    $s .= $group{mt_rand(0, strlen($group) - 1)};
+	    $s .= $group[mt_rand(0, strlen($group) - 1)];
 	 }
 	 $this->word = $s;
       }
@@ -493,7 +493,7 @@ class CaptchaControl extends Nette\Forms\Controls\TextBase {
       $x = ($width - $box['width']) / 2;
       $y = ($height + $box['height']) / 2;
 
-      $first->fttext($size, 0, $x, $y, $textColor, $font, $word);
+      $first->fttext($size, 0, (int) $x, (int) $y, $textColor, $font, $word);
 
       $frequency = $this->getRandom(0.05, 0.1);
       $amplitude = $this->getRandom(2, 4);
@@ -509,7 +509,7 @@ class CaptchaControl extends Nette\Forms\Controls\TextBase {
 	 }
       }
 
-      $first->destroy();
+      unset($first);
 
       if (defined('IMG_FILTER_SMOOTH')) {
 	 $second->filter(IMG_FILTER_SMOOTH, $this->getFilterSmooth());

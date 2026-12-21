@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-class MacroNode extends Nette\Object
+class MacroNode extends Nette\LegacyObject
 {
 	/** @var IMacro */
 	public $macro;
@@ -57,7 +57,7 @@ class MacroNode extends Nette\Object
 
 
 
-	public function __construct(IMacro $macro, $name, $args = NULL, $modifiers = NULL, MacroNode $parentNode = NULL)
+	public function __construct(IMacro $macro, $name, $args = NULL, $modifiers = NULL, ?MacroNode $parentNode = NULL)
 	{
 		$this->macro = $macro;
 		$this->name = (string) $name;

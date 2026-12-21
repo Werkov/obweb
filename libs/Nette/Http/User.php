@@ -30,7 +30,7 @@ use Nette,
  * @property-read array $roles
  * @property   IAuthorizator $authorizator
  */
-class User extends Nette\Object implements IUser {
+class User extends Nette\LegacyObject implements IUser {
     /** log-out reason {@link User::getLogoutReason()} */
     const MANUAL = 1,
     INACTIVITY = 2,
@@ -277,7 +277,7 @@ class User extends Nette\Object implements IUser {
      * @param  IIdentity
      * @return User  provides a fluent interface
      */
-    protected function setIdentity(IIdentity $identity = NULL) {
+    protected function setIdentity(?IIdentity $identity = NULL) {
         $this->getSessionSection(TRUE)->identity = $identity;
         return $this;
     }

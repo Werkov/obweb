@@ -1,6 +1,6 @@
 <?php
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Nette\Environment;
 
 /**
@@ -48,14 +48,14 @@ use Nette\Environment;
  * @author      Jan Kuchař
  * @version     $Id$
  */
-abstract class BaseDownloader extends Object implements IDownloader {
+abstract class BaseDownloader extends LegacyObject implements IDownloader {
 
     /**
      * Sends a standard headers for file download
      * @param FileDownload $file            File
      * @param BaseDownloader $downloader    Downloader of the file
      */
-    protected function sendStandardFileHeaders(FileDownload $file,BaseDownloader $downloader=null){
+    protected function sendStandardFileHeaders(FileDownload $file,?BaseDownloader $downloader=null){
         $res = Environment::getHttpResponse();
         $req = Environment::getHttpRequest();
         //FDTools::clearHeaders($res); // Voláno už v FileDownload.php

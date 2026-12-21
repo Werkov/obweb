@@ -21,7 +21,7 @@ use Nette;
  * @author     David Grudl
  * @internal
  */
-class PhpAdapter extends Nette\Object implements Nette\Config\IAdapter
+class PhpAdapter extends Nette\LegacyObject implements Nette\Config\IAdapter
 {
 
 	/**

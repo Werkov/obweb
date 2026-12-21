@@ -23,7 +23,7 @@ use Nette,
  * @author     David Grudl
  * @internal
  */
-class NeonAdapter extends Nette\Object implements Nette\Config\IAdapter
+class NeonAdapter extends Nette\LegacyObject implements Nette\Config\IAdapter
 {
 	/** @internal */
 	const INHERITING_SEPARATOR = '<', // child < parent

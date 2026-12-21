@@ -50,7 +50,7 @@ class PhpFileStorage extends FileStorage
 	{
 		return parent::getCacheFile(substr_replace(
 			$key,
-			trim(strtr($this->hint, '\\/@', '.._'), '.') . '-',
+			trim(strtr((string) $this->hint, '\\/@', '.._'), '.') . '-',
 			strpos($key, Nette\Caching\Cache::NAMESPACE_SEPARATOR) + 1,
 			0
 		)) . '.php';

@@ -28,7 +28,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class Finder extends Nette\Object implements \IteratorAggregate
+class Finder extends Nette\LegacyObject implements \IteratorAggregate
 {
 	/** @var array */
 	private $paths = array();
@@ -206,6 +206,7 @@ class Finder extends Nette\Object implements \IteratorAggregate
 	 * Returns iterator.
 	 * @return Nette\Iterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getIterator()
 	{
 		if (!$this->paths) {
@@ -412,6 +413,7 @@ if (PHP_VERSION_ID < 50301) {
 	/** @internal */
 	class RecursiveDirectoryIteratorFixed extends \RecursiveDirectoryIterator
 	{
+		#[\ReturnTypeWillChange]
 		function hasChildren()
 		{
 			return parent::hasChildren(TRUE);

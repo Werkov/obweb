@@ -16,7 +16,7 @@ use Nette;
 
 
 /**
- * Nette\Object is the ultimate ancestor of all instantiable classes.
+ * Nette\LegacyObject is the ultimate ancestor of all instantiable classes.
  *
  * It defines some handful methods and enhances object core of PHP:
  *   - access to undeclared members throws exceptions
@@ -55,7 +55,7 @@ use Nette;
  *
  * @property-read Reflection\ClassType $reflection
  */
-abstract class Object
+abstract class LegacyObject
 {
 
 	/**

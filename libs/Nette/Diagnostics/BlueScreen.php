@@ -21,7 +21,7 @@ use Nette;
  * @author     David Grudl
  * @internal
  */
-class BlueScreen extends Nette\Object
+class BlueScreen extends Nette\LegacyObject
 {
 	/** @var array */
 	private $panels = array();
@@ -81,30 +81,17 @@ class BlueScreen extends Nette\Object
 		if (!$source) {
 			return;
 		}
-		$sourcex = explode("\n", $source);
-		$source = explode("\n", highlight_string($source, TRUE));
-		$spans = 1;
-		$out = $source[0]; // <code><span color=highlight.html>
-		$source = explode('<br />', $source[1]);
+		$source = explode("\n", $source);
 		array_unshift($source, NULL);
-
-		$i = $start; // find last highlighted block
-		while (--$i >= 1) {
-			if (preg_match('#.*(</?span[^>]*>)#', $source[$i], $m)) {
-				if ($m[1] !== '</span>') {
-					$spans++; $out .= $m[1];
-				}
-				break;
-			}
-		}
-
+		$spans = 0;
+		$out = '<code>';
 		$source = array_slice($source, $start, $count, TRUE);
 		end($source);
 		$numWidth = strlen((string) key($source));
 
 		foreach ($source as $n => $s) {
-			$spans += substr_count($s, '<span') - substr_count($s, '</span');
 			$s = str_replace(array("\r", "\n"), array('', ''), $s);
+			$s = htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 			preg_match_all('#<[^>]+>#', $s, $tags);
 			if ($n === $line) {
 				$out .= sprintf(

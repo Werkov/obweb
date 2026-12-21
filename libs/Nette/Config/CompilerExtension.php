@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-abstract class CompilerExtension extends Nette\Object
+abstract class CompilerExtension extends Nette\LegacyObject
 {
 	/** @var Compiler */
 	protected $compiler;
@@ -46,7 +46,7 @@ abstract class CompilerExtension extends Nette\Object
 	 * @param  bool  perform %parameters% expansion?
 	 * @return array
 	 */
-	public function getConfig(array $defaults = NULL, $expand = TRUE)
+	public function getConfig(?array $defaults = NULL, $expand = TRUE)
 	{
 		$config = $this->compiler->getConfig();
 		$config = isset($config[$this->name]) ? $config[$this->name] : array();

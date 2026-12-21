@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class RequestFactory extends Nette\Object
+class RequestFactory extends Nette\LegacyObject
 {
 	/** @internal */
 	const NONCHARS = '#[^\x09\x0A\x0D\x20-\x7E\xA0-\x{10FFFF}]#u';
@@ -135,14 +135,15 @@ class RequestFactory extends Nette\Object
 		$post = $useFilter ? filter_input_array(INPUT_POST, FILTER_UNSAFE_RAW) : (empty($_POST) ? array() : $_POST);
 		$cookies = $useFilter ? filter_input_array(INPUT_COOKIE, FILTER_UNSAFE_RAW) : (empty($_COOKIE) ? array() : $_COOKIE);
 
-		$gpc = (bool) get_magic_quotes_gpc();
+		$gpc = FALSE;
 		$old = error_reporting(error_reporting() ^ E_NOTICE);
 
 		// remove fucking quotes and check (and optionally convert) encoding
 		if ($gpc || $this->encoding) {
 			$utf = strcasecmp($this->encoding, 'UTF-8') === 0;
 			$list = array(& $query, & $post, & $cookies);
-			while (list($key, $val) = each($list)) {
+			for ($key = 0; $key < count($list); $key++) {
+				$val = $list[$key];
 				foreach ($val as $k => $v) {
 					unset($list[$key][$k]);
 
@@ -194,7 +195,8 @@ class RequestFactory extends Nette\Object
 			}
 		}
 
-		while (list(, $v) = each($list)) {
+		for ($i = 0; $i < count($list); $i++) {
+			$v = $list[$i];
 			if (!isset($v['name'])) {
 				continue;
 

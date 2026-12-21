@@ -39,6 +39,7 @@ class Filter extends \FilterIterator
 
 
 
+	#[\ReturnTypeWillChange]
 	public function accept()
 	{
 		return call_user_func($this->callback, $this);

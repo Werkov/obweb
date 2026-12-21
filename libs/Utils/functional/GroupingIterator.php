@@ -35,24 +35,29 @@ class GroupingIterator implements \Iterator {
         $this->groupAttribute = $groupAttribute;
     }
 
+    #[\ReturnTypeWillChange]
     public function current() {
         return $this->group;
     }
 
+    #[\ReturnTypeWillChange]
     public function key() {
         return $this->key;
     }
 
+    #[\ReturnTypeWillChange]
     public function next() {
         $this->loadGroup();
     }
 
+    #[\ReturnTypeWillChange]
     public function rewind() {
         $this->innerIterator->rewind();
         $this->valid = true;
         $this->loadGroup();
     }
 
+    #[\ReturnTypeWillChange]
     public function valid() {
         return $this->valid;
     }

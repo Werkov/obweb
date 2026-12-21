@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class Parser extends Nette\Object
+class Parser extends Nette\LegacyObject
 {
 	/** @internal regular expression for single & double quoted PHP string */
 	const RE_STRING = '\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"';
@@ -86,7 +86,7 @@ class Parser extends Nette\Object
 	public function addMacro($name, IMacro $macro)
 	{
 		$this->macros[$name][] = $macro;
-		$this->macroHandlers->attach($macro);
+		$this->macroHandlers->offsetSet($macro);
 		return $this;
 	}
 

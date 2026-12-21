@@ -22,7 +22,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class ConnectionPanel extends Nette\Object implements Nette\Diagnostics\IBarPanel
+class ConnectionPanel extends Nette\LegacyObject implements Nette\Diagnostics\IBarPanel
 {
 	/** @var int maximum SQL length */
 	static public $maxLength = 1000;
@@ -56,7 +56,7 @@ class ConnectionPanel extends Nette\Object implements Nette\Diagnostics\IBarPane
 
 
 
-	public function logQuery(Nette\Database\Statement $result, array $params = NULL)
+	public function logQuery(Nette\Database\Statement $result, ?array $params = NULL)
 	{
 		if ($this->disabled) {
 			return;

@@ -28,6 +28,7 @@ class RecursiveComponentIterator extends \RecursiveArrayIterator implements \Cou
 	 * Has the current element has children?
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	public function hasChildren()
 	{
 		return $this->current() instanceof IContainer;
@@ -39,6 +40,7 @@ class RecursiveComponentIterator extends \RecursiveArrayIterator implements \Cou
 	 * The sub-iterator for the current element.
 	 * @return \RecursiveIterator
 	 */
+	#[\ReturnTypeWillChange]
 	public function getChildren()
 	{
 		return $this->current()->getComponents();
@@ -50,6 +52,7 @@ class RecursiveComponentIterator extends \RecursiveArrayIterator implements \Cou
 	 * Returns the count of elements.
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return iterator_count($this);

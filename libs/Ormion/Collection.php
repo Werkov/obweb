@@ -111,6 +111,7 @@ class Collection extends BaseCollection implements \IDataSource
 	 * Count items in collection
 	 * @return int
 	 */
+	#[\ReturnTypeWillChange]
 	public function count()
 	{
 		return $this->loaded ? parent::count() : $this->fluent->count();
@@ -139,7 +140,7 @@ class Collection extends BaseCollection implements \IDataSource
 	 * @return DibiResult
 	 * @throws \ModelException
 	 */
-	private function runQuery(DibiFluent $fluent, array $detectTypes = null)
+	private function runQuery(DibiFluent $fluent, ?array $detectTypes = null)
 	{
 		try {
 			$res = $fluent->execute();

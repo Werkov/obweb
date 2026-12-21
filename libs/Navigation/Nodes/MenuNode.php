@@ -33,6 +33,7 @@ class MenuNode extends PathNode {
       $this->children[] = $child;
    }
 
+   #[\ReturnTypeWillChange]
    public function getChildren() {
       return $this->children;
    }

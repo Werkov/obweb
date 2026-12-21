@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class DefaultFormRenderer extends Nette\Object implements Nette\Forms\IFormRenderer
+class DefaultFormRenderer extends Nette\LegacyObject implements Nette\Forms\IFormRenderer
 {
 	/**
 	 *  /--- form.container
@@ -252,7 +252,7 @@ class DefaultFormRenderer extends Nette\Object implements Nette\Forms\IFormRende
 	 * @param  Nette\Forms\IControl
 	 * @return string
 	 */
-	public function renderErrors(Nette\Forms\IControl $control = NULL)
+	public function renderErrors(?Nette\Forms\IControl $control = NULL)
 	{
 		$errors = $control === NULL ? $this->form->getErrors() : $control->getErrors();
 		if (count($errors)) {

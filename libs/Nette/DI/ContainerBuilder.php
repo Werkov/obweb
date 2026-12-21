@@ -25,7 +25,7 @@ use Nette,
  * @property-read array $definitions
  * @property-read array $dependencies
  */
-class ContainerBuilder extends Nette\Object
+class ContainerBuilder extends Nette\LegacyObject
 {
 	const CREATED_SERVICE = 'self',
 		THIS_CONTAINER = 'container';
@@ -258,7 +258,7 @@ class ContainerBuilder extends Nette\Object
 			}
 			try {
 				$reflection = $factory->toReflection();
-				$def->class = preg_replace('#[|\s].*#', '', $reflection->getAnnotation('return'));
+				$def->class = preg_replace('#[|\s].*#', '', (string) $reflection->getAnnotation('return'));
 				if ($def->class && !class_exists($def->class) && $def->class[0] !== '\\' && $reflection instanceof \ReflectionMethod) {
 					$def->class = $reflection->getDeclaringClass()->getNamespaceName() . '\\' . $def->class;
 				}
@@ -432,7 +432,7 @@ class ContainerBuilder extends Nette\Object
 			foreach ($this->definitions[$service]->parameters as $k => $v) {
 				$params[] = preg_replace('#\w+$#', '\$$0', (is_int($k) ? $v : $k)) . (is_int($k) ? '' : ' = ' . PhpHelpers::dump($v));
 			}
-			$rm = new \ReflectionFunction(create_function(implode(', ', $params), ''));
+			$rm = new \ReflectionFunction(eval('return function (' . implode(', ', $params) . ') {};'));
 			$arguments = Helpers::autowireArguments($rm, $arguments, $this);
 			return $this->formatPhp('$this->?(?*)', array('create' . ucfirst($service), $arguments), $self);
 

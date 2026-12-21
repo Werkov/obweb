@@ -16,7 +16,7 @@ use Nette;
 
 
 /**
- * Nette\Object behaviour mixin.
+ * Nette\LegacyObject behaviour mixin.
  *
  * @author     David Grudl
  */

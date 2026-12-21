@@ -336,6 +336,7 @@ class DibiFluent extends DibiObject implements IDataSource {
     * @param  int  limit
     * @return DibiResultIterator
     */
+   #[\ReturnTypeWillChange]
    public function getIterator($offset = NULL, $limit = NULL) {
       return $this->connection->query($this->_export(NULL, array('%ofs %lmt', $offset, $limit)))->getIterator();
    }
@@ -352,6 +353,7 @@ class DibiFluent extends DibiObject implements IDataSource {
    /**
     * @return int
     */
+   #[\ReturnTypeWillChange]
    public function count() {
       return (int) $this->connection->query(
 	      'SELECT COUNT(*) FROM (%ex', $this->_export(), ') AS [data]'

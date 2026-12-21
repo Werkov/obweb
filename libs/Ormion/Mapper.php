@@ -12,7 +12,7 @@ use Ormion\Association\IAssociation;
  * @author Jan Marek
  * @license MIT
  */
-class Mapper extends \Nette\Object implements IMapper {
+class Mapper extends \Nette\LegacyObject implements IMapper {
    // <editor-fold defaultstate="collapsed" desc="variables">
 
    /** @var string */

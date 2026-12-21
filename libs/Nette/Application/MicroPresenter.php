@@ -25,7 +25,7 @@ use Nette,
  *
  * @property-read Application\IRequest $request
  */
-class MicroPresenter extends Nette\Object implements Application\IPresenter
+class MicroPresenter extends Nette\LegacyObject implements Application\IPresenter
 {
 	/** @var Nette\DI\IContainer */
 	private $context;

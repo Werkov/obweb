@@ -23,7 +23,7 @@ use Nette;
  * @property-read IStorage $storage
  * @property-read string $namespace
  */
-class Cache extends Nette\Object implements \ArrayAccess
+class Cache extends Nette\LegacyObject implements \ArrayAccess
 {
 	/** dependency */
 	const PRIORITY = 'priority',
@@ -131,7 +131,7 @@ class Cache extends Nette\Object implements \ArrayAccess
 	 * @return mixed  value itself
 	 * @throws Nette\InvalidArgumentException
 	 */
-	public function save($key, $data, array $dp = NULL)
+	public function save($key, $data, ?array $dp = NULL)
 	{
 		$this->release();
 		$key = $this->namespace . md5(is_scalar($key) ? $key : serialize($key));
@@ -218,7 +218,7 @@ class Cache extends Nette\Object implements \ArrayAccess
 	 * @param  array
 	 * @return void
 	 */
-	public function clean(array $conds = NULL)
+	public function clean(?array $conds = NULL)
 	{
 		$this->release();
 		$this->storage->clean((array) $conds);
@@ -289,6 +289,7 @@ class Cache extends Nette\Object implements \ArrayAccess
 	 * @return void
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($key, $data)
 	{
 		$this->save($key, $data);
@@ -302,6 +303,7 @@ class Cache extends Nette\Object implements \ArrayAccess
 	 * @return mixed|NULL
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($key)
 	{
 		$key = is_scalar($key) ? (string) $key : serialize($key);
@@ -320,6 +322,7 @@ class Cache extends Nette\Object implements \ArrayAccess
 	 * @return bool
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($key)
 	{
 		$this->release();
@@ -334,6 +337,7 @@ class Cache extends Nette\Object implements \ArrayAccess
 	 * @return void
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($key)
 	{
 		$this->save($key, NULL);

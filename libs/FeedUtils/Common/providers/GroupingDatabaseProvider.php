@@ -34,6 +34,7 @@ abstract class GroupingDatabaseProvider implements \FeedUtils\IFeedProvider {
         $this->presenter = \Nette\Environment::getApplication()->getPresenter();
     }
 
+    #[\ReturnTypeWillChange]
     public function getIterator() {
         return new \Nette\Iterators\Mapper(
                         new \OOB\Functional\GroupingIterator($this->getGroupColumn(), new \OOB\WindowFluentIterator($this->fluent)),

@@ -42,6 +42,7 @@ class RemoteRSSFeed implements IFeedProvider {
         $this->loaded = false;
     }
 
+    #[\ReturnTypeWillChange]
     public function count() {
         $this->load();
 
@@ -53,6 +54,7 @@ class RemoteRSSFeed implements IFeedProvider {
         return $this->items;
     }
 
+    #[\ReturnTypeWillChange]
     public function getIterator() {
         $this->load();
         return new \ArrayIterator($this->items);

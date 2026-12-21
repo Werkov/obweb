@@ -162,7 +162,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  ControlGroup
 	 * @return Container  provides a fluent interface
 	 */
-	public function setCurrentGroup(ControlGroup $group = NULL)
+	public function setCurrentGroup(?ControlGroup $group = NULL)
 	{
 		$this->currentGroup = $group;
 		return $this;
@@ -321,7 +321,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  array   options from which to choose
 	 * @return Controls\RadioList
 	 */
-	public function addRadioList($name, $label = NULL, array $items = NULL)
+	public function addRadioList($name, $label = NULL, ?array $items = NULL)
 	{
 		return $this[$name] = new Controls\RadioList($label, $items);
 	}
@@ -336,7 +336,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  int     number of rows that should be visible
 	 * @return Controls\SelectBox
 	 */
-	public function addSelect($name, $label = NULL, array $items = NULL, $size = NULL)
+	public function addSelect($name, $label = NULL, ?array $items = NULL, $size = NULL)
 	{
 		return $this[$name] = new Controls\SelectBox($label, $items, $size);
 	}
@@ -351,7 +351,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  int     number of rows that should be visible
 	 * @return Controls\MultiSelectBox
 	 */
-	public function addMultiSelect($name, $label = NULL, array $items = NULL, $size = NULL)
+	public function addMultiSelect($name, $label = NULL, ?array $items = NULL, $size = NULL)
 	{
 		return $this[$name] = new Controls\MultiSelectBox($label, $items, $size);
 	}
@@ -422,6 +422,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  Nette\ComponentModel\IComponent
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetSet($name, $component)
 	{
 		$this->addComponent($component, $name);
@@ -435,6 +436,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @return Nette\ComponentModel\IComponent
 	 * @throws Nette\InvalidArgumentException
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetGet($name)
 	{
 		return $this->getComponent($name, TRUE);
@@ -447,6 +449,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  string  component name
 	 * @return bool
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetExists($name)
 	{
 		return $this->getComponent($name, FALSE) !== NULL;
@@ -459,6 +462,7 @@ class Container extends Nette\ComponentModel\Container implements \ArrayAccess
 	 * @param  string  component name
 	 * @return void
 	 */
+	#[\ReturnTypeWillChange]
 	final public function offsetUnset($name)
 	{
 		$component = $this->getComponent($name, FALSE);

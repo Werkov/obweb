@@ -21,7 +21,7 @@ use Nette;
  * @author     David Grudl
  * @internal
  */
-class HtmlNode extends Nette\Object
+class HtmlNode extends Nette\LegacyObject
 {
 	/** @var string */
 	public $name;

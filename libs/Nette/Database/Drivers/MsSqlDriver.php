@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-class MsSqlDriver extends Nette\Object implements Nette\Database\ISupplementalDriver
+class MsSqlDriver extends Nette\LegacyObject implements Nette\Database\ISupplementalDriver
 {
 	/** @var array */
 	public $supports = array('meta' => TRUE);

@@ -20,7 +20,7 @@ use Nette;
  *
  * @author     David Grudl
  */
-class OutputHelper extends Nette\Object
+class OutputHelper extends Nette\LegacyObject
 {
 	/** @var array */
 	public $dependencies;
@@ -47,7 +47,7 @@ class OutputHelper extends Nette\Object
 	 * @param  array  dependencies
 	 * @return void
 	 */
-	public function end(array $dp = NULL)
+	public function end(?array $dp = NULL)
 	{
 		if ($this->cache === NULL) {
 			throw new Nette\InvalidStateException('Output cache has already been saved.');

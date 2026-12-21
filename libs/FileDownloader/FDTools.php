@@ -1,6 +1,6 @@
 <?php
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Nette\Http\IResponse;
 use Nette\Environment;
 
@@ -49,7 +49,7 @@ use Nette\Environment;
  * @author      Jan Kuchař
  * @version     $Id$
  */
-class FDTools extends Object{
+class FDTools extends LegacyObject{
     
     const BYTE  = 1;
     const KILOBYTE = 1024;

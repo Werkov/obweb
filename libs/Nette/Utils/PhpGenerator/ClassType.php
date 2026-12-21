@@ -29,7 +29,7 @@ use Nette;
  * @method ClassType addTrait(string $trait)
  * @method ClassType addDocument(string $doc)
  */
-class ClassType extends Nette\Object
+class ClassType extends Nette\LegacyObject
 {
 	/** @var string */
 	public $name;

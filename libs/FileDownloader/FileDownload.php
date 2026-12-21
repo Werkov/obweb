@@ -1,6 +1,6 @@
 <?php
 
-use Nette\Object;
+use Nette\LegacyObject;
 use Nette\Application\BadRequestException;
 use Nette\Environment;
 
@@ -70,7 +70,7 @@ use Nette\Environment;
  * @property-read int $sourceFileSize   File size
  * @property-read int $transferID       TransferId
  */
-class FileDownload extends Object
+class FileDownload extends LegacyObject
 {
     /**
      * Array with defaults (will web called <code>$file->$key = $val;</code>)
@@ -316,7 +316,7 @@ class FileDownload extends Object
      * @return FileDownload
      */
     private function addCallback($fceName,$callback){
-        $varName = "on".eregi_replace("^(.*)::add(.*)Callback$", "\\2", $fceName);
+        $varName = 'on' . preg_replace('/^(.*)::add(.*)Callback$/i', '\\2', $fceName);
         $var = &$this->$varName;
         $var[] = $callback;
         return $this;
@@ -441,7 +441,7 @@ class FileDownload extends Object
         //TODO: test this code:
             if ($finfo = @finfo_open(FILEINFO_MIME)) {
                 $mime = @finfo_file($finfo, $this->transferFileName);
-                @finfo_close($finfo);
+                unset($finfo);
                 if(FDTools::isValidMimeType($mime))
                     return $mime;
             }
@@ -494,7 +494,7 @@ class FileDownload extends Object
      * Download the file!
      * @param IDownloader $downloader 
      */
-    function download(IDownloader $downloader = null){
+    function download(?IDownloader $downloader = null){
         $req = Environment::getHttpRequest();
         $res = Environment::getHttpResponse();
 

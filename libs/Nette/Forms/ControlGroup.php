@@ -23,7 +23,7 @@ use Nette;
  * @property-read array $controls
  * @property-read array $options
  */
-class ControlGroup extends Nette\Object
+class ControlGroup extends Nette\LegacyObject
 {
 	/** @var \SplObjectStorage */
 	protected $controls;
@@ -47,11 +47,11 @@ class ControlGroup extends Nette\Object
 	{
 		foreach (func_get_args() as $num => $item) {
 			if ($item instanceof IControl) {
-				$this->controls->attach($item);
+				$this->controls->offsetSet($item);
 
 			} elseif ($item instanceof \Traversable || is_array($item)) {
 				foreach ($item as $control) {
-					$this->controls->attach($control);
+					$this->controls->offsetSet($control);
 				}
 
 			} else {

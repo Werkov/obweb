@@ -21,7 +21,7 @@ use Nette,
  *
  * @author     David Grudl
  */
-class MemcachedStorage extends Nette\Object implements Nette\Caching\IStorage
+class MemcachedStorage extends Nette\LegacyObject implements Nette\Caching\IStorage
 {
 	/** @internal cache structure */
 	const META_CALLBACKS = 'callbacks',
@@ -50,7 +50,7 @@ class MemcachedStorage extends Nette\Object implements Nette\Caching\IStorage
 
 
 
-	public function __construct($host = 'localhost', $port = 11211, $prefix = '', IJournal $journal = NULL, $timeout = 1)
+	public function __construct($host = 'localhost', $port = 11211, $prefix = '', ?IJournal $journal = NULL, $timeout = 1)
 	{
 		if (!static::isAvailable()) {
 			throw new Nette\NotSupportedException("PHP extension 'memcache' is not loaded.");

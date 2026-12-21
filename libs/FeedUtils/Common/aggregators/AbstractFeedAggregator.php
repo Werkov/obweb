@@ -120,6 +120,7 @@ namespace FeedUtils;
       }
 
 
+      #[\ReturnTypeWillChange]
       public function getIterator() {
 	 return new \ArrayIterator($this->getItems());
       }

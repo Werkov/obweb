@@ -6,3 +6,12 @@ Installation
 3) Copy app/config/*neon.sample to app/config/*.neon.
 4) Set database connection settings into app/config/config.neon.
 5) Create database with sql/schema.sql and fill it with sql/initial-data.sql.
+
+Containerized run
+=================
+
+1) Clone the repository.
+2) Copy app/config/*neon.sample to app/config/*.neon.
+3) docker compose up --build
+4) Make directories 'temp', 'log', 'www/webcache' and 'www/data/webcache' writeable to webserver (or use Dockerfile which sets permissions).
+5) localhost:8080
