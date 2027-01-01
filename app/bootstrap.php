@@ -34,10 +34,10 @@ $configurator->createRobotLoader()
 $configurator->addConfig(__DIR__ . '/config/config.neon');
 $container = $configurator->createContainer();
 
-// Opens already started session
-//if ($container->session->exists()) {
-//    $container->session->start();
-//}
+// Open an existing session before rendering sends HTTP headers.
+if ($container->session->exists()) {
+    $container->session->start();
+}
 
 
 dibi::connect($container->parameters['database']);
@@ -134,7 +134,11 @@ Container::extensionMethod('addDatePicker', function (Container $container, $nam
 Container::extensionMethod('addMultipleTextSelect', function (Container $container, $name, OOB\Forms\IItemsModel $model, $label = NULL) {
             return $container[$name] = new OOB\MultipleTextSelect($model, $label);
         });
-PavelMaca\Captcha\CaptchaControl::register();
+require_once LIBS_DIR . '/Forms/Altcha/AltchaControl.php';
+$altchaKey = isset($container->parameters['altcha']['hmacKey'])
+        ? $container->parameters['altcha']['hmacKey']
+        : OOB\AltchaControl::loadKeyFile($container->parameters['tempDir'] . '/altcha.key');
+OOB\AltchaControl::register($altchaKey, $container->cacheStorage);
 Nette\Forms\Controls\CheckboxList::register();
 \OOB\TextUrl::register();
 

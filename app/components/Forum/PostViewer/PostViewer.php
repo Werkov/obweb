@@ -22,25 +22,17 @@ class PostViewer extends AbstractViewer {
     public $reactionId;
 
     /**
-     * 0: tree, 1: list
+     * 0: tree, 1: list; stored in a cookie so browsing the forum does not start a session
      * @var int
-     * @persistent
      */
     public $mode = 0;
 
+    const MODE_COOKIE = 'forumViewMode';
+
+    private $modeLoaded = false;
+
 //</editor-fold>
     //<editor-fold desc="Getters & setters">
-//</editor-fold>
-//<editor-fold desc="Constructor">
-    public function __construct($parent = NULL, $name = NULL) {
-        parent::__construct($parent, $name);
-
-        $session = $this->getSession();
-        if (!isset($session->mode)) {
-            $session->mode = $this->mode; //0
-        }
-    }
-
 //</editor-fold>
 //<editor-fold desc="Signals">
     public function handleShowForm($id) {
@@ -87,8 +79,9 @@ class PostViewer extends AbstractViewer {
     }
 
     public function handleToggleView() {
-        $session = $this->getSession();
-        $session->mode = 1 - $session->mode;
+        $this->loadMode();
+        $this->mode = 1 - $this->mode;
+        $this->getPresenter()->context->httpResponse->setCookie(self::MODE_COOKIE, (string) $this->mode, '+1 year');
     }
 
 //</editor-fold>
@@ -120,7 +113,7 @@ class PostViewer extends AbstractViewer {
 
     protected function prepareData() {
 
-        $this->mode = $this->getSession()->mode;
+        $this->loadMode();
 
         $this->fluents["posts"]["fluent"]->orderBy(false);
         if ($this->mode == 0) {
@@ -134,8 +127,11 @@ class PostViewer extends AbstractViewer {
 
 //</editor-fold>
 
-    protected function getSession() {
-        return \Nette\Environment::getSession(__CLASS__ . "_" . $this->name);
+    private function loadMode() {
+        if (!$this->modeLoaded) {
+            $this->mode = $this->getPresenter()->context->httpRequest->getCookie(self::MODE_COOKIE) === '1' ? 1 : 0;
+            $this->modeLoaded = true;
+        }
     }
 
 }
