@@ -23,9 +23,7 @@ class PublicFormPost extends \Nette\Forms\Container {
         if ($user->isLoggedIn()) {
             $txt->setDefaultValue($user->getIdentity()->getFullname(false));
         } else {
-            $this->addCaptcha('captcha', "Zkouška")
-                    ->addRule(Form::FILLED, "Opište prosím text z obrázku.")
-                    ->addRule($this["captcha"]->getValidator(), 'Zkuste opsání znovu.');
+            $this->addAltcha('altcha', "Ověření");
         }
     }
 

@@ -39,6 +39,11 @@ common:
                 
             result:
                 detectTypes: true
+
+        # ALTCHA anti-spam: secret for signing challenges (optional,
+        # when omitted a random key is generated into %tempDir%/altcha.key)
+        #altcha:
+        #    hmacKey: change-me-to-a-long-random-string
         
     php:
         date.timezone: Europe/Prague
